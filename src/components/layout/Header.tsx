@@ -41,7 +41,7 @@ export const Header = () => {
             width={120}
             height={40}
             src="/images/logo-online-sac.svg"
-            alt="Filmes que comunicam"
+            alt="Online Sac"
             className={`mx-auto transition-all duration-300 ease-in-out
     ${isScrolled
                 ? "w-20 md:w-24 invert-0 opacity-100"
