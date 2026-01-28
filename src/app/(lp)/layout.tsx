@@ -2,6 +2,7 @@
 import "@/styles/globals.css";
 import { Outfit } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { Metadata } from "next";
 
 const outfit = Outfit({ 
   subsets: ["latin"], 
@@ -9,9 +10,19 @@ const outfit = Outfit({
   display: 'swap',
 });
 
-export const metadata = {
-  title: "Online SAC - Terceirização de Call Center",
-  description: "Especialistas em Atendimento ao Consumidor",
+export const metadata: Metadata = {
+  title: "Terceirização de SAC e Call Center Multicanal | Online SAC",
+  description: "Melhore a experiência do seu cliente. Terceirize seu SAC com atendimento humanizado, multicanal (WhatsApp, 0800, Redes Sociais) e gestão total de qualidade.",
+  keywords: ["SAC Terceirizado", "Call Center", "Atendimento WhatsApp", "Gestão de SAC", "Terceirização de Atendimento"],
+  alternates: {
+    canonical: "/sac",
+  },
+  openGraph: {
+    title: "Sua operação de SAC está travando o crescimento?",
+    description: "Conheça a solução completa de SAC Multicanal da Online SAC. Atendimento ágil e estratégico.",
+    images: ["/images/hero/hero_01.avif"],
+    url: "/sac",
+  },
 };
 
 export default function LandingPageLayout({

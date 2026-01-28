@@ -1,0 +1,71 @@
+// src/data/promocional-content.ts
+
+export const PROMOCIONAL_CONTENT = {
+  hero: {
+    title: "Suas campanhas promocionais estão perdendo impacto por falhas na logística?",
+    subtitle: "Uma campanha bem planejada precisa de uma operação à altura para gerar experiência, engajamento e resultado. A Online SAC pode te ajudar com isso.",
+    cta: "VAMOS FALAR SOBRE SUA CAMPANHA?",
+    trustBar: "Mais de 38 anos de experiência em logística a serviço da sua marca."
+  },
+  painPoints: {
+    title: "Quando a logística falha, a campanha perde força",
+    subtitle: "Com quais destes desafios você se identifica?",
+    items: [
+      { title: "Execução falha?", desc: "Ações promocionais com atrasos, extravios, erros na entrega de brindes e falhas na ativação em PDVs." },
+      { title: "Falta de controle?", desc: "Ausência de visibilidade sobre onde está o material promocional, quem recebeu e quando foi instalado." },
+      { title: "Operação complexa?", desc: "Múltiplos fornecedores, processos descentralizados e dificuldade de coordenação entre marketing, trade e SAC." },
+      { title: "Custos elevados?", desc: "Gastos excessivos com transporte, armazenagem e retrabalho por falta de planejamento logístico." },
+      { title: "Baixa escala?", desc: "Dificuldade para executar campanhas em nível nacional com padrão de qualidade." },
+      { title: "Experiência ruim?", desc: "Consumidores insatisfeitos com atrasos na entrega de prêmios e brindes." }
+    ]
+  },
+  solution: {
+    title: "A logística que transforma sua campanha em sucesso",
+    description: [
+      "Campanhas promocionais exigem muito mais do que criatividade. Elas precisam de uma operação logística precisa, coordenada e confiável para funcionar de verdade.",
+      "A Online SAC atua nos bastidores das grandes campanhas do mercado, garantindo que cada material, prêmio ou brinde chegue ao lugar certo, no prazo certo e com a qualidade que sua marca exige.",
+      "Assumimos toda a operação promocional: armazenagem, montagem de kits, transporte, ativação em PDV, entrega de prêmios, atendimento 0800, monitoramento da campanha e acompanhamento em tempo real.",
+      "Você planeja a campanha. Nós garantimos a execução."
+    ],
+    cta: "FALE COM UM ESPECIALISTA!"
+  },
+  features: {
+    title: "Tudo o que sua campanha precisa para acontecer",
+    items: [
+      { title: "Campanha integrada", desc: "Acompanhamento da campanha nas mídias sociais, atendimento aos consumidores via 0800 e entrega de prêmios e brindes." },
+      { title: "Armazenagem promocional", desc: "Estrutura para armazenamento de materiais, brindes e kits até a data de montagem e positivação." },
+      { title: "Abrangência nacional", desc: "Retiramos e entregamos seus materiais em qualquer cidade do Brasil." },
+      { title: "Transporte dedicado", desc: "Frota rodoviária preparada para diferentes tipos de produtos, garantindo prazo e qualidade." },
+      { title: "Tratamento ideal", desc: "Cuidado adequado para cada tipo de material promocional, da retirada à instalação." },
+      { title: "Acompanhamento online", desc: "Sistema integrado com rastreamento em tempo real e imagens da instalação no PDV." }
+    ]
+  },
+  benefits: {
+    title: "Campanhas mais fortes, organizadas e eficientes",
+    items: [
+      { title: "Impacto real", desc: "Execução impecável que valoriza a campanha, fortalece a percepção da marca e aumenta o engajamento do público." },
+      { title: "Controle total", desc: "Acompanhamento em tempo real de cada etapa da operação, com rastreabilidade completa dos materiais e ações." },
+      { title: "Redução de riscos", desc: "Menos atrasos, extravios e falhas de ativação em PDVs, protegendo o investimento da campanha." },
+      { title: "Otimização de custos", desc: "Planejamento logístico eficiente que reduz retrabalho, desperdícios e gastos desnecessários." },
+      { title: "Escala nacional", desc: "Capacidade de executar campanhas promocionais em todo o Brasil com padrão de qualidade." },
+      { title: "Foco estratégico", desc: "Sua equipe concentrada na criação e na estratégia, enquanto cuidamos da operação." }
+    ]
+  },
+  testimonials: {
+    title: "Quem confia, recomenda",
+    items: [
+      { quote: "A Online SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.", author: "Filipe Camargo", role: "Gerente de Marketing" },
+      { quote: "Ter uma operação que cuida de toda a logística promocional nos deu escala e tranquilidade.", author: "Eduardo Mendes", role: "Diretor de Trade Marketing" },
+      { quote: "O acompanhamento em tempo real trouxe total segurança para nossa campanha.", author: "Mikaela Oliveira", role: "Coordenadora de Operações" }
+    ]
+  },
+  contact: {
+    title: "Leve suas campanhas para outro nível",
+    subtitle: "Fale com um especialista e descubra como a Online SAC pode estruturar uma operação de logística promocional sob medida para sua empresa.",
+    info: {
+      phone: "(11) 4196-7777",
+      email: "comercial01@onlinesac.com.br",
+      address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000"
+    }
+  }
+};
