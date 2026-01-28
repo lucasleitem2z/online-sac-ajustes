@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* TAILWIND V4 - CONFIGURAÇÃO DE TEMA
+  Aqui definimos as variáveis que viram classes (ex: bg-primary)
+*/
+@theme {
+  /* Cores definidas no manual */
+  --color-primary: #e35835;
+  --color-primary-hover: #c94e2f;
+  
+  --color-secondary: #1b4b98;
+  --color-secondary-dark: #153a7a;
+  
+  --color-background: #fcfcff;
+  --color-text-main: #120700;
+  --color-text-muted: #776d85;
+
+  /* Fontes */
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+/* Estilos Globais */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+}
