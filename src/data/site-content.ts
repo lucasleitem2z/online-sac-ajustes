@@ -1,0 +1,46 @@
+export const SITE_CONTENT = {
+  about: {
+    title: "Conectando marcas e consumidores desde 1987",
+    intro: "Desde 1987, a Online SAC atua com excelência na prestação de serviços de atendimento ao consumidor e soluções logísticas, com um único objetivo: ajudar empresas a fortalecerem o relacionamento com seus clientes e a fidelizarem suas marcas.",
+    history: "Construímos nossa trajetória com base na oferta de serviços de alto nível, combinando estrutura, tecnologia e uma equipe preparada para entregar qualidade, transparência e agilidade em cada operação. Mais do que atender, conectamos marcas e pessoas por meio de experiências positivas. Ao longo de quase quatro décadas, evoluímos constantemente para acompanhar as transformações do mercado e as novas necessidades das empresas, sempre mantendo nosso compromisso com a eficiência, o respeito e a confiança.",
+    mission: "Ser a primeira escolha para conectar sua empresa ao seu cliente, com qualidade, respeito e simpatia.",
+    vision: "Ser a maior e melhor empresa de serviços de atendimento ao consumidor, reconhecida pela ética, competência, inteligência e amor pelo que faz.",
+    values: ["Respeito", "Honestidade", "Agilidade", "Confiança"],
+    infra: [
+      { title: "Call center especializado", text: "Nossa central de atendimento é composta por equipes treinadas e capacitadas para representar sua marca com excelência. Atuamos com processos padronizados, monitoramento de qualidade e gestão de performance." },
+      { title: "Laboratório de análises", text: "Nosso laboratório é responsável pela triagem técnica, avaliação e classificação de produtos devolvidos por meio da logística reversa. Realizamos análises detalhadas para identificar condições de uso e avarias." },
+      { title: "Setor de armazenamento", text: "Contamos com uma área de armazenagem estruturada e segura, preparada para receber, organizar e controlar produtos. Inclui câmaras frias para produtos refrigerados e congelados." }
+    ]
+  },
+  differentials: [
+    { title: "Tradição e credibilidade", desc: "Desde 1987 no mercado, construímos uma trajetória sólida baseada em relacionamento, confiança e entrega consistente de resultados." },
+    { title: "Atendimento humanizado", desc: "Nosso atendimento é pautado pela empatia, cordialidade e respeito. Treinamos constantemente nossas equipes." },
+    { title: "Estrutura completa", desc: "Nossa operação conta com ambientes dedicados ao atendimento, logística, análises, treinamentos e gestão." },
+    { title: "Logística inteligente", desc: "Nossa operação foi projetada para atender diferentes tipos de produtos (secos, climatizados, refrigerados e congelados)." },
+    { title: "Tecnologia e controle", desc: "Trabalhamos com sistemas de gestão, monitoramento e relatórios que garantem a transparência das operações." },
+    { title: "Equipe especializada", desc: "Contamos com profissionais treinados e capacitados para atuar em todas as etapas do processo." }
+  ],
+  solutions: [
+    {
+      title: "SAC e Call Center terceirizado",
+      desc: "Fortalecemos o relacionamento entre marcas e consumidores com atendimento humanizado.",
+      items: ["Atendimento multicanal (0800, WhatsApp, Chat)", "Gestão de demandas e reclamações", "Monitoramento de indicadores (SLA, NPS)", "Relatórios gerenciais", "Representação da marca com empatia"]
+    },
+    {
+      title: "Logística Reversa",
+      desc: "Processo completo, estruturado e rastreável, da coleta ao descarte ou devolução.",
+      items: ["Atendimento para abertura de ocorrências", "Coleta em todo território nacional", "Triagem técnica em laboratório", "Classificação e destinação", "Relatórios de causa"]
+    },
+    {
+      title: "Logística Promocional",
+      desc: "Operação completa para ações de marketing e trade marketing em todo o Brasil.",
+      items: ["Atendimento via canais digitais", "Armazenamento de brindes", "Montagem de kits personalizados", "Transporte e entrega em PDVs", "Gestão de prêmios e ativações"]
+    }
+  ],
+  contact: {
+    text: "Estamos prontos para atender sua empresa e apresentar as melhores soluções para o seu negócio.",
+    phone: "(11) 4196-7777",
+    email: "comercial01@onlinesac.com.br",
+    address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000"
+  }
+};

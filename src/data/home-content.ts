@@ -28,17 +28,20 @@ export const HOME_CONTENT = {
     {
       title: "SAC Multicanal",
       description: "Atendimento ao consumidor com excelência, representando a sua marca em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como Reclame Aqui. Nossa operação é integrada, monitorada em tempo real e focada na resolução ágil de problemas, garantindo uma experiência positiva para o consumidor e mais tranquilidade para sua equipe interna.",
-      cta: "SAIBA MAIS"
+      cta: "SAIBA MAIS",
+      href: "/sac"
     },
     {
       title: "Logística Reversa",
       description: "Gerenciamos todo o processo de devolução, troca, análise técnica e ressarcimento de produtos, com total controle, rastreabilidade e conformidade legal. Nossa estrutura conta com laboratório de amostras, armazenamento inteligente, frota própria e sistemas digitais que garantem segurança, agilidade e redução de custos operacionais.",
-      cta: "SAIBA MAIS"
+      cta: "SAIBA MAIS",
+      href: "/logistica-reversa"
     },
     {
       title: "Logística Promocional",
       description: "Executamos toda a operação de campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para influenciadores, parceiros e clientes em todo o Brasil. Sua marca ganha escala, agilidade e controle total, sem se preocupar com atrasos, extravios ou falhas na entrega.",
-      cta: "SAIBA MAIS"
+      cta: "SAIBA MAIS",
+      href: "/logistica-promocional"
     }
   ],
   features: [

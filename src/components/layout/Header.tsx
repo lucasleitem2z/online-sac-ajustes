@@ -8,11 +8,11 @@ import { cn, LAYOUT } from "@/lib/utils";
 
 const NAV_LINKS = [
   { name: "Home", href: "/" },
-  { name: "Serviços", href: "#solucoes" },
-  { name: "Sobre", href: "#sobre" },
-  { name: "Estrutura", href: "#estrutura" },
-  { name: "Clientes", href: "#clientes" },
-  { name: "Contato", href: "#contato" },
+  { name: "Quem Somos", href: "/quem-somos" },
+  { name: "Diferenciais", href: "/diferenciais" },
+  { name: "Soluções", href: "/solucoes" },
+  { name: "Trabalhe Conosco", href: "/trabalhe-conosco" },
+  { name: "Contato", href: "/contato" },
 ];
 
 export const Header = () => {
@@ -25,20 +25,19 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Define se o header deve ter fundo sólido (Branco)
-  // Isso acontece se houver scroll OU se o menu mobile estiver aberto
+  // O Header fica sólido se rolar a página OU se o menu mobile estiver aberto
   const isSolid = isScrolled || isMobileOpen;
 
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
       isSolid 
-        ? "bg-white py-2 border-gray-100 shadow-sm" // Py-2 para ficar mais compacto ao rolar
+        ? "bg-white py-2 border-gray-100 shadow-sm"
         : "bg-transparent py-5 border-transparent"
     )}>
       <div className={cn(LAYOUT.container, "flex items-center justify-between")}>
         
-        {/* 1. Logo (Atualizado com Image e Lógica de Tamanho/Cor) */}
+        {/* Logo */}
         <Link href="/" className="relative flex items-center z-50" onClick={() => setIsMobileOpen(false)}>
           <div className="relative">
             <Image
@@ -49,14 +48,14 @@ export const Header = () => {
               className={cn(
                 "mx-auto transition-all duration-300 ease-in-out object-contain",
                 isSolid
-                  ? "w-20 md:w-24 invert-0 opacity-100" // Scroll/Menu Aberto: Menor e Cor Original
-                  : "w-28 md:w-32 invert brightness-0"  // Topo Transparente: Maior e Branco
+                  ? "w-20 md:w-24 invert-0 opacity-100"
+                  : "w-28 md:w-32 invert brightness-0"
               )}
             />
           </div>
         </Link>
 
-        {/* 2. Menu Central (Desktop) */}
+        {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8 absolute left-1/2 -translate-x-1/2">
           {NAV_LINKS.map((item) => (
             <Link 
@@ -71,7 +70,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        {/* 3. Área da Direita (Telefone + Botão) */}
+        {/* Right Area */}
         <div className="hidden lg:flex items-center gap-6">
           <a href="tel:1141967777" className={cn(
             "flex items-center gap-2 text-sm font-bold transition-colors",
@@ -108,7 +107,7 @@ export const Header = () => {
 
       {/* Mobile Menu */}
       {isMobileOpen && (
-        <div className="absolute top-[100%] left-0 w-full bg-white border-t border-gray-100 shadow-xl p-6 flex flex-col gap-6 lg:hidden animate-in slide-in-from-top-5 h-[calc(100vh-60px)]">
+        <div className="absolute top-[100%] left-0 w-full bg-white border-t border-gray-100 shadow-xl p-6 flex flex-col gap-6 lg:hidden animate-in slide-in-from-top-5 h-[calc(100vh-60px)] overflow-y-auto pb-20">
            {NAV_LINKS.map((item) => (
             <Link 
               key={item.name} 
@@ -119,7 +118,7 @@ export const Header = () => {
               {item.name}
             </Link>
            ))}
-           <div className="mt-auto pb-8 space-y-4">
+           <div className="mt-4 space-y-4">
              <a href="tel:1141967777" className="text-text-muted flex items-center gap-2 font-bold justify-center py-2">
                 <Phone size={18} className="text-primary"/> (11) 4196-7777
              </a>
