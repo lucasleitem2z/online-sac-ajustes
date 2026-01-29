@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Facebook, Instagram, Linkedin, MapPin, Mail, Phone } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
 import { HOME_CONTENT } from "@/data/home-content";
@@ -28,19 +29,24 @@ export const Footer = () => {
   return (
     <footer className="bg-secondary text-white pt-20 pb-10 border-t border-white/10">
       <div className={LAYOUT.container}>
-        
+
         {/* GRID PRINCIPAL - 4 COLUNAS */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
-          
+
           {/* COLUNA 1: Logo, Sobre e Redes */}
           <div className="space-y-6">
             <Link href="/" className="inline-block">
-               {/* Simulação do Logo Branco */}
-               <div className="font-bold text-3xl tracking-tighter text-white">
-                 ON<span className="font-light">LINE</span>SAC
-               </div>
+              {/* Simulação do Logo Branco */}
+
+              <Image
+                width={120}
+                height={40}
+                src="/images/logo-online-sac.svg"
+                alt="Online Sac"
+                className={`mx-auto transition-all duration-300 ease-in-out w-28 md:w-32 invert brightness-0`}
+              />
             </Link>
-            
+
             <p className="text-blue-100 text-sm leading-relaxed max-w-xs">
               Desde 1987 conectando marcas e consumidores com excelência, qualidade e amor no atendimento.
             </p>
@@ -58,8 +64,8 @@ export const Footer = () => {
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <Link 
-                    href={link.href} 
+                  <Link
+                    href={link.href}
                     className="text-blue-100 hover:text-white hover:translate-x-1 transition-all inline-block text-sm"
                   >
                     {link.label}
@@ -116,9 +122,9 @@ export const Footer = () => {
 
 // Componente Auxiliar para Ícones Sociais (Estilo quadrado arredondado)
 const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
-  <a 
-    href={href} 
-    target="_blank" 
+  <a
+    href={href}
+    target="_blank"
     rel="noopener noreferrer"
     className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-white transition-all duration-300"
   >

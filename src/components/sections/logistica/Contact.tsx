@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/Button";
 import { Send, Phone, Mail, MapPin } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
+import { ContactForm } from "@/components/shared/ContactForm";
 
 export const LogisticaContact = ({ data }: { data: any }) => {
   return (
@@ -31,19 +32,11 @@ export const LogisticaContact = ({ data }: { data: any }) => {
 
           <div className="bg-white text-text-main p-8 rounded-3xl shadow-2xl">
              <h3 className="text-2xl font-bold mb-6 text-center">Fale com Especialista</h3>
-             <form className="space-y-4">
-               <div className="grid grid-cols-2 gap-4">
-                 <input placeholder="Nome" className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary transition-colors" />
-                 <input placeholder="Empresa" className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary transition-colors" />
-               </div>
-               <input placeholder="E-mail Corporativo" className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary transition-colors" />
-               <input placeholder="Telefone / WhatsApp" className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary transition-colors" />
-               <textarea rows={3} placeholder="Descreva sua operação atual..." className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary transition-colors resize-none"></textarea>
-               
-               <Button className="w-full py-4 text-lg" tracking={{ event: "envio_form_logistica", category: "Logistica_LP", label: "Formulario" }}>
-                 SOLICITAR PROPOSTA <Send className="w-5 h-5 ml-2" />
-               </Button>
-             </form>
+
+            <ContactForm
+              btnText="SOLICITAR PROPOSTA"
+              tracking={{ category: "SAC_LP", label: "Formulario_Conversao" }}
+            />
           </div>
 
         </div>

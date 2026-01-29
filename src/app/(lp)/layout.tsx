@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { Outfit } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Metadata } from "next";
+import RDStationScript from "@/lib/RDStationScript";
 
 const outfit = Outfit({ 
   subsets: ["latin"], 
@@ -38,6 +39,8 @@ export default function LandingPageLayout({
           {children}
         </main>
         {/* SEM FOOTER PADRÃO (A LP tem seu próprio rodapé de contato se necessário) */}
+
+        <RDStationScript />
       </body>
     </html>
   );
