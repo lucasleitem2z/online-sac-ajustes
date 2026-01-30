@@ -43,7 +43,7 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
     // Simulação de envio
     await new Promise((resolve) => setTimeout(resolve, 1500));
     
-    alert("Mensagem enviada com sucesso! (Simulação)");
+    // alert("Mensagem enviada com sucesso! (Simulação)");
     setIsLoading(false);
     setPhone(""); // Limpa o telefone após envio
     // Opcional: Limpar o form todo resetando o e.target se necessário
@@ -61,6 +61,7 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
               required 
               type="text" 
               placeholder="Nome" 
+              name="nome"
               className={inputStyles} 
             />
         </div>
@@ -71,6 +72,7 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
               required 
               type="text" 
               placeholder="Empresa" 
+              name="empresa"
               className={inputStyles} 
             />
         </div>
@@ -82,6 +84,7 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
             id="email"
             required 
             type="email" 
+            name="email"
             placeholder="E-mail Corporativo" 
             className={inputStyles} 
         />
@@ -97,6 +100,7 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
             className={inputStyles}
             value={phone} // Valor controlado pelo estado
             onChange={handlePhoneChange} // Função da máscara
+            name="tel"
             maxLength={16} // Limite de caracteres da máscara
         />
       </div>
@@ -108,6 +112,7 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
             required 
             rows={3} 
             placeholder="Descreva seu desafio atual..." 
+            name="message"
             className={cn(inputStyles, "resize-none")}
         ></textarea>
       </div>
