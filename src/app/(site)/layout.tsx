@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import "m2z-content-editor/styles.css";
 import "@/styles/globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
