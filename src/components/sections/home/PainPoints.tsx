@@ -1,9 +1,26 @@
 "use client";
-import { motion } from "framer-motion";
-import { AlertCircle, XCircle } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
 
-export const PainPointsSection = ({ data }: { data: any }) => {
+import { motion } from "framer-motion";
+import { cn, LAYOUT } from "@/lib/utils";
+// 1. Importamos AMBOS os componentes do seu pacote
+import { EditableText, EditableIcon } from "m2z-content-editor";
+
+const DEFAULT_DATA = {
+  title: "Sinais que sua operação está travada",
+  subtitle: "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
+  items: [
+    "Processos manuais que consomem horas da equipe",
+    "Falta de visibilidade dos dados em tempo real",
+    "Sistemas antigos que não conversam entre si",
+    "Dependência excessiva de planilhas complexas",
+    "Dificuldade em treinar novos colaboradores",
+    "Perda de vendas por falta de agilidade no atendimento"
+  ]
+};
+
+export const PainPointsSection = ({ data }: { data?: any }) => {
+  const content = data || DEFAULT_DATA;
+
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -19,7 +36,6 @@ export const PainPointsSection = ({ data }: { data: any }) => {
 
   return (
     <section className={cn("bg-gray-50 relative overflow-hidden", LAYOUT.sectionPadding)}>
-      {/* Elemento decorativo de fundo */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-red-50 rounded-full blur-3xl opacity-60 pointer-events-none transform translate-x-1/2 -translate-y-1/2"></div>
 
       <div className={LAYOUT.container}>
@@ -32,12 +48,20 @@ export const PainPointsSection = ({ data }: { data: any }) => {
           <span className="text-red-500 font-bold tracking-widest text-sm uppercase mb-3 block">
             Sinais de Alerta
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 leading-tight">
-            {data.title}
-          </h2>
-          <p className="text-lg text-text-muted">
-            {data.subtitle}
-          </p>
+          
+          <EditableText
+            id="pain_section_title"
+            tag="h2"
+            defaultValue={content.title}
+            className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight"
+          />
+
+          <EditableText
+            id="pain_section_subtitle"
+            tag="p"
+            defaultValue={content.subtitle}
+            className="text-lg text-gray-600"
+          />
         </motion.div>
 
         <motion.div 
@@ -47,7 +71,7 @@ export const PainPointsSection = ({ data }: { data: any }) => {
           viewport={{ once: true, margin: "-100px" }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {data.items.map((item: string, idx: number) => (
+          {content.items.map((item: string, idx: number) => (
             <motion.div
               key={idx}
               variants={itemAnim}
@@ -56,11 +80,22 @@ export const PainPointsSection = ({ data }: { data: any }) => {
             >
               <div className="flex items-start gap-4">
                 <div className="bg-red-50 p-3 rounded-xl shrink-0 group-hover:bg-red-500 group-hover:text-white transition-colors duration-300">
-                  <XCircle className="w-6 h-6 text-red-500 group-hover:text-white" />
+                  {/* ATUALIZAÇÃO AQUI: Substituímos o <XCircle> pelo <EditableIcon> */}
+                  <EditableIcon
+                    id={`pain_icon_${idx}`} // ID Único para cada card
+                    iconName="XCircle"      // O ícone padrão inicial
+                    size={24}
+                    // Mantivemos as classes para garantir a cor vermelha e o hover branco
+                    className="text-red-500 group-hover:text-white transition-colors duration-300"
+                  />
                 </div>
-                <p className="text-text-main font-medium leading-relaxed group-hover:text-red-900 transition-colors">
-                  {item}
-                </p>
+                
+                <EditableText
+                  id={`pain_item_${idx}`} 
+                  tag="p"
+                  defaultValue={item}
+                  className="text-gray-700 font-medium leading-relaxed group-hover:text-red-900 transition-colors flex-1"
+                />
               </div>
             </motion.div>
           ))}
