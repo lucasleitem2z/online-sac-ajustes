@@ -6,6 +6,7 @@ import { cn, LAYOUT } from "@/lib/utils";
 import { EditableText, EditableIcon } from "m2z-content-editor";
 
 const DEFAULT_DATA = {
+  topTitle: "Sinais de Alerta",
   title: "Sinais que sua operação está travada",
   subtitle: "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
   items: [
@@ -45,9 +46,13 @@ export const PainPointsSection = ({ data }: { data?: any }) => {
           viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="text-red-500 font-bold tracking-widest text-sm uppercase mb-3 block">
-            Sinais de Alerta
-          </span>
+
+          <EditableText
+            id="pain_section_top_title"
+            tag="span"
+            defaultValue={content.topTitle}
+            className="text-red-500 font-bold tracking-widest text-sm uppercase mb-3 block"
+          />
           
           <EditableText
             id="pain_section_title"

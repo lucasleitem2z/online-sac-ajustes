@@ -12,7 +12,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.29.2",
     "lucide-react": "^0.563.0",
-    "m2z-content-editor": "^0.0.3",
+    "m2z-content-editor": "^0.4.1",
     "next": "16.1.6",
     "ninetwo-user-tracking": "^1.2.1",
     "ninetwo-wpp-btn": "^1.2.5",

@@ -7,6 +7,7 @@ export const HOME_CONTENT = {
     cta: "FALE COM UM ESPECIALISTA!",
   },
   painPoints: {
+    topTitle: "Sinais de Alerta",
     title: "Sua operação está travando o crescimento da sua marca?",
     subtitle: "Com quais destes desafios você se identifica?",
     items: [
