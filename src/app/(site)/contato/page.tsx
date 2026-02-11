@@ -4,7 +4,7 @@ import { SITE_CONTENT } from "@/data/site-content";
 import { HOME_CONTENT } from "@/data/home-content";
 
 
-export const metadata = { title: "Contato | Online SAC" };
+export const metadata = { title: "Contato | On Line SAC" };
 
 export default function ContatoPage() {
   const data = HOME_CONTENT;
@@ -13,7 +13,7 @@ export default function ContatoPage() {
     <div className="flex flex-col w-full">
       <InternalHero 
         title="CONTATO" 
-        subtitle="Fale com a Online SAC" 
+        subtitle="Fale com a On Line SAC" 
       />
       
       {/* Agora a prop 'contactInfo' corresponde à definição do componente */}

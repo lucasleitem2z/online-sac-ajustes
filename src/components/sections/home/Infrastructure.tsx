@@ -99,7 +99,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                     <EditableImage 
                       id="infra_img_main"
                       src="/images/infrastructure/infra_01.avif"
-                      alt="Operação de Call Center Online SAC"
+                      alt="Operação de Call Center On Line SAC"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />

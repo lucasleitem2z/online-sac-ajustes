@@ -16,11 +16,11 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Online SAC | Especialistas em SAC, Logística Reversa e Promocional",
+  title: "On Line SAC | Especialistas em SAC, Logística Reversa e Promocional",
   description: "Há mais de 38 anos oferecendo soluções completas de terceirização de SAC, Call Center, Logística Reversa e Logística Promocional para grandes marcas.",
   keywords: ["Terceirização de SAC", "Logística Reversa", "Logística Promocional", "Call Center", "Atendimento ao Consumidor"],
   openGraph: {
-    title: "Online SAC - Soluções Integradas de Atendimento e Logística",
+    title: "On Line SAC - Soluções Integradas de Atendimento e Logística",
     description: "Transforme sua operação com quem é especialista há 38 anos. SAC Multicanal e Logística Estratégica.",
     images: ["/images/hero/hero_01.avif"], // Usando a imagem do Hero como preview
     locale: "pt_BR",

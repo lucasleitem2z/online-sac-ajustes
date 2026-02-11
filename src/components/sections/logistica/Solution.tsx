@@ -48,7 +48,7 @@ export const LogisticaSolution = ({ data }: { data: any }) => {
            {/* Imagem de Frota/Logística */}
            <Image 
              src="/images/infrastructure/infra_03.avif" 
-             alt="Logística Online SAC" 
+             alt="Logística On Line SAC" 
              fill 
              className="object-cover"
            />

@@ -2,12 +2,12 @@ import { InternalHero } from "@/components/shared/InternalHero";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { LAYOUT } from "@/lib/utils";
 
-export const metadata = { title: "Trabalhe Conosco | Online SAC" };
+export const metadata = { title: "Trabalhe Conosco | On Line SAC" };
 
 export default function TrabalheConoscoPage() {
   return (
     <div className="flex flex-col w-full">
-      <InternalHero title="TRABALHE CONOSCO" subtitle="Construa sua carreira com a Online SAC!" />
+      <InternalHero title="TRABALHE CONOSCO" subtitle="Construa sua carreira com a On Line SAC!" />
 
       <section className={LAYOUT.sectionPadding}>
         <div className={LAYOUT.container}>

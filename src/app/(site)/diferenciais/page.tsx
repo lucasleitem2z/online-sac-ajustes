@@ -3,7 +3,7 @@ import { LAYOUT } from "@/lib/utils";
 import { SITE_CONTENT } from "@/data/site-content";
 import { CheckCircle2 } from "lucide-react";
 
-export const metadata = { title: "Diferenciais | Online SAC" };
+export const metadata = { title: "Diferenciais | On Line SAC" };
 
 export default function DiferenciaisPage() {
   return (

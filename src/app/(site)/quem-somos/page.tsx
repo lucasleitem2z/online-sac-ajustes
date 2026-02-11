@@ -5,7 +5,7 @@ import { LAYOUT, cn } from "@/lib/utils";
 import { SITE_CONTENT } from "@/data/site-content";
 import { Target, Eye, Heart, Headset, Microscope, Warehouse } from "lucide-react";
 
-export const metadata = { title: "Quem Somos | Online SAC" };
+export const metadata = { title: "Quem Somos | On Line SAC" };
 
 export default function QuemSomosPage() {
   const { about } = SITE_CONTENT;
@@ -25,7 +25,7 @@ export default function QuemSomosPage() {
              <div className="relative h-[400px] bg-gray-100 rounded-3xl overflow-hidden shadow-lg">
                 {/* Substitua por uma foto real da equipe/escritório */}
                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-bold bg-gray-200">
-                   <Image src="/images/hero/hero_01.avif" alt="História Online SAC" fill className="object-cover" />
+                   <Image src="/images/hero/hero_01.avif" alt="História On Line SAC" fill className="object-cover" />
                 </div>
              </div>
           </div>

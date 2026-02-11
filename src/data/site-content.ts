@@ -1,7 +1,7 @@
 export const SITE_CONTENT = {
   about: {
     title: "Conectando marcas e consumidores desde 1987",
-    intro: "Desde 1987, a Online SAC atua com excelência na prestação de serviços de atendimento ao consumidor e soluções logísticas, com um único objetivo: ajudar empresas a fortalecerem o relacionamento com seus clientes e a fidelizarem suas marcas.",
+    intro: "Desde 1987, a On Line SAC atua com excelência na prestação de serviços de atendimento ao consumidor e soluções logísticas, com um único objetivo: ajudar empresas a fortalecerem o relacionamento com seus clientes e a fidelizarem suas marcas.",
     history: "Construímos nossa trajetória com base na oferta de serviços de alto nível, combinando estrutura, tecnologia e uma equipe preparada para entregar qualidade, transparência e agilidade em cada operação. Mais do que atender, conectamos marcas e pessoas por meio de experiências positivas. Ao longo de quase quatro décadas, evoluímos constantemente para acompanhar as transformações do mercado e as novas necessidades das empresas, sempre mantendo nosso compromisso com a eficiência, o respeito e a confiança.",
     mission: "Ser a primeira escolha para conectar sua empresa ao seu cliente, com qualidade, respeito e simpatia.",
     vision: "Ser a maior e melhor empresa de serviços de atendimento ao consumidor, reconhecida pela ética, competência, inteligência e amor pelo que faz.",

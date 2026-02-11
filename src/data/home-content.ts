@@ -4,7 +4,7 @@ export const HOME_CONTENT = {
   hero: {
     title: "Atendimento e logística que geram confiança, controle e resultado",
     subtitle:
-      "Há mais de 38 anos, a Online SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
+      "Há mais de 38 anos, a On Line SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
     cta: "FALE COM UM ESPECIALISTA!",
   },
   painPoints: {
@@ -21,11 +21,11 @@ export const HOME_CONTENT = {
     ],
   },
   solution: {
-    title: "A ONLINE SAC é a SOLUÇÃO!",
+    title: "A On Line SAC é a SOLUÇÃO!",
     subtitle:
       "O parceiro que cuida da sua operação para você focar no crescimento",
     description:
-      "A Online SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Atuamos como um verdadeiro braço operacional das marcas, assumindo processos críticos como SAC multicanal, logística reversa, ressarcimento de produtos e logística promocional, com foco total em eficiência, controle, segurança e experiência do cliente.",
+      "A On Line SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Atuamos como um verdadeiro braço operacional das marcas, assumindo processos críticos como SAC multicanal, logística reversa, ressarcimento de produtos e logística promocional, com foco total em eficiência, controle, segurança e experiência do cliente.",
     details:
       "Contamos com uma estrutura robusta, tecnologia própria, laboratório de amostras, frota dedicada e uma operação preparada para atender marcas de médio e grande porte em todo o Brasil. Mais do que terceirizar processos, ajudamos sua empresa a ganhar produtividade, reduzir custos, proteger sua reputação e encantar seus clientes.",
   },
@@ -33,7 +33,7 @@ export const HOME_CONTENT = {
     {
       title: "SAC Multicanal",
       description:
-        "Atendimento ao consumidor com excelência, representando a sua marca em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como Reclame Aqui. Nossa operação é integrada, monitorada em tempo real e focada na resolução ágil de problemas, garantindo uma experiência positiva para o consumidor e mais tranquilidade para sua equipe interna.",
+        "Atendimento ao consumidor com excelência, representando a sua marca em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como Reclame AQUI . Nossa operação é integrada, monitorada em tempo real e focada na resolução ágil de problemas, garantindo uma experiência positiva para o consumidor e mais tranquilidade para sua equipe interna.",
       cta: "SAIBA MAIS",
       href: "/sac",
       image: "/images/services/sac.webp",
@@ -96,7 +96,7 @@ export const HOME_CONTENT = {
   contact: {
     title: "Vamos falar sobre a sua operação?",
     description:
-      "Fale com um de nossos especialistas e descubra como a Online SAC pode transformar seu SAC, sua logística reversa e suas campanhas promocionais em uma operação eficiente, segura e escalável.",
+      "Fale com um de nossos especialistas e descubra como a On Line SAC pode transformar seu SAC, sua logística reversa e suas campanhas promocionais em uma operação eficiente, segura e escalável.",
     phones: ["(11) 4196-7777"],
     email: "comercial01@onlinesac.com.br",
     address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000",

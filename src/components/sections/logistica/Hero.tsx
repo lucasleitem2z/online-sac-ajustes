@@ -13,7 +13,7 @@ export const LogisticaHero = ({ data }: { data: any }) => {
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/hero/hero_01.avif"
-          alt="Logística Reversa Online SAC"
+          alt="Logística Reversa On Line SAC"
           fill
           className="object-cover opacity-30"
           priority

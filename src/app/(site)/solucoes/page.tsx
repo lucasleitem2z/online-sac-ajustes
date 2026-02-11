@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 
-export const metadata = { title: "Soluções | Online SAC" };
+export const metadata = { title: "Soluções | On Line SAC" };
 
 export default function SolucoesPage() {
   return (

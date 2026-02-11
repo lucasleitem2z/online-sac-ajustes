@@ -3,7 +3,7 @@
 export const LOGISTICA_CONTENT = {
   hero: {
     title: "Sua operação de devoluções está gerando prejuízo e insatisfação?",
-    subtitle: "Terceirize sua Logística Reversa com a Online SAC e tenha uma operação completa, segura e rastreável, da coleta ao ressarcimento, com total controle e eficiência.",
+    subtitle: "Terceirize sua Logística Reversa com a On Line SAC e tenha uma operação completa, segura e rastreável, da coleta ao ressarcimento, com total controle e eficiência.",
     cta: "VAMOS FALAR SOBRE SUA OPERAÇÃO?",
     trustBar: "Mais de 38 anos de experiência em logística a serviço da sua marca."
   },
@@ -23,11 +23,11 @@ export const LOGISTICA_CONTENT = {
   solution: {
     title: "A logística reversa que protege sua marca e seu resultado",
     description: [
-      "É exatamente para resolver esses desafios que a Online SAC estruturou uma operação de Logística Reversa completa, segura e totalmente rastreável.",
+      "É exatamente para resolver esses desafios que a On Line SAC estruturou uma operação de Logística Reversa completa, segura e totalmente rastreável.",
       "Recebemos, analisamos, armazenamos e damos a destinação correta aos produtos, com ambientes segmentados por tipo de item, controle de acesso, monitoramento 24h e processos certificados. Tudo integrado a um sistema digital que permite acompanhar cada etapa em tempo real.",
       "Enquanto cuidamos de toda a operação, sua empresa ganha previsibilidade, redução de perdas, conformidade legal e uma experiência muito mais positiva para o consumidor."
     ],
-    cta: "TERCEIRIZE SUA LOGÍSTICA REVERSA COM A ONLINE SAC!"
+    cta: "TERCEIRIZE SUA LOGÍSTICA REVERSA COM A On Line SAC!"
   },
   features: {
     title: "Muito mais que devolução. Uma operação completa",
@@ -42,7 +42,7 @@ export const LOGISTICA_CONTENT = {
   },
   storage: {
     title: "Armazenagem segura, organizada e preparada",
-    description: "Uma logística reversa eficiente começa com um armazenamento estruturado. Na Online SAC, seus produtos ficam em um centro logístico preparado para garantir integridade e rastreabilidade.",
+    description: "Uma logística reversa eficiente começa com um armazenamento estruturado. Na On Line SAC, seus produtos ficam em um centro logístico preparado para garantir integridade e rastreabilidade.",
     highlight: "Mais de 1.600 m² de estrutura própria com controle rigoroso.",
     items: [
       { title: "Ambientes segmentados", desc: "Salas separadas por tipo de produto, com controle de acesso." },
@@ -61,14 +61,14 @@ export const LOGISTICA_CONTENT = {
   testimonials: {
     title: "Quem confia, recomenda",
     items: [
-      { quote: "A Online SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.", author: "Fabiana Antunes", role: "Diretora de Logística" },
-      { quote: "Reduzimos custos, perdas e reclamações depois que terceirizamos nossa logística reversa com a Online SAC.", author: "Miguel Tavares", role: "Gerente de Operações" },
+      { quote: "A On Line SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.", author: "Fabiana Antunes", role: "Diretora de Logística" },
+      { quote: "Reduzimos custos, perdas e reclamações depois que terceirizamos nossa logística reversa com a On Line SAC.", author: "Miguel Tavares", role: "Gerente de Operações" },
       { quote: "A estrutura de armazenagem e o sistema digital trouxeram segurança e eficiência para nossa operação.", author: "Luiz Miranda", role: "Gerente de Supply Chain" }
     ]
   },
   contact: {
     title: "Otimize sua logística reversa com quem é especialista",
-    subtitle: "Fale com a Online SAC e descubra como podemos estruturar uma operação de logística reversa completa, segura e eficiente para sua empresa.",
+    subtitle: "Fale com a On Line SAC e descubra como podemos estruturar uma operação de logística reversa completa, segura e eficiente para sua empresa.",
     info: {
       phone: "(11) 4196-7777",
       email: "comercial01@onlinesac.com.br",
