@@ -71,7 +71,7 @@ export const ClientsSection = () => {
            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
              Grandes marcas que movem o mercado
            </h2>
-           <p className="text-text-muted max-w-2xl mx-auto">
+           <p className="text-text-muted max-w-2xl mx-auto text-lg text-gray-900">
              Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo.
            </p>
         </div>

@@ -65,7 +65,7 @@ export const PainPointsSection = ({ data }: { data?: any }) => {
             id="pain_section_subtitle"
             tag="p"
             defaultValue={content.subtitle}
-            className="text-lg text-gray-600"
+            className="text-lg text-gray-800"
           />
         </motion.div>
 
@@ -99,7 +99,7 @@ export const PainPointsSection = ({ data }: { data?: any }) => {
                   id={`pain_item_${idx}`} 
                   tag="p"
                   defaultValue={item}
-                  className="text-gray-700 font-medium leading-relaxed group-hover:text-red-900 transition-colors flex-1"
+                  className="text-gray-900 font-lg leading-relaxed group-hover:text-red-900 transition-colors flex-1"
                 />
               </div>
             </motion.div>

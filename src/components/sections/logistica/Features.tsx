@@ -29,7 +29,7 @@ export const LogisticaFeatures = ({ data }: { data: any }) => {
                   <Icon size={24} />
                 </div>
                 <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                <p className="text-blue-100/80 leading-relaxed text-sm">
+                <p className="text-blue-100/90 leading-relaxed text-md">
                   {item.desc}
                 </p>
               </motion.div>

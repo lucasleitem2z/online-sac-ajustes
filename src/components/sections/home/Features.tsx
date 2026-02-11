@@ -44,7 +44,7 @@ export const FeaturesSection = ({ data }: { data: any }) => {
                   </div>
                   <div>
                     <h4 className="font-bold text-xl mb-3 text-white group-hover:text-primary transition-colors">{item.title}</h4>
-                    <p className="text-blue-100/70 text-sm leading-relaxed">{item.desc}</p>
+                    <p className="text-blue-white text-lg leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </motion.div>

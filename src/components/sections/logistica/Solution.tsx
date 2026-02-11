@@ -22,7 +22,7 @@ export const LogisticaSolution = ({ data }: { data: any }) => {
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{data.title}</h2>
           
-          <div className="space-y-4 text-text-muted text-lg leading-relaxed">
+          <div className="space-y-4 text-gray-700 text-lg leading-relaxed">
             {data.description.map((text: string, i: number) => (
               <p key={i}>{text}</p>
             ))}

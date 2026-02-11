@@ -39,12 +39,13 @@ export default function SacPage() {
       {/* Reutilizando Marquee de Clientes */}
       <ClientsSection />
 
-      <TrackView eventName="view_benefits" category="SAC_LP" label="Beneficios">
-        <SacBenefits data={data.benefits} />
-      </TrackView>
-
       <TrackView eventName="view_testimonials" category="SAC_LP" label="Depoimentos">
         <SacTestimonials data={data.testimonials} />
+      </TrackView>
+
+
+      <TrackView eventName="view_benefits" category="SAC_LP" label="Beneficios">
+        <SacBenefits data={data.benefits} />
       </TrackView>
 
       <TrackView eventName="view_contact" category="SAC_LP" label="Contato">

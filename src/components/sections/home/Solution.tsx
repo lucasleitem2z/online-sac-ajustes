@@ -56,8 +56,8 @@ export const SolutionSection = ({ data }: { data: any }) => {
           </div>
           
           <div className="space-y-6 text-text-muted leading-relaxed text-lg">
-            <p>{data.description}</p>
-            <p className="border-l-4 border-primary pl-6 italic text-gray-700 bg-gray-50 py-4 rounded-r-lg">
+            <p className="text-gray-800">{data.description}</p>
+            <p className="border-l-4 border-primary pl-6 italic text-gray-900 bg-gray-50 py-4 rounded-r-lg">
               {data.details}
             </p>
           </div>

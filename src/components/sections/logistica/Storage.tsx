@@ -15,7 +15,7 @@ export const LogisticaStorage = ({ data }: { data: any }) => {
           {/* Lado Texto + Grid de Ícones */}
           <div className="order-2 lg:order-1">
              <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 leading-tight">{data.title}</h2>
-             <p className="text-lg text-text-muted mb-4">{data.description}</p>
+             <p className="text-lg text-gray-700 mb-4">{data.description}</p>
              <p className="text-lg font-bold text-primary mb-10">{data.highlight}</p>
 
              <div className="grid sm:grid-cols-2 gap-6">
@@ -35,7 +35,7 @@ export const LogisticaStorage = ({ data }: { data: any }) => {
                      </div>
                      <div>
                        <h4 className="font-bold text-text-main text-sm">{item.title}</h4>
-                       <p className="text-xs text-text-muted mt-1 leading-relaxed">{item.desc}</p>
+                       <p className="text-md text-gray-700 mt-1 leading-relaxed">{item.desc}</p>
                      </div>
                    </motion.div>
                  )

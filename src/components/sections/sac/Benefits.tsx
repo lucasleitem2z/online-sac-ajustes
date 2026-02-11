@@ -21,12 +21,12 @@ export const SacBenefits = ({ data }: { data: any }) => {
                viewport={{ once: true }}
                className="flex gap-4"
              >
-               <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0 text-green-600 mt-1">
+               <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 text-blue-600 mt-1">
                  <Check strokeWidth={3} size={20} />
                </div>
                <div>
                  <h3 className="font-bold text-xl text-text-main mb-2">{item.title}</h3>
-                 <p className="text-text-muted leading-relaxed">{item.desc}</p>
+                 <p className="leading-relaxed text-gray-700">{item.desc}</p>
                </div>
              </motion.div>
           ))}

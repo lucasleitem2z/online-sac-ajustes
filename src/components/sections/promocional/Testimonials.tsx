@@ -20,7 +20,7 @@ export const PromoTestimonials = ({ data }: { data: any }) => {
               className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col hover:-translate-y-1 transition-transform duration-300"
             >
               <Quote className="text-primary/20 w-10 h-10 mb-4" />
-              <p className="text-text-muted italic mb-6 flex-grow text-lg">"{item.quote}"</p>
+              <p className="text-gray-700 italic mb-6 flex-grow text-lg">"{item.quote}"</p>
               <div className="mt-auto border-t border-gray-100 pt-4">
                 <p className="font-bold text-text-main">{item.author}</p>
                 <p className="text-sm text-primary">{item.role}</p>

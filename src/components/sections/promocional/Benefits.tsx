@@ -20,12 +20,12 @@ export const PromoBenefits = ({ data }: { data: any }) => {
                viewport={{ once: true }}
                className="flex gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors"
              >
-               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 text-primary mt-1">
+               <div className="w-10 h-10 rounded-full bg-blue-700/10 flex items-center justify-center shrink-0 text-blue-700 mt-1">
                  <CheckCircle strokeWidth={2.5} size={20} />
                </div>
                <div>
                  <h3 className="font-bold text-xl text-text-main mb-2">{item.title}</h3>
-                 <p className="text-text-muted leading-relaxed text-sm">{item.desc}</p>
+                 <p className="text-gray-700 leading-relaxed text-lg">{item.desc}</p>
                </div>
              </motion.div>
           ))}

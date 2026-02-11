@@ -30,7 +30,7 @@ export const LogisticaPainPoints = ({ data }: { data: any }) => {
                 </div>
                 <div>
                     <h3 className="font-bold text-lg text-text-main mb-2 group-hover:text-red-600 transition-colors">{item.title}</h3>
-                    <p className="text-text-muted leading-relaxed text-sm">
+                    <p className="leading-relaxed text-md">
                         {item.desc}
                     </p>
                 </div>

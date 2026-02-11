@@ -16,7 +16,7 @@ export const LogisticaLab = ({ data }: { data: any }) => {
             {data.title}
           </h2>
           
-          <p className="text-xl text-text-muted leading-relaxed max-w-3xl mx-auto mb-10">
+          <p className="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto mb-10">
             {data.description}
           </p>
 
