@@ -17,8 +17,7 @@ export function Providers({ children }: ProvidersProps) {
   return (
     <TrackingProvider gtmId="GTM-5B4KQ78K" debug>
       <VisualEditorProvider 
-        projectId="meu_projeto_teste_01"
-        authUrl="https://app.seusistema.com" // Opcional
+        projectId="online-sac"
       >
         {children}
       </VisualEditorProvider>
