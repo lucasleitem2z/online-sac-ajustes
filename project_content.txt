@@ -1,0 +1,4110 @@
+
+========================================
+ESTRUTURA DE DIRETÓRIOS E ARQUIVOS
+========================================
+.
+├── README.md
+├── eslint.config.mjs
+├── get_project.sh
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── project_content.txt
+├── public
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── images
+│   │   ├── cliente
+│   │   │   └── bg_01.jpg
+│   │   ├── hero
+│   │   │   └── hero_01.avif
+│   │   ├── infrastructure
+│   │   │   ├── infra_01.avif
+│   │   │   ├── infra_02.avif
+│   │   │   └── infra_03.avif
+│   │   ├── logo-online-sac-white.png
+│   │   ├── logo-online-sac.png
+│   │   ├── logo-online-sac.svg
+│   │   ├── portfolio
+│   │   │   ├── 3-coracoes.jpg
+│   │   │   ├── adria-life-plus.jpg
+│   │   │   ├── allpharma.jpg
+│   │   │   ├── amanco.jpg
+│   │   │   ├── anhembi.jpg
+│   │   │   ├── aurora.jpg
+│   │   │   ├── basilar.jpg
+│   │   │   ├── bauducco.jpg
+│   │   │   ├── bel.jpg
+│   │   │   ├── bela-vista.jpg
+│   │   │   ├── belliz-company.jpg
+│   │   │   ├── bembrasil.jpg
+│   │   │   ├── bettanin.jpg
+│   │   │   ├── bic.jpg
+│   │   │   ├── bonduelle.jpg
+│   │   │   ├── brf.jpg
+│   │   │   ├── brown-forman.jpg
+│   │   │   ├── c-vale.jpg
+│   │   │   ├── cacau-show.jpg
+│   │   │   ├── campari.jpg
+│   │   │   ├── castrolanda.jpg
+│   │   │   ├── catupiry.jpg
+│   │   │   ├── ccm.webp
+│   │   │   ├── cepera.jpg
+│   │   │   ├── ceratti.jpg
+│   │   │   ├── cmoc.jpg
+│   │   │   ├── cna.jpg
+│   │   │   ├── combe.jpg
+│   │   │   ├── crs.jpg
+│   │   │   ├── dori.jpg
+│   │   │   ├── fini.jpg
+│   │   │   ├── flora.jpg
+│   │   │   ├── forno-de-minas.jpg
+│   │   │   ├── frigo-estrela.jpg
+│   │   │   ├── froneri.jpg
+│   │   │   ├── gomes-da-costa.jpg
+│   │   │   ├── hersheys.jpg
+│   │   │   ├── hikari.jpg
+│   │   │   ├── isabela.jpg
+│   │   │   ├── jalles.jpg
+│   │   │   ├── jbs.jpg
+│   │   │   ├── jucai.jpg
+│   │   │   ├── kuky.jpg
+│   │   │   ├── lider.jpg
+│   │   │   ├── lumileds.jpg
+│   │   │   ├── m-dias.jpg
+│   │   │   ├── nestle.jpg
+│   │   │   ├── ole.jpg
+│   │   │   ├── osram.jpg
+│   │   │   ├── parceiro_01.png
+│   │   │   ├── parceiro_02.png
+│   │   │   ├── parceiro_03.png
+│   │   │   ├── parceiro_04.png
+│   │   │   ├── parceiro_05.png
+│   │   │   ├── parceiro_07.png
+│   │   │   ├── parceiro_08.png
+│   │   │   ├── parceiro_09.png
+│   │   │   ├── payot.jpg
+│   │   │   ├── pernod.jpg
+│   │   │   ├── petroplus.jpg
+│   │   │   ├── philip-morris-international.jpg
+│   │   │   ├── philips-lumileds.jpg
+│   │   │   ├── philips.jpg
+│   │   │   ├── pirahy.jpg
+│   │   │   ├── piraque.jpg
+│   │   │   ├── predilecta.jpg
+│   │   │   ├── proibida.jpg
+│   │   │   ├── quata.jpg
+│   │   │   ├── queensberry.jpg
+│   │   │   ├── richs.jpg
+│   │   │   ├── selmi.jpg
+│   │   │   ├── solito.jpg
+│   │   │   ├── suzano.jpg
+│   │   │   ├── swift.jpg
+│   │   │   ├── sylvamo.jpg
+│   │   │   ├── uauingleza.jpg
+│   │   │   ├── verde-campo.jpg
+│   │   │   ├── vigor.jpg
+│   │   │   ├── vitarella.jpg
+│   │   │   ├── whatsapp_image_atendimento.jpg
+│   │   │   ├── whatsapp_image_operacao.jpg
+│   │   │   ├── zabet.jpg
+│   │   │   ├── zda.jpg
+│   │   │   └── zinho.jpg
+│   │   └── services
+│   │       ├── logistica-promocional.webp
+│   │       ├── logistica-reversa.webp
+│   │       └── sac.webp
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── src
+│   ├── app
+│   │   ├── (lp)
+│   │   │   ├── layout.tsx
+│   │   │   ├── logistica-promocional
+│   │   │   │   └── page.tsx
+│   │   │   ├── logistica-reversa
+│   │   │   │   └── page.tsx
+│   │   │   └── sac
+│   │   │       └── page.tsx
+│   │   ├── (site)
+│   │   │   ├── contato
+│   │   │   │   └── page.tsx
+│   │   │   ├── diferenciais
+│   │   │   │   └── page.tsx
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   │   ├── quem-somos
+│   │   │   │   └── page.tsx
+│   │   │   ├── solucoes
+│   │   │   │   └── page.tsx
+│   │   │   └── trabalhe-conosco
+│   │   │       └── page.tsx
+│   │   ├── favicon.ico
+│   │   └── providers.tsx
+│   ├── components
+│   │   ├── layout
+│   │   │   ├── Footer.tsx
+│   │   │   └── Header.tsx
+│   │   ├── sections
+│   │   │   ├── home
+│   │   │   │   ├── Clients.tsx
+│   │   │   │   ├── Contact.tsx
+│   │   │   │   ├── Features.tsx
+│   │   │   │   ├── Hero.tsx
+│   │   │   │   ├── Infrastructure.tsx
+│   │   │   │   ├── PainPoints.tsx
+│   │   │   │   ├── Services.tsx
+│   │   │   │   └── Solution.tsx
+│   │   │   ├── logistica
+│   │   │   │   ├── Contact.tsx
+│   │   │   │   ├── Features.tsx
+│   │   │   │   ├── Hero.tsx
+│   │   │   │   ├── Lab.tsx
+│   │   │   │   ├── PainPoints.tsx
+│   │   │   │   ├── Solution.tsx
+│   │   │   │   ├── Storage.tsx
+│   │   │   │   └── Testimonials.tsx
+│   │   │   ├── promocional
+│   │   │   │   ├── Benefits.tsx
+│   │   │   │   ├── Contact.tsx
+│   │   │   │   ├── Features.tsx
+│   │   │   │   ├── Hero.tsx
+│   │   │   │   ├── PainPoints.tsx
+│   │   │   │   ├── Solution.tsx
+│   │   │   │   └── Testimonials.tsx
+│   │   │   └── sac
+│   │   │       ├── Benefits.tsx
+│   │   │       ├── Contact.tsx
+│   │   │       ├── Features.tsx
+│   │   │       ├── Hero.tsx
+│   │   │       ├── PainPoints.tsx
+│   │   │       ├── Solution.tsx
+│   │   │       └── Testimonials.tsx
+│   │   ├── shared
+│   │   │   ├── ContactForm.tsx
+│   │   │   └── InternalHero.tsx
+│   │   └── ui
+│   │       └── Button.tsx
+│   ├── data
+│   │   ├── home-content.ts
+│   │   ├── logistica-content.ts
+│   │   ├── promocional-content.ts
+│   │   ├── sac-content.ts
+│   │   └── site-content.ts
+│   ├── lib
+│   │   ├── RDStationScript.tsx
+│   │   └── utils
+│   │       └── index.ts
+│   └── styles
+│       └── globals.css
+├── tsconfig.json
+└── yalc.lock
+
+33 directories, 167 files
+
+
+
+================================================================================
+ARQUIVO: package.json
+================================================================================
+{
+  "name": "online-sac",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.29.2",
+    "lucide-react": "^0.563.0",
+    "m2z-content-editor": "^0.5.1",
+    "next": "16.1.6",
+    "ninetwo-user-tracking": "^1.2.1",
+    "ninetwo-wpp-btn": "^1.2.5",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5"
+  }
+}
+
+
+
+================================================================================
+ARQUIVO: postcss.config.mjs
+================================================================================
+/** @type {import('postcss-load-config').Config} */
+const config = {
+  plugins: {
+    '@tailwindcss/postcss': {},
+  },
+};
+
+export default config;
+
+
+================================================================================
+ARQUIVO: tsconfig.json
+================================================================================
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+
+
+
+================================================================================
+ARQUIVO: src/app/(site)/trabalhe-conosco/page.tsx
+================================================================================
+import { InternalHero } from "@/components/shared/InternalHero";
+import { ContactForm } from "@/components/shared/ContactForm";
+import { LAYOUT } from "@/lib/utils";
+
+export const metadata = { title: "Trabalhe Conosco | Online SAC" };
+
+export default function TrabalheConoscoPage() {
+  return (
+    <div className="flex flex-col w-full">
+      <InternalHero title="TRABALHE CONOSCO" subtitle="Construa sua carreira com a Online SAC!" />
+
+      <section className={LAYOUT.sectionPadding}>
+        <div className={LAYOUT.container}>
+          <div className="grid lg:grid-cols-2 gap-16">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-text-main">Faça parte do nosso time</h2>
+              <div className="space-y-4 text-text-muted text-lg leading-relaxed">
+                <p>Na OnlineSAC, acreditamos que pessoas fazem a diferença. Buscamos profissionais comprometidos, responsáveis e apaixonados por atender bem.</p>
+                <p>Faça parte de uma empresa com quase quatro décadas de história, que investe em estrutura, tecnologia e desenvolvimento humano.</p>
+              </div>
+              <div className="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                 <p className="text-secondary font-bold">Dica:</p>
+                 <p className="text-sm text-text-muted">Anexe seu currículo atualizado e conte um pouco sobre sua experiência no campo de mensagem.</p>
+              </div>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+              <h3 className="text-xl font-bold mb-6">Envie seu Currículo</h3>
+              {/* Reutilizando ContactForm, mas no futuro pode ser um form específico com upload */}
+              <ContactForm 
+                btnText="ENVIAR CURRÍCULO" 
+                tracking={{ category: "Trabalhe_Conosco", label: "Envio_Curriculo" }} 
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(site)/diferenciais/page.tsx
+================================================================================
+import { InternalHero } from "@/components/shared/InternalHero";
+import { LAYOUT } from "@/lib/utils";
+import { SITE_CONTENT } from "@/data/site-content";
+import { CheckCircle2 } from "lucide-react";
+
+export const metadata = { title: "Diferenciais | Online SAC" };
+
+export default function DiferenciaisPage() {
+  return (
+    <div className="flex flex-col w-full">
+      <InternalHero title="DIFERENCIAIS" subtitle="O que nos torna referência em atendimento e logística?" />
+
+      <section className={LAYOUT.sectionPadding}>
+        <div className={LAYOUT.container}>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {SITE_CONTENT.differentials.map((item, idx) => (
+              <div key={idx} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all hover:-translate-y-1">
+                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-secondary">
+                  <CheckCircle2 size={24} />
+                </div>
+                <h3 className="text-xl font-bold text-text-main mb-3">{item.title}</h3>
+                <p className="text-text-muted leading-relaxed text-sm">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(site)/solucoes/page.tsx
+================================================================================
+import { InternalHero } from "@/components/shared/InternalHero";
+import { LAYOUT, cn } from "@/lib/utils";
+import { SITE_CONTENT } from "@/data/site-content";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+
+export const metadata = { title: "Soluções | Online SAC" };
+
+export default function SolucoesPage() {
+  return (
+    <div className="flex flex-col w-full">
+      <InternalHero title="SOLUÇÕES" subtitle="Atendimento, logística e inteligência para sua operação" />
+
+      <div className="flex flex-col gap-0">
+        {SITE_CONTENT.solutions.map((solution, idx) => {
+          const isEven = idx % 2 === 0;
+          return (
+            <section key={idx} className={cn("py-20", isEven ? "bg-white" : "bg-gray-50")}>
+              <div className={LAYOUT.container}>
+                <div className="max-w-4xl mx-auto">
+                  <div className="text-center mb-10">
+                    <h2 className="text-3xl font-bold text-text-main mb-4">{solution.title}</h2>
+                    <p className="text-lg text-text-muted">{solution.desc}</p>
+                  </div>
+                  
+                  <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <div className="grid md:grid-cols-2 gap-y-4 gap-x-8">
+                      {solution.items.map((item, i) => (
+                        <div key={i} className="flex items-start gap-3">
+                          <div className="mt-1 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                            <Check size={12} strokeWidth={3} />
+                          </div>
+                          <span className="text-text-muted font-medium">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-8 text-center pt-8 border-t border-gray-100">
+                        {/* Link para a LP específica */}
+                        <Link href={idx === 0 ? "/sac" : idx === 1 ? "/logistica-reversa" : "/logistica-promocional"}>
+                           <Button variant="outline">SAIBA MAIS DETALHES</Button>
+                        </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )
+        })}
+      </div>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(site)/contato/page.tsx
+================================================================================
+import { InternalHero } from "@/components/shared/InternalHero";
+import { ContactSection } from "@/components/sections/home/Contact";
+import { SITE_CONTENT } from "@/data/site-content";
+import { HOME_CONTENT } from "@/data/home-content";
+
+
+export const metadata = { title: "Contato | Online SAC" };
+
+export default function ContatoPage() {
+  const data = HOME_CONTENT;
+
+  return (
+    <div className="flex flex-col w-full">
+      <InternalHero 
+        title="CONTATO" 
+        subtitle="Fale com a Online SAC" 
+      />
+      
+      {/* Agora a prop 'contactInfo' corresponde à definição do componente */}
+      
+
+        <ContactSection contact={data.contact} />
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(site)/layout.tsx
+================================================================================
+import type { Metadata } from "next";
+import { Outfit } from "next/font/google";
+import "m2z-content-editor/styles.css";
+import "@/styles/globals.css";
+import { cn } from "@/lib/utils";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import RDStationScript from "@/lib/RDStationScript";
+import { Providers } from '../providers';
+
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: "Online SAC | Especialistas em SAC, Logística Reversa e Promocional",
+  description: "Há mais de 38 anos oferecendo soluções completas de terceirização de SAC, Call Center, Logística Reversa e Logística Promocional para grandes marcas.",
+  keywords: ["Terceirização de SAC", "Logística Reversa", "Logística Promocional", "Call Center", "Atendimento ao Consumidor"],
+  openGraph: {
+    title: "Online SAC - Soluções Integradas de Atendimento e Logística",
+    description: "Transforme sua operação com quem é especialista há 38 anos. SAC Multicanal e Logística Estratégica.",
+    images: ["/images/hero/hero_01.avif"], // Usando a imagem do Hero como preview
+    locale: "pt_BR",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="pt-BR" className={outfit.variable}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased")}>
+        <Providers>
+
+          <Header />
+          <main className="flex-grow pb-12">
+            {children}
+          </main>
+          <Footer />
+        </Providers>
+      </body>
+    </html>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(site)/quem-somos/page.tsx
+================================================================================
+import Image from "next/image";
+import { InternalHero } from "@/components/shared/InternalHero";
+import { ClientsSection } from "@/components/sections/home/Clients";
+import { LAYOUT, cn } from "@/lib/utils";
+import { SITE_CONTENT } from "@/data/site-content";
+import { Target, Eye, Heart, Headset, Microscope, Warehouse } from "lucide-react";
+
+export const metadata = { title: "Quem Somos | Online SAC" };
+
+export default function QuemSomosPage() {
+  const { about } = SITE_CONTENT;
+
+  return (
+    <div className="flex flex-col w-full">
+      <InternalHero title="QUEM SOMOS" subtitle={about.title} />
+
+      {/* História */}
+      <section className={LAYOUT.sectionPadding}>
+        <div className={LAYOUT.container}>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+             <div className="space-y-6 text-lg text-text-muted leading-relaxed">
+                <p className="text-xl font-medium text-primary">{about.intro}</p>
+                <p>{about.history}</p>
+             </div>
+             <div className="relative h-[400px] bg-gray-100 rounded-3xl overflow-hidden shadow-lg">
+                {/* Substitua por uma foto real da equipe/escritório */}
+                <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-bold bg-gray-200">
+                   <Image src="/images/hero/hero_01.avif" alt="História Online SAC" fill className="object-cover" />
+                </div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Missão, Visão e Valores */}
+      <section className="bg-gray-50 py-20">
+        <div className={LAYOUT.container}>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { icon: Target, title: "Missão", text: about.mission, color: "text-primary", border: "border-primary" },
+              { icon: Eye, title: "Visão", text: about.vision, color: "text-secondary", border: "border-secondary" },
+              { icon: Heart, title: "Valores", values: about.values, color: "text-primary", border: "border-primary" }
+            ].map((item, idx) => (
+              <div key={idx} className={cn("bg-white p-8 rounded-2xl shadow-sm text-center border-t-4", item.border)}>
+                <item.icon className={cn("w-12 h-12 mx-auto mb-4", item.color)} />
+                <h3 className="font-bold text-xl mb-3 text-text-main">{item.title}</h3>
+                {item.values ? (
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {item.values.map(v => <span key={v} className="bg-gray-100 px-3 py-1 rounded-full text-sm font-bold text-text-muted">{v}</span>)}
+                  </div>
+                ) : (
+                  <p className="text-text-muted">{item.text}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Clientes */}
+      <ClientsSection />
+
+      {/* Infraestrutura */}
+      <section className={LAYOUT.sectionPadding}>
+        <div className={LAYOUT.container}>
+          <h2 className="text-3xl font-bold text-center mb-16 text-text-main">Nossa Infraestrutura</h2>
+          <div className="grid lg:grid-cols-3 gap-8">
+            {[
+               { icon: Headset, img: "/images/infrastructure/infra_01.avif" },
+               { icon: Microscope, img: "/images/infrastructure/infra_02.avif" }, // usando infra_02 como placeholder
+               { icon: Warehouse, img: "/images/infrastructure/infra_03.avif" }
+            ].map((imgData, idx) => (
+              <div key={idx} className="space-y-4 group">
+                 <div className="h-64 bg-gray-200 rounded-2xl relative overflow-hidden shadow-md">
+                    <Image src={imgData.img} alt={about.infra[idx].title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                 </div>
+                 <h3 className="text-xl font-bold flex items-center gap-2 text-text-main">
+                    <imgData.icon className="text-primary w-5 h-5"/> {about.infra[idx].title}
+                 </h3>
+                 <p className="text-text-muted text-sm leading-relaxed">{about.infra[idx].text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(site)/page.tsx
+================================================================================
+"use client"
+import { HOME_CONTENT } from "@/data/home-content";
+import { TrackView } from "ninetwo-user-tracking";
+
+// Componentes
+import { HeroSection } from "@/components/sections/home/Hero";
+import { PainPointsSection } from "@/components/sections/home/PainPoints";
+import { SolutionSection } from "@/components/sections/home/Solution";
+import { ServicesSection } from "@/components/sections/home/Services";
+import { ClientsSection } from "@/components/sections/home/Clients";
+import { FeaturesSection } from "@/components/sections/home/Features";
+import { ContactSection } from "@/components/sections/home/Contact";
+import { cn, LAYOUT } from "@/lib/utils";
+import { InfrastructureSection } from "@/components/sections/home/Infrastructure";
+
+export default function Home() {
+  const data = HOME_CONTENT;
+
+  return (
+    <div className="flex flex-col w-full">
+      {/* 1. Hero */}
+      <TrackView eventName="view_hero" category="Home" label="Hero">
+        <HeroSection data={data.hero} />
+      </TrackView>
+
+      {/* 2. Pain Points */}
+      <TrackView eventName="view_pain_points" category="Home" label="Dores">
+        <PainPointsSection data={data.painPoints} />
+      </TrackView>
+
+      {/* 3. Solution */}
+      <TrackView eventName="view_solution" category="Home" label="Solucao">
+        <SolutionSection data={data.solution} />
+      </TrackView>
+
+      {/* 4. Services */}
+      <TrackView eventName="view_services" category="Home" label="Servicos">
+        <ServicesSection data={data.services} />
+      </TrackView>
+
+      {/* 5. Clients */}
+      <ClientsSection />
+
+      {/* 6. Features */}
+      <TrackView eventName="view_features" category="Home" label="Diferenciais">
+        <FeaturesSection data={data.features} />
+      </TrackView>
+
+      <InfrastructureSection data={data.infrastructure}/>
+
+      {/* 8 & 9. Contact Combined */}
+      <TrackView eventName="view_contact" category="Home" label="Contato">
+        <ContactSection contact={data.contact} />
+      </TrackView>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(lp)/sac/page.tsx
+================================================================================
+'use client'
+
+import { SAC_CONTENT } from "@/data/sac-content";
+import { TrackView } from "ninetwo-user-tracking";
+
+// Componentes da LP
+import { SacHero } from "@/components/sections/sac/Hero";
+import { SacPainPoints } from "@/components/sections/sac/PainPoints";
+import { SacSolution } from "@/components/sections/sac/Solution";
+import { SacFeatures } from "@/components/sections/sac/Features";
+import { SacBenefits } from "@/components/sections/sac/Benefits";
+import { SacTestimonials } from "@/components/sections/sac/Testimonials";
+import { SacContact } from "@/components/sections/sac/Contact";
+
+// Reutilizando Componente da Home
+import { ClientsSection } from "@/components/sections/home/Clients";
+
+export default function SacPage() {
+  const data = SAC_CONTENT;
+
+  return (
+    <div className="flex flex-col w-full">
+      <TrackView eventName="view_hero" category="SAC_LP" label="Hero">
+        <SacHero data={data.hero} />
+      </TrackView>
+
+      <TrackView eventName="view_pain_points" category="SAC_LP" label="Dores">
+        <SacPainPoints data={data.painPoints} />
+      </TrackView>
+
+      <TrackView eventName="view_solution" category="SAC_LP" label="Solucao">
+        <SacSolution data={data.solution} />
+      </TrackView>
+
+      <TrackView eventName="view_features" category="SAC_LP" label="Features">
+        <SacFeatures data={data.features} />
+      </TrackView>
+
+      {/* Reutilizando Marquee de Clientes */}
+      <ClientsSection />
+
+      <TrackView eventName="view_testimonials" category="SAC_LP" label="Depoimentos">
+        <SacTestimonials data={data.testimonials} />
+      </TrackView>
+
+
+      <TrackView eventName="view_benefits" category="SAC_LP" label="Beneficios">
+        <SacBenefits data={data.benefits} />
+      </TrackView>
+
+      <TrackView eventName="view_contact" category="SAC_LP" label="Contato">
+        <SacContact data={data.contact} />
+      </TrackView>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(lp)/logistica-promocional/page.tsx
+================================================================================
+'use client'
+
+import { PROMOCIONAL_CONTENT } from "@/data/promocional-content";
+import { TrackView } from "ninetwo-user-tracking";
+
+// Componentes da LP
+import { PromoHero } from "@/components/sections/promocional/Hero";
+import { PromoPainPoints } from "@/components/sections/promocional/PainPoints";
+import { PromoSolution } from "@/components/sections/promocional/Solution";
+import { PromoFeatures } from "@/components/sections/promocional/Features";
+import { PromoBenefits } from "@/components/sections/promocional/Benefits";
+import { PromoTestimonials } from "@/components/sections/promocional/Testimonials";
+import { PromoContact } from "@/components/sections/promocional/Contact";
+
+// Reutilização da Home
+import { ClientsSection } from "@/components/sections/home/Clients"; 
+
+export default function PromocionalPage() {
+  const data = PROMOCIONAL_CONTENT;
+
+  return (
+    <div className="flex flex-col w-full">
+      <TrackView eventName="view_hero" category="Promo_LP" label="Hero">
+        <PromoHero data={data.hero} />
+      </TrackView>
+
+      <TrackView eventName="view_pain_points" category="Promo_LP" label="Dores">
+        <PromoPainPoints data={data.painPoints} />
+      </TrackView>
+
+      <TrackView eventName="view_solution" category="Promo_LP" label="Solucao">
+        <PromoSolution data={data.solution} />
+      </TrackView>
+
+      <TrackView eventName="view_features" category="Promo_LP" label="Features">
+        <PromoFeatures data={data.features} />
+      </TrackView>
+
+      {/* Marquee de Clientes */}
+      <ClientsSection />
+
+      <TrackView eventName="view_benefits" category="Promo_LP" label="Beneficios">
+        <PromoBenefits data={data.benefits} />
+      </TrackView>
+
+      <TrackView eventName="view_testimonials" category="Promo_LP" label="Depoimentos">
+        <PromoTestimonials data={data.testimonials} />
+      </TrackView>
+
+      <TrackView eventName="view_contact" category="Promo_LP" label="Contato">
+        <PromoContact data={data.contact} />
+      </TrackView>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(lp)/logistica-reversa/page.tsx
+================================================================================
+'use client'
+
+import { LOGISTICA_CONTENT } from "@/data/logistica-content";
+import { TrackView } from "ninetwo-user-tracking";
+
+// Componentes da LP
+import { LogisticaHero } from "@/components/sections/logistica/Hero";
+import { LogisticaPainPoints } from "@/components/sections/logistica/PainPoints";
+import { LogisticaSolution } from "@/components/sections/logistica/Solution";
+import { LogisticaFeatures } from "@/components/sections/logistica/Features";
+import { LogisticaStorage } from "@/components/sections/logistica/Storage";
+import { LogisticaLab } from "@/components/sections/logistica/Lab";
+import { LogisticaTestimonials } from "@/components/sections/logistica/Testimonials";
+import { LogisticaContact } from "@/components/sections/logistica/Contact";
+
+// Reutilização da Home
+import { ClientsSection } from "@/components/sections/home/Clients"; 
+
+export default function LogisticaPage() {
+  const data = LOGISTICA_CONTENT;
+
+  return (
+    <div className="flex flex-col w-full">
+      <TrackView eventName="view_hero" category="Logistica_LP" label="Hero">
+        <LogisticaHero data={data.hero} />
+      </TrackView>
+
+      <TrackView eventName="view_pain_points" category="Logistica_LP" label="Dores">
+        <LogisticaPainPoints data={data.painPoints} />
+      </TrackView>
+
+      <TrackView eventName="view_solution" category="Logistica_LP" label="Solucao">
+        <LogisticaSolution data={data.solution} />
+      </TrackView>
+
+      <TrackView eventName="view_features" category="Logistica_LP" label="Features">
+        <LogisticaFeatures data={data.features} />
+      </TrackView>
+
+      {/* Marquee de Clientes */}
+      <ClientsSection />
+
+      <TrackView eventName="view_storage" category="Logistica_LP" label="Armazenagem">
+        <LogisticaStorage data={data.storage} />
+      </TrackView>
+
+      <TrackView eventName="view_lab" category="Logistica_LP" label="Laboratorio">
+        <LogisticaLab data={data.lab} />
+      </TrackView>
+
+      <TrackView eventName="view_testimonials" category="Logistica_LP" label="Depoimentos">
+        <LogisticaTestimonials data={data.testimonials} />
+      </TrackView>
+
+      <TrackView eventName="view_contact" category="Logistica_LP" label="Contato">
+        <LogisticaContact data={data.contact} />
+      </TrackView>
+    </div>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/(lp)/layout.tsx
+================================================================================
+// src/app/(lp)/layout.tsx
+import "@/styles/globals.css";
+import { Outfit } from "next/font/google";
+import { cn } from "@/lib/utils";
+import { Metadata } from "next";
+import RDStationScript from "@/lib/RDStationScript";
+import { Providers } from "../providers";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: "Terceirização de SAC e Call Center Multicanal | Online SAC",
+  description: "Melhore a experiência do seu cliente. Terceirize seu SAC com atendimento humanizado, multicanal (WhatsApp, 0800, Redes Sociais) e gestão total de qualidade.",
+  keywords: ["SAC Terceirizado", "Call Center", "Atendimento WhatsApp", "Gestão de SAC", "Terceirização de Atendimento"],
+  alternates: {
+    canonical: "/sac",
+  },
+  openGraph: {
+    title: "Sua operação de SAC está travando o crescimento?",
+    description: "Conheça a solução completa de SAC Multicanal da Online SAC. Atendimento ágil e estratégico.",
+    images: ["/images/hero/hero_01.avif"],
+    url: "/sac",
+  },
+};
+
+export default function LandingPageLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="pt-BR" className={outfit.variable}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased")}>
+
+        <Providers>
+          {/* SEM HEADER */}
+          <main className="flex-grow">
+            {children}
+          </main>
+          {/* SEM FOOTER PADRÃO (A LP tem seu próprio rodapé de contato se necessário) */}
+
+        </Providers>
+      </body>
+    </html>
+  );
+}
+
+
+================================================================================
+ARQUIVO: src/app/providers.tsx
+================================================================================
+'use client';
+import RDStationScript from '@/lib/RDStationScript';
+import { TrackingProvider } from 'ninetwo-user-tracking';
+import { NineTwoWppBtn } from 'ninetwo-wpp-btn';
+import { VisualEditorProvider } from "m2z-content-editor";
+
+import { ReactNode } from 'react';
+
+interface ProvidersProps {
+  children: ReactNode;
+}
+
+export function Providers({ children }: ProvidersProps) {
+  // Assuming the ninetwo-user-tracking library is configured to pick up a TRACKING_ID
+  // from environment variables or through its own internal setup.
+  // The plan did not provide a specific TrackingID to pass here.
+  return (
+    <TrackingProvider gtmId="GTM-5B4KQ78K" debug>
+      <VisualEditorProvider 
+        projectId="online-sac"
+      >
+        {children}
+      </VisualEditorProvider>
+      <RDStationScript />
+      {/* <NineTwoWppBtn /> */}
+    </TrackingProvider>
+  );
+} 
+
+
+================================================================================
+ARQUIVO: src/styles/globals.css
+================================================================================
+@import "tailwindcss";
+
+/* TAILWIND V4 - CONFIGURAÇÃO DE TEMA
+  Aqui definimos as variáveis que viram classes (ex: bg-primary)
+*/
+@theme {
+  /* Cores definidas no manual */
+  --color-primary: #e35835;
+  --color-primary-hover: #c94e2f;
+  
+  --color-secondary: #1b4b98;
+  --color-secondary-dark: #153a7a;
+  
+  --color-background: #fcfcff;
+  --color-text-main: #120700;
+  --color-text-muted: #776d85;
+
+  /* Fontes */
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+/* Estilos Globais */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+}
+
+
+================================================================================
+ARQUIVO: src/components/ui/Button.tsx
+================================================================================
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { motion, HTMLMotionProps } from "framer-motion";
+import { cn } from "@/lib/utils";
+
+interface ButtonProps extends HTMLMotionProps<"button"> {
+  variant?: "primary" | "secondary" | "outline" | "outline-white" | "ghost";
+  size?: "sm" | "md" | "lg";
+  href?: string; // Nova propriedade opcional
+  target?: string; // Para abrir em nova aba se necessário
+  tracking?: {
+    event: string;
+    category: string;
+    label: string;
+  };
+}
+
+// Atualizamos o Ref para aceitar botão ou âncora
+export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
+  ({ className, variant = "primary", size = "md", tracking, href, children, ...props }, ref) => {
+    
+    const variants = {
+      primary: "bg-primary text-white hover:bg-primary-hover shadow-lg shadow-orange-900/20 border border-transparent",
+      secondary: "bg-secondary text-white hover:bg-secondary-dark shadow-md border border-transparent",
+      outline: "bg-transparent border-2 border-secondary text-secondary hover:bg-secondary/5",
+      "outline-white": "bg-white/10 border border-white/30 text-white hover:bg-white/20 backdrop-blur-sm",
+      ghost: "bg-transparent text-text-muted hover:text-primary hover:bg-gray-100",
+    };
+
+    const sizes = {
+      sm: "px-4 py-2 text-sm",
+      md: "px-6 py-3 text-base",
+      lg: "px-8 py-4 text-lg font-bold",
+    };
+
+    const styles = cn(
+      "inline-flex items-center justify-center rounded-full font-medium transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 gap-2 cursor-pointer",
+      variants[variant],
+      sizes[size],
+      className
+    );
+
+    const trackingProps = tracking ? {
+      "data-nt-ut-event": tracking.event,
+      "data-nt-ut-category": tracking.category,
+      "data-nt-ut-label": tracking.label,
+    } : {};
+
+    const animationProps = {
+      whileHover: { scale: 1.02 },
+      whileTap: { scale: 0.98 }
+    };
+
+    // SE TIVER HREF: Renderiza como Link (Next.js)
+    if (href) {
+      return (
+        <Link href={href} legacyBehavior passHref>
+          <motion.a
+            ref={ref as React.Ref<HTMLAnchorElement>}
+            className={styles}
+            {...animationProps}
+            {...trackingProps}
+            {...(props as any)} // Cast para evitar conflito de props HTML
+          >
+            {children}
+          </motion.a>
+        </Link>
+      );
+    }
+
+    // SE NÃO TIVER HREF: Renderiza como Botão padrão
+    return (
+      <motion.button
+        ref={ref as React.Ref<HTMLButtonElement>}
+        className={styles}
+        {...animationProps}
+        {...trackingProps}
+        {...props}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+);
+Button.displayName = "Button";
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Hero.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, MessageSquare, RotateCcw, Truck, Mouse } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const HeroSection = ({ data }: { data: any }) => {
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-secondary">
+      
+      {/* 1. Background Image + Overlay Azul Profundo */}
+      <div className="absolute inset-0 z-0">
+         {/* Imagem de escritório ao fundo (Placeholder) */}
+         <div className="absolute inset-0 bg-[url('/images/hero/hero_01.avif')] bg-cover bg-center opacity-40"></div>
+         {/* Gradiente Azul Overlay (Multiplicação para dar o tom da marca) */}
+         <div className="absolute inset-0 bg-secondary/90 mix-blend-multiply"></div>
+         <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 via-transparent to-secondary"></div>
+      </div>
+
+      <div className={cn(LAYOUT.container, "relative z-10 flex flex-col items-center text-center pt-20")}>
+        
+        {/* 2. Top Tag (Pill Shape) */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-white text-sm font-medium tracking-wide"
+        >
+          <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Há mais de 38 anos gerando resultados
+        </motion.div>
+
+        {/* 3. Título Principal */}
+        <motion.h1 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.1] max-w-5xl"
+        >
+          Atendimento e logística que geram <span className="text-primary">confiança e controle.</span>
+        </motion.h1>
+
+        {/* 4. Subtítulo */}
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-lg md:text-xl text-blue-100 max-w-3xl mb-10 leading-relaxed font-light"
+        >
+          {data.subtitle}
+        </motion.p>
+
+        {/* 5. Botões CTA */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+        >
+          <Button 
+            size="lg"
+            className="w-full sm:w-auto shadow-xl shadow-orange-900/20"
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {data.cta} <ArrowRight className="w-5 h-5 ml-2" />
+          </Button>
+          
+          <Button 
+            variant="outline-white"
+            size="lg"
+            className="w-full sm:w-auto"
+            onClick={() => document.getElementById('solucoes')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            Conheça Nossos Serviços
+          </Button>
+        </motion.div>
+
+        {/* 6. Pills de Características (Bottom) */}
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 w-full max-w-4xl"
+        >
+           {[
+             { icon: MessageSquare, text: "SAC Multicanal" },
+             { icon: RotateCcw, text: "Logística Reversa" },
+             { icon: Truck, text: "Logística Promocional" }
+           ].map((item, idx) => (
+             <div key={idx} className="flex items-center justify-center gap-3 bg-white/5 backdrop-blur-sm border border-white/10 p-4 rounded-full text-white font-medium hover:bg-white/10 transition-colors cursor-default">
+               <item.icon className="w-5 h-5 text-primary" />
+               {item.text}
+             </div>
+           ))}
+        </motion.div>
+
+      </div>
+
+      {/* 7. Scroll Indicator */}
+      <motion.div 
+        animate={{ y: [0, 10, 0] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30 hidden md:flex flex-col items-center gap-2"
+      >
+        <span className="text-[10px] uppercase tracking-widest">Scroll</span>
+        <div className="w-[1px] h-8 bg-gradient-to-b from-white/0 via-white/50 to-white/0"></div>
+      </motion.div>
+
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Features.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Monitor, BarChart3, Warehouse, ShieldCheck, MapPin, Globe2 } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const ICONS = [Monitor, BarChart3, Warehouse, ShieldCheck, MapPin, Globe2];
+
+export const FeaturesSection = ({ data }: { data: any }) => {
+  return (
+    <section id="diferenciais" className="bg-secondary text-white py-24 relative overflow-hidden">
+      {/* Pattern de Fundo */}
+      <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      
+      <div className={cn(LAYOUT.container, "relative z-10")}>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-20 max-w-4xl mx-auto"
+        >
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">Por que as grandes marcas confiam?</h2>
+          <p className="text-blue-200 text-lg">Pilares que sustentam uma operação de alta performance.</p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+          {data.map((item: any, idx: number) => {
+            const Icon = ICONS[idx] || ShieldCheck;
+            return (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="group"
+              >
+                <div className="flex gap-6">
+                  <div className="shrink-0 relative">
+                    <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-500 shadow-lg shadow-black/20">
+                      <Icon className="w-7 h-7 text-white" />
+                    </div>
+                    {/* Linha conectora visual (opcional) */}
+                    <div className="absolute top-14 left-7 w-px h-full bg-white/10 group-hover:bg-primary/50 transition-colors md:hidden"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-xl mb-3 text-white group-hover:text-primary transition-colors">{item.title}</h4>
+                    <p className="text-blue-white text-lg leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Contact.tsx
+================================================================================
+"use client";
+import { Button } from "@/components/ui/Button";
+import { Send, Facebook, Instagram, Linkedin, Globe } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import { ContactForm } from "@/components/shared/ContactForm";
+
+// Mapeamento simples: vincula a chave do objeto ao ícone correspondente
+const SOCIAL_ICONS: Record<string, any> = {
+  facebook: Facebook,
+  instagram: Instagram,
+  linkedin: Linkedin,
+};
+
+export const ContactSection = ({ contact }: { contact: any }) => {
+  // Pega o objeto socials de dentro do contact (com um fallback vazio caso não exista)
+  const socials = contact?.socials || {};
+
+  return (
+    <section id="contato" className={cn("bg-white", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-text-main mb-4">{contact.title}</h2>
+              <p className="text-text-muted text-lg mb-8">{contact.description}</p>
+
+              <div className="space-y-2">
+                <p className="font-bold text-text-main">Canais diretos:</p>
+                <p className="text-primary font-bold text-2xl">{contact.phones?.[0]}</p>
+                <p className="text-text-main">{contact.email}</p>
+                
+                {/* Verifica se o objeto tem chaves antes de renderizar a div */}
+                {Object.keys(socials).length > 0 && (
+                  <div className="flex items-center gap-4 pt-6">
+                    {/* Transforma o objeto em um array de arrays para poder usar o .map() */}
+                    {Object.entries(socials).map(([network, url]) => {
+                      if (!url) return null; // Ignora se a URL estiver vazia
+                      
+                      // Busca o ícone no mapa usando a chave (ex: 'facebook'). Se não achar, usa o Globe.
+                      const Icon = SOCIAL_ICONS[network.toLowerCase()] || Globe;
+                      
+                      return (
+                        <a
+                          key={network}
+                          href={url as string}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-12 h-12 bg-white rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-primary hover:border-primary hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                          aria-label={`Siga-nos no ${network}`}
+                          title={`Siga-nos no ${network}`}
+                        >
+                          <Icon className="w-5 h-5" strokeWidth={2} />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <ContactForm
+              tracking={{ category: "Home", label: "Formulario_Contato" }}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Services.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react"; // Os outros ícones foram removidos
+import { Button } from "@/components/ui/Button";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const ServicesSection = ({ data }: { data: any }) => {
+  return (
+    <section id="solucoes" className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-center mb-16 max-w-3xl mx-auto"
+        >
+          <span className="text-primary font-bold uppercase tracking-widest text-xs mb-2 block">
+            O que fazemos
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
+            Soluções completas de ponta a ponta
+          </h2>
+          <p className="text-lg text-text-muted text-gray-800">
+            Integramos atendimento e logística para oferecer uma experiência fluida.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {data.map((service: any, idx: number) => {
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.15, type: "spring", stiffness: 50 }}
+                /* Note que o overflow-hidden foi adicionado e o p-8 foi movido para o container de texto */
+                className="group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col border border-gray-100 hover:border-primary/20 hover:-translate-y-2"
+              >
+                {/* Linha colorida animada no topo (mantida, mas com z-index alto para ficar sobre a imagem) */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-20"></div>
+
+                {/* Container da Imagem (Hero do Card) */}
+                <div className="relative w-full h-56 overflow-hidden bg-gray-100">
+                  {/* Overlay sutil que some no hover para dar mais vida à imagem */}
+                  <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 z-10" />
+                  
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                </div>
+
+                {/* Container de Texto e Botão */}
+                <div className="p-8 flex flex-col flex-grow">
+                  <h3 className="text-2xl font-bold text-text-main mb-4 group-hover:text-primary transition-colors">
+                    {service.title}
+                  </h3>
+
+                  <p className="mb-8 leading-relaxed text-lg flex-grow text-gray-700">
+                    {service.description}
+                  </p>
+
+                  <div className="pt-6 border-t border-gray-50 mt-auto">
+                    <Button 
+                      href={service.href} 
+                      variant="ghost" 
+                      className="pl-0 hover:bg-transparent hover:pl-2 gap-2 text-primary font-bold transition-all"
+                    >
+                      {service.cta} <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/PainPoints.tsx
+================================================================================
+"use client";
+
+import { motion } from "framer-motion";
+import { cn, LAYOUT } from "@/lib/utils";
+// 1. Importamos AMBOS os componentes do seu pacote
+import { EditableText, EditableIcon } from "m2z-content-editor";
+
+const DEFAULT_DATA = {
+  topTitle: "Sinais de Alerta",
+  title: "Sinais que sua operação está travada",
+  subtitle: "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
+  items: [
+    "Processos manuais que consomem horas da equipe",
+    "Falta de visibilidade dos dados em tempo real",
+    "Sistemas antigos que não conversam entre si",
+    "Dependência excessiva de planilhas complexas",
+    "Dificuldade em treinar novos colaboradores",
+    "Perda de vendas por falta de agilidade no atendimento"
+  ]
+};
+
+export const PainPointsSection = ({ data }: { data?: any }) => {
+  const content = data || DEFAULT_DATA;
+
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const itemAnim = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
+  return (
+    <section className={cn("bg-gray-50 relative overflow-hidden", LAYOUT.sectionPadding)}>
+      <div className="absolute top-0 right-0 w-64 h-64 bg-red-50 rounded-full blur-3xl opacity-60 pointer-events-none transform translate-x-1/2 -translate-y-1/2"></div>
+
+      <div className={LAYOUT.container}>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+
+          <EditableText
+            id="pain_section_top_title"
+            tag="span"
+            defaultValue={content.topTitle}
+            className="text-red-500 font-bold tracking-widest text-sm uppercase mb-3 block"
+          />
+          
+          <EditableText
+            id="pain_section_title"
+            tag="h2"
+            defaultValue={content.title}
+            className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight"
+          />
+
+          <EditableText
+            id="pain_section_subtitle"
+            tag="p"
+            defaultValue={content.subtitle}
+            className="text-lg text-gray-800"
+          />
+        </motion.div>
+
+        <motion.div 
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {content.items.map((item: string, idx: number) => (
+            <motion.div
+              key={idx}
+              variants={itemAnim}
+              whileHover={{ y: -5, boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)" }}
+              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 group transition-all duration-300"
+            >
+              <div className="flex items-start gap-4">
+                <div className="bg-red-50 p-3 rounded-xl shrink-0 group-hover:bg-red-500 group-hover:text-white transition-colors duration-300">
+                  {/* ATUALIZAÇÃO AQUI: Substituímos o <XCircle> pelo <EditableIcon> */}
+                  <EditableIcon
+                    id={`pain_icon_${idx}`} // ID Único para cada card
+                    iconName="XCircle"      // O ícone padrão inicial
+                    size={24}
+                    // Mantivemos as classes para garantir a cor vermelha e o hover branco
+                    className="text-red-500 group-hover:text-white transition-colors duration-300"
+                  />
+                </div>
+                
+                <EditableText
+                  id={`pain_item_${idx}`} 
+                  tag="p"
+                  defaultValue={item}
+                  className="text-gray-900 font-lg leading-relaxed group-hover:text-red-900 transition-colors flex-1"
+                />
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Solution.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Check, ShieldCheck } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const SolutionSection = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-white overflow-hidden", LAYOUT.sectionPadding)}>
+      <div className={cn(LAYOUT.container, "grid lg:grid-cols-2 gap-16 items-center")}>
+        
+        {/* Lado Visual (Imagem Abstrata) */}
+        <motion.div 
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="relative order-2 lg:order-1"
+        >
+          <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+             {/* Fundo Placeholder Bonito */}
+             <div className="absolute inset-0 bg-gradient-to-br from-secondary to-[#0a2357]"></div>
+             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+             
+             {/* Elemento Central */}
+             <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-8 text-center">
+                <ShieldCheck className="w-24 h-24 mb-6 text-primary animate-pulse" strokeWidth={1} />
+                <h3 className="text-3xl font-bold mb-2">Controle Total</h3>
+                <p className="text-blue-200">Da coleta à entrega final</p>
+             </div>
+          </div>
+          
+          {/* Card Flutuante Decorativo */}
+          <motion.div 
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="absolute -bottom-8 -right-8 md:bottom-8 md:-right-8 bg-white p-6 rounded-2xl shadow-xl max-w-[260px] border border-gray-100 hidden md:block"
+          >
+             <p className="text-primary font-bold text-4xl mb-1">+38</p>
+             <p className="text-gray-600 font-medium leading-tight">Anos de experiência em operações críticas.</p>
+          </motion.div>
+        </motion.div>
+
+        {/* Lado Texto */}
+        <motion.div 
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="order-1 lg:order-2 space-y-8"
+        >
+          <div>
+            <span className="text-secondary font-bold tracking-widest text-sm uppercase mb-2 block">A Solução Definitiva</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
+            <h3 className="text-xl font-medium text-primary">{data.subtitle}</h3>
+          </div>
+          
+          <div className="space-y-6 text-text-muted leading-relaxed text-lg">
+            <p className="text-gray-800">{data.description}</p>
+            <p className="border-l-4 border-primary pl-6 italic text-gray-900 bg-gray-50 py-4 rounded-r-lg">
+              {data.details}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 pt-4">
+             {["Tecnologia Própria", "Frota Dedicada", "Laboratório", "Cobertura Nacional"].map((feat, i) => (
+               <div key={i} className="flex items-center gap-3">
+                 <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                    <Check className="w-3 h-3 text-green-600" strokeWidth={4} />
+                 </div>
+                 <span className="font-semibold text-gray-800 text-sm">{feat}</span>
+               </div>
+             ))}
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Clients.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { cn, LAYOUT } from "@/lib/utils";
+
+// Lista completa de Logos baseada nos arquivos fornecidos
+const CLIENT_LOGOS = [
+  "3-coracoes.jpg", "c-vale.jpg", "froneri.jpg", "parceiro_03.png", "queensberry.jpg",
+  "adria-life-plus.jpg", "cacau-show.jpg", "gomes-da-costa.jpg", "parceiro_04.png", "richs.jpg",
+  "allpharma.jpg", "campari.jpg", "hersheys.jpg", "parceiro_05.png", "selmi.jpg",
+  "amanco.jpg", "castrolanda.jpg", "hikari.jpg", "parceiro_07.png", "solito.jpg",
+  "anhembi.jpg", "catupiry.jpg", "isabela.jpg", "parceiro_08.png", "suzano.jpg",
+  "aurora.jpg", "ccm.webp", "jalles.jpg", "parceiro_09.png", "swift.jpg",
+  "basilar.jpg", "cepera.jpg", "jbs.jpg", "payot.jpg", "sylvamo.jpg",
+  "bauducco.jpg", "ceratti.jpg", "jucai.jpg", "pernod.jpg", "uauingleza.jpg",
+  "bel.jpg", "cmoc.jpg", "kuky.jpg", "petroplus.jpg", "verde-campo.jpg",
+  "bela-vista.jpg", "cna.jpg", "lider.jpg", "philip-morris-international.jpg", "vigor.jpg",
+  "belliz-company.jpg", "combe.jpg", "lumileds.jpg", "philips-lumileds.jpg", "vitarella.jpg",
+  "bembrasil.jpg", "crs.jpg", "m-dias.jpg", "philips.jpg", "zabet.jpg",
+  "bettanin.jpg", "dori.jpg", "nestle.jpg", "pirahy.jpg", "zda.jpg",
+  "bic.jpg", "fini.jpg", "ole.jpg", "piraque.jpg", "zinho.jpg",
+  "bonduelle.jpg", "flora.jpg", "osram.jpg", "predilecta.jpg", "brf.jpg",
+  "forno-de-minas.jpg", "parceiro_01.png", "proibida.jpg", "brown-forman.jpg",
+  "frigo-estrela.jpg", "parceiro_02.png", "quata.jpg"
+];
+
+// Divide os logos em duas listas para criar o efeito de "fluxo duplo"
+const ROW_1 = CLIENT_LOGOS.slice(0, Math.ceil(CLIENT_LOGOS.length / 2));
+const ROW_2 = CLIENT_LOGOS.slice(Math.ceil(CLIENT_LOGOS.length / 2));
+
+const Marquee = ({ children, direction = "left", speed = 40 }: { children: React.ReactNode, direction?: "left" | "right", speed?: number }) => {
+  return (
+    <div className="flex overflow-hidden w-full mask-linear-fade">
+      <motion.div
+        initial={{ x: direction === "left" ? 0 : "-50%" }}
+        animate={{ x: direction === "left" ? "-50%" : 0 }}
+        transition={{ duration: speed, repeat: Infinity, ease: "linear" }}
+        className="flex gap-12 md:gap-16 shrink-0 py-4 items-center pr-12 md:pr-16"
+      >
+        {children}
+        {children}
+      </motion.div>
+    </div>
+  );
+};
+
+export const ClientsSection = () => {
+  // Função para renderizar o Card do Logo
+  const renderLogos = (files: string[]) => (
+    files.map((filename, idx) => (
+      <div 
+        key={`${filename}-${idx}`} 
+        className="relative w-[140px] h-[80px] md:w-[180px] md:h-[100px] flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 hover:scale-110 cursor-pointer"
+      >
+        <Image
+          src={`/images/portfolio/${filename}`}
+          alt={filename.replace(/-/g, ' ').replace(/\.[^/.]+$/, "")} // Remove extensão e hifens para o alt
+          fill
+          className="object-contain p-2"
+          sizes="(max-width: 768px) 140px, 180px"
+        />
+      </div>
+    ))
+  );
+
+  return (
+    <section id="clientes" className="py-20 bg-white border-y border-gray-100 overflow-hidden">
+      <div >
+        <div className="text-center mb-16">
+           <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Confiança</h3>
+           <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
+             Grandes marcas que movem o mercado
+           </h2>
+           <p className="text-text-muted max-w-2xl mx-auto text-lg text-gray-900">
+             Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo.
+           </p>
+        </div>
+
+        <div className="space-y-8 md:space-y-12">
+          {/* Linha 1: Esquerda para Direita */}
+          <Marquee direction="left" speed={60}>
+            {renderLogos(ROW_1)}
+          </Marquee>
+
+          {/* Linha 2: Direita para Esquerda */}
+          <Marquee direction="right" speed={60}>
+            {renderLogos(ROW_2)}
+          </Marquee>
+        </div>
+      </div>
+      
+      {/* Estilos para o efeito de fade nas bordas */}
+      <style jsx>{`
+        .mask-linear-fade {
+          mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+          -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+      `}</style>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/home/Infrastructure.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { cn, LAYOUT } from "@/lib/utils";
+// Importações do Editor
+import { EditableText, EditableImage, EditableIcon } from "m2z-content-editor";
+
+// Dados padrão (Mock) caso a API não retorne nada ainda
+const DEFAULT_DATA = {
+  title: "Infraestrutura de Ponta a Ponta",
+  subtitle: "Conheça nossa capacidade operacional projetada para escalar seu negócio com segurança e eficiência.",
+  items: [
+    "Tecnologia de rastreamento em tempo real",
+    "Equipes dedicadas e treinadas",
+    "Integração total com seu ERP",
+    "Relatórios de performance SLA"
+  ]
+};
+
+export const InfrastructureSection = ({ data }: { data?: any }) => {
+  const content = data || DEFAULT_DATA;
+
+  return (
+    <section id="estrutura" className={cn("bg-white overflow-hidden", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+            
+            {/* 1. Texto e Lista de Diferenciais */}
+            <motion.div
+               initial={{ opacity: 0, x: -50 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               transition={{ duration: 0.6 }}
+            >
+               <div className="inline-block mb-4">
+                 {/* Badge Editável */}
+                 <EditableText 
+                    id="infra_badge"
+                    tag="div"
+                    defaultValue="Nossa Capacidade"
+                    className="px-3 py-1 rounded-full bg-blue-50 text-secondary text-xs font-bold uppercase tracking-wider"
+                 />
+               </div>
+               
+               <EditableText
+                 id="infra_title"
+                 tag="h2"
+                 defaultValue={content.title}
+                 className="text-3xl md:text-4xl font-bold text-text-main mb-6 leading-tight"
+               />
+               
+               <EditableText
+                 id="infra_subtitle"
+                 tag="p"
+                 defaultValue={content.subtitle}
+                 className="text-lg text-text-muted mb-8 leading-relaxed"
+               />
+               
+               <div className="grid gap-4">
+                   {content.items.map((item: string, idx: number) => (
+                       <motion.div 
+                         key={idx}
+                         initial={{ opacity: 0, y: 10 }}
+                         whileInView={{ opacity: 1, y: 0 }}
+                         transition={{ delay: idx * 0.1 }}
+                         className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 group"
+                       >
+                           <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                             {/* Ícone Editável */}
+                             <EditableIcon 
+                                id={`infra_icon_${idx}`}
+                                iconName="CheckCircle2"
+                                className="text-secondary group-hover:text-white transition-colors"
+                                size={20}
+                             />
+                           </div>
+                           
+                           {/* Item da Lista Editável */}
+                           <EditableText 
+                             id={`infra_item_${idx}`}
+                             tag="span"
+                             defaultValue={item}
+                             className="font-medium text-gray-700 group-hover:text-gray-900 flex-1"
+                           />
+                       </motion.div>
+                   ))}
+               </div>
+            </motion.div>
+
+            {/* 2. Mosaico de Fotos (Bento Grid Style) */}
+            <motion.div 
+               initial={{ opacity: 0, scale: 0.95 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               viewport={{ once: true }}
+               transition={{ duration: 0.8 }}
+               className="grid grid-cols-2 gap-4 h-[600px] w-full"
+            >
+                {/* Foto Principal (Call Center) */}
+                <div className="relative row-span-2 rounded-3xl overflow-hidden shadow-2xl group">
+                    <EditableImage 
+                      id="infra_img_main"
+                      src="/images/infrastructure/infra_01.avif"
+                      alt="Operação de Call Center Online SAC"
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none"></div>
+                    
+                    {/* Texto sobre a imagem */}
+                    <div className="absolute bottom-6 left-6 right-6 pointer-events-auto">
+                       <div className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl">
+                          <EditableText 
+                            id="infra_img_label_1_title"
+                            tag="p"
+                            defaultValue="Call Center Humanizado"
+                            className="text-white font-bold text-lg"
+                          />
+                          <EditableText 
+                            id="infra_img_label_1_desc"
+                            tag="p"
+                            defaultValue="Atendimento multicanal 24/7"
+                            className="text-white/80 text-xs mt-1"
+                          />
+                       </div>
+                    </div>
+                </div>
+
+                {/* Foto Superior Direita (Armazém) */}
+                <div className="relative rounded-3xl overflow-hidden shadow-xl group">
+                    <EditableImage 
+                      id="infra_img_top"
+                      src="/images/infrastructure/infra_02.avif"
+                      alt="Centro de Distribuição"
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+                    <div className="absolute bottom-4 left-4 pointer-events-auto">
+                       <div className="inline-block px-3 py-1 bg-primary/90 rounded-lg backdrop-blur-sm shadow-sm">
+                         <EditableText 
+                            id="infra_img_label_2"
+                            tag="span"
+                            defaultValue="Armazém Inteligente"
+                            className="text-white text-xs font-bold"
+                         />
+                       </div>
+                    </div>
+                </div>
+
+                {/* Foto Inferior Direita (Frota) */}
+                <div className="relative rounded-3xl overflow-hidden shadow-xl group">
+                    <EditableImage 
+                      id="infra_img_bottom"
+                      src="/images/infrastructure/infra_03.avif"
+                      alt="Frota Própria"
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+                    <div className="absolute bottom-4 left-4 pointer-events-auto">
+                       <div className="inline-block px-3 py-1 bg-secondary/90 rounded-lg backdrop-blur-sm shadow-sm">
+                         <EditableText 
+                            id="infra_img_label_3"
+                            tag="span"
+                            defaultValue="Frota Própria"
+                            className="text-white text-xs font-bold"
+                         />
+                       </div>
+                    </div>
+                </div>
+            </motion.div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/Hero.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import Link from "next/link";
+
+export const SacHero = ({ data }: { data: any }) => {
+  return (
+    <section className="relative min-h-screen flex flex-col overflow-hidden bg-secondary">
+      {/* Background */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/hero/hero_01.avif"
+          alt="Atendimento SAC Profissional"
+          fill
+          className="object-cover opacity-30"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-secondary/40"></div>
+        {/* Adicionei um gradiente radial central para destacar o texto no meio */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_var(--color-secondary)_100%)]"></div>
+      </div>
+
+      <div className={cn(LAYOUT.container, "relative z-10 pt-12 pb-12 flex-grow flex flex-col justify-center items-center text-center")}>
+
+        {/* LOGO */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 md:mb-14"
+        >
+          <Link href="/" className="inline-block cursor-pointer">
+            <Image
+              width={160}
+              height={50}
+              src="/images/logo-online-sac.svg"
+              alt="Online Sac"
+              className="mx-auto transition-all duration-300 ease-in-out invert brightness-0 opacity-90 hover:opacity-100"
+            />
+          </Link>
+        </motion.div>
+
+        {/* CONTEÚDO CENTRALIZADO */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="max-w-4xl flex flex-col items-center"
+        >
+          {/* Pill Tag */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-orange-100 text-sm font-bold uppercase tracking-wider mb-8 backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Solução de SAC Terceirizado
+          </div>
+
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight">
+            {data.title}
+          </h1>
+
+          <p className="text-xl md:text-2xl text-blue-100 leading-relaxed mb-10 max-w-2xl font-light">
+            {data.subtitle}
+          </p>
+
+          <Button
+            size="lg"
+            className="text-lg px-10 py-6 shadow-2xl shadow-primary/30 w-full sm:w-auto transform hover:scale-105 transition-all duration-300"
+            tracking={{ event: "clique_hero_sac", category: "SAC_LP", label: "CTA Principal" }}
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {data.cta} <ArrowRight className="ml-2 w-6 h-6" />
+          </Button>
+        </motion.div>
+
+      </div>
+
+      {/* Trust Bar Footer */}
+      <div className="relative z-10 bg-white/5 backdrop-blur-md border-t border-white/10 py-6 mt-auto">
+        <div className={LAYOUT.container}>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 text-center">
+            <CheckCircle2 className="text-primary w-6 h-6 shrink-0" />
+            <p className="text-white font-medium text-base md:text-lg opacity-90">
+              {data.trustBar}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/Features.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { MessageSquare, Eye, Users, MonitorSmartphone, FileBarChart, Globe } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const ICONS = [MessageSquare, Eye, Users, MonitorSmartphone, FileBarChart, Globe];
+
+export const SacFeatures = ({ data }: { data: any }) => {
+  return (
+    <section className="bg-secondary text-white py-24">
+      <div className={LAYOUT.container}>
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+           <h2 className="text-3xl md:text-4xl font-bold mb-4">{data.title}</h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {data.items.map((item: any, idx: number) => {
+            const Icon = ICONS[idx] || MessageSquare;
+            return (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors"
+              >
+                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-white shadow-lg shadow-primary/30">
+                  <Icon size={24} />
+                </div>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-blue-100/90 leading-relaxed text-md">
+                  {item.desc}
+                </p>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/Contact.tsx
+================================================================================
+"use client";
+import { Button } from "@/components/ui/Button";
+import { Send, Phone, Mail, MapPin } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import { ContactForm } from "@/components/shared/ContactForm";
+
+export const SacContact = ({ data }: { data: any }) => {
+  return (
+    <section id="contato" className={cn("bg-secondary py-24 text-white relative overflow-hidden")}>
+      <div className={cn(LAYOUT.container, "relative z-10")}>
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+          <div className="space-y-8">
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight">{data.title}</h2>
+            <p className="text-xl text-blue-100">{data.subtitle}</p>
+
+            <div className="space-y-4 pt-4">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Phone className="w-5 h-5 text-primary" /></div>
+                <span className="font-bold text-lg">{data.info.phone}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Mail className="w-5 h-5 text-primary" /></div>
+                <span>{data.info.email}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><MapPin className="w-5 h-5 text-primary" /></div>
+                <span className="max-w-xs text-sm">{data.info.address}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white text-text-main p-8 rounded-3xl shadow-2xl">
+            <h3 className="text-2xl font-bold mb-6 text-center">Solicite sua Proposta</h3>
+            <ContactForm
+              btnText="FALAR COM ESPECIALISTA"
+              tracking={{ category: "SAC_LP", label: "Formulario_Conversao" }}
+            />
+          </div>
+
+        </div>
+      </div>
+    </section >
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/Testimonials.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Quote } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const SacTestimonials = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <h2 className="text-3xl font-bold text-center mb-12">{data.title}</h2>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          {data.items.map((item: any, idx: number) => (
+            <motion.div 
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.2 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col"
+            >
+              <Quote className="text-primary/20 w-10 h-10 mb-4" />
+              <p className="text-lg text-gray-700 italic mb-6 flex-grow">"{item.quote}"</p>
+              <div className="mt-auto border-t border-gray-100 pt-4">
+                <p className="font-bold text-text-main">{item.author}</p>
+                <p className="text-sm text-primary">{item.role}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/PainPoints.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Frown, AlertTriangle } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const SacPainPoints = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
+          <p className="text-xl text-text-muted">{data.subtitle}</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {data.items.map((item: any, idx: number) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-red-400 hover:shadow-lg transition-all"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="bg-red-50 p-2 rounded-full">
+                  <Frown className="w-6 h-6 text-red-500" />
+                </div>
+                <h3 className="font-bold text-lg text-text-main">{item.title}</h3>
+              </div>
+              <p className="text-text-muted leading-relaxed text-sm">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/Solution.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, ShieldCheck } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const SacSolution = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-white overflow-hidden", LAYOUT.sectionPadding)}>
+      <div className={cn(LAYOUT.container, "grid lg:grid-cols-2 gap-16 items-center")}>
+        
+        {/* Lado Texto */}
+        <motion.div 
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="order-2 lg:order-1 space-y-6"
+        >
+          <div className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-sm">
+             <ShieldCheck className="w-5 h-5" />
+             Solução Definitiva
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{data.title}</h2>
+          
+          <div className="space-y-4 text-lg leading-relaxed text-gray-600">
+            {data.description.map((text: string, i: number) => (
+              <p key={i}>{text}</p>
+            ))}
+          </div>
+
+          <div className="pt-6">
+            <Button 
+               size="lg"
+               tracking={{ event: "clique_solucao_sac", category: "SAC_LP", label: "CTA Meio" }}
+               onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+               {data.cta} <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </div>
+        </motion.div>
+
+        {/* Lado Visual */}
+        <motion.div 
+          className="order-1 lg:order-2 relative h-[500px] rounded-3xl overflow-hidden shadow-2xl"
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+        >
+           {/* Usando uma das imagens de infraestrutura que você baixou como contexto */}
+           <Image 
+             src="/images/infrastructure/infra_01.avif" 
+             alt="Operação SAC Profissional" 
+             fill 
+             className="object-cover"
+           />
+           <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
+           <div className="absolute bottom-8 left-8 right-8">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                 <p className="text-white font-bold text-2xl mb-1">+38 Anos</p>
+                 <p className="text-blue-100">De experiência em gestão de crises e atendimento.</p>
+              </div>
+           </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/sac/Benefits.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const SacBenefits = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-white", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
+          <p className="text-xl text-primary font-medium">{data.subtitle}</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          {data.items.map((item: any, idx: number) => (
+             <motion.div 
+               key={idx}
+               initial={{ opacity: 0, scale: 0.95 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               viewport={{ once: true }}
+               className="flex gap-4"
+             >
+               <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 text-blue-600 mt-1">
+                 <Check strokeWidth={3} size={20} />
+               </div>
+               <div>
+                 <h3 className="font-bold text-xl text-text-main mb-2">{item.title}</h3>
+                 <p className="leading-relaxed text-gray-700">{item.desc}</p>
+               </div>
+             </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/Hero.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, Star } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import Link from "next/link";
+
+export const PromoHero = ({ data }: { data: any }) => {
+  return (
+    <section className="relative min-h-screen flex flex-col overflow-hidden bg-secondary">
+      {/* Background */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/hero/hero_01.avif"
+          alt="Logística Promocional Online SAC"
+          fill
+          className="object-cover opacity-30"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-secondary/50"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_var(--color-secondary)_100%)]"></div>
+      </div>
+
+      <div className={cn(LAYOUT.container, "relative z-10 pt-12 pb-12 flex-grow flex flex-col justify-center items-center text-center")}>
+
+        {/* LOGO */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 md:mb-14"
+        >
+          <Link href="/" className="inline-block cursor-pointer">
+            <Image
+              width={160}
+              height={50}
+              src="/images/logo-online-sac.svg"
+              alt="Online Sac"
+              className="mx-auto transition-all duration-300 ease-in-out invert brightness-0 opacity-90 hover:opacity-100"
+            />
+          </Link>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="max-w-4xl flex flex-col items-center"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-orange-100 text-sm font-bold uppercase tracking-wider mb-8 backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Logística Promocional
+          </div>
+
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight">
+            {data.title}
+          </h1>
+
+          <p className="text-xl md:text-2xl text-blue-100 leading-relaxed mb-10 max-w-3xl font-light">
+            {data.subtitle}
+          </p>
+
+          <Button
+            size="lg"
+            className="text-lg px-10 py-6 shadow-2xl shadow-primary/30 w-full sm:w-auto transform hover:scale-105 transition-all duration-300"
+            tracking={{ event: "clique_hero_promo", category: "Promo_LP", label: "CTA Principal" }}
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {data.cta} <ArrowRight className="ml-2 w-6 h-6" />
+          </Button>
+        </motion.div>
+      </div>
+
+      {/* Trust Bar */}
+      <div className="relative z-10 bg-white/5 backdrop-blur-md border-t border-white/10 py-6 mt-auto">
+        <div className={LAYOUT.container}>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 text-center">
+            <Star className="text-primary w-6 h-6 shrink-0 fill-current" />
+            <p className="text-white font-medium text-base md:text-lg opacity-90">
+              {data.trustBar}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/Features.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Megaphone, Package, Map, Truck, HandHeart, Laptop } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const ICONS = [Megaphone, Package, Map, Truck, HandHeart, Laptop];
+
+export const PromoFeatures = ({ data }: { data: any }) => {
+  return (
+    <section className="bg-secondary text-white py-24">
+      <div className={LAYOUT.container}>
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+           <h2 className="text-3xl md:text-4xl font-bold mb-4">{data.title}</h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {data.items.map((item: any, idx: number) => {
+            const Icon = ICONS[idx] || Megaphone;
+            return (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors group"
+              >
+                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4 text-white shadow-lg shadow-primary/30 group-hover:scale-110 transition-transform">
+                  <Icon size={24} />
+                </div>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-blue-100/90 leading-relaxed text-lg">
+                  {item.desc}
+                </p>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/Contact.tsx
+================================================================================
+"use client";
+import { Button } from "@/components/ui/Button";
+import { Send, Phone, Mail, MapPin } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import { ContactForm } from "@/components/shared/ContactForm";
+
+export const PromoContact = ({ data }: { data: any }) => {
+  return (
+    <section id="contato" className={cn("bg-secondary py-24 text-white relative overflow-hidden")}>
+      <div className={cn(LAYOUT.container, "relative z-10")}>
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+          <div className="space-y-8">
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight">{data.title}</h2>
+            <p className="text-xl text-blue-100">{data.subtitle}</p>
+
+            <div className="space-y-4 pt-4">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Phone className="w-5 h-5 text-primary" /></div>
+                <span className="font-bold text-lg">{data.info.phone}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Mail className="w-5 h-5 text-primary" /></div>
+                <span>{data.info.email}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><MapPin className="w-5 h-5 text-primary" /></div>
+                <span className="max-w-xs text-sm">{data.info.address}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white text-text-main p-8 rounded-3xl shadow-2xl">
+            <h3 className="text-2xl font-bold mb-6 text-center">Fale com Especialista</h3>
+            <ContactForm
+              btnText="SOLICITAR PROPOSTA"
+              tracking={{ category: "SAC_LP", label: "Formulario_Conversao" }}
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/Testimonials.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Quote } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const PromoTestimonials = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <h2 className="text-3xl font-bold text-center mb-12">{data.title}</h2>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          {data.items.map((item: any, idx: number) => (
+            <motion.div 
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.2 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col hover:-translate-y-1 transition-transform duration-300"
+            >
+              <Quote className="text-primary/20 w-10 h-10 mb-4" />
+              <p className="text-gray-700 italic mb-6 flex-grow text-lg">"{item.quote}"</p>
+              <div className="mt-auto border-t border-gray-100 pt-4">
+                <p className="font-bold text-text-main">{item.author}</p>
+                <p className="text-sm text-primary">{item.role}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/PainPoints.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { XOctagon, SearchX, Layers, TrendingDown, Frown, DollarSign } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const ICONS = [XOctagon, SearchX, Layers, DollarSign, TrendingDown, Frown];
+
+export const PromoPainPoints = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="text-center max-w-4xl mx-auto mb-16">
+          <span className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3 block">Desafios Comuns</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
+          <p className="text-xl text-text-muted">{data.subtitle}</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {data.items.map((item: any, idx: number) => {
+            const Icon = ICONS[idx] || XOctagon;
+            return (
+                <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-red-200 hover:shadow-lg transition-all group"
+                >
+                <div className="flex items-start gap-4">
+                    <div className="bg-red-50 p-2 rounded-lg shrink-0 group-hover:bg-red-100 transition-colors">
+                    <Icon className="w-6 h-6 text-red-500" />
+                    </div>
+                    <div>
+                        <h3 className="font-bold text-lg text-text-main mb-2 group-hover:text-red-600 transition-colors">{item.title}</h3>
+                        <p className="text-text-muted leading-relaxed text-sm">
+                            {item.desc}
+                        </p>
+                    </div>
+                </div>
+                </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/Solution.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, PackageCheck } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const PromoSolution = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-white overflow-hidden", LAYOUT.sectionPadding)}>
+      <div className={cn(LAYOUT.container, "grid lg:grid-cols-2 gap-16 items-center")}>
+        
+        <motion.div 
+          className="order-2 lg:order-1 space-y-6"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+        >
+          <div className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-sm">
+             <PackageCheck className="w-5 h-5" />
+             Solução Completa
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{data.title}</h2>
+          
+          <div className="space-y-4 text-text-muted text-lg leading-relaxed">
+            {data.description.map((text: string, i: number) => (
+              <p key={i}>{text}</p>
+            ))}
+          </div>
+
+          <div className="pt-6">
+            <Button 
+               size="lg"
+               tracking={{ event: "clique_solucao_promo", category: "Promo_LP", label: "CTA Meio" }}
+               onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+               {data.cta} <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          className="order-1 lg:order-2 relative h-[500px] rounded-3xl overflow-hidden shadow-2xl"
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+        >
+           {/* Imagem de Armazém/Kits */}
+           <Image 
+             src="/images/infrastructure/infra_02.avif" 
+             alt="Armazém de Logística Promocional" 
+             fill 
+             className="object-cover"
+           />
+           <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
+           <div className="absolute bottom-8 left-8 right-8">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                 <p className="text-white font-bold text-xl mb-1">Montagem de Kits</p>
+                 <p className="text-blue-100 text-sm">Estrutura dedicada para manuseio e positivação.</p>
+              </div>
+           </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/promocional/Benefits.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { CheckCircle } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const PromoBenefits = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-white", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          {data.items.map((item: any, idx: number) => (
+             <motion.div 
+               key={idx}
+               initial={{ opacity: 0, scale: 0.95 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               viewport={{ once: true }}
+               className="flex gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors"
+             >
+               <div className="w-10 h-10 rounded-full bg-blue-700/10 flex items-center justify-center shrink-0 text-blue-700 mt-1">
+                 <CheckCircle strokeWidth={2.5} size={20} />
+               </div>
+               <div>
+                 <h3 className="font-bold text-xl text-text-main mb-2">{item.title}</h3>
+                 <p className="text-gray-700 leading-relaxed text-lg">{item.desc}</p>
+               </div>
+             </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Lab.tsx
+================================================================================
+"use client";
+import { Button } from "@/components/ui/Button";
+import { Microscope, ArrowRight } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const LogisticaLab = ({ data }: { data: any }) => {
+  return (
+    <section className="bg-white py-24 border-t border-gray-100">
+      <div className={LAYOUT.container}>
+        <div className="bg-secondary/5 rounded-3xl p-8 md:p-16 border border-secondary/10 text-center">
+          <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-primary">
+            <Microscope size={32} />
+          </div>
+          
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 max-w-4xl mx-auto">
+            {data.title}
+          </h2>
+          
+          <p className="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto mb-10">
+            {data.description}
+          </p>
+
+          <Button 
+            size="lg"
+            tracking={{ event: "clique_lab_logistica", category: "Logistica_LP", label: "CTA Lab" }}
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {data.cta} <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Hero.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, Truck } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import Link from "next/link";
+
+export const LogisticaHero = ({ data }: { data: any }) => {
+  return (
+    <section className="relative min-h-screen flex flex-col overflow-hidden bg-secondary">
+      {/* Background */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/hero/hero_01.avif"
+          alt="Logística Reversa Online SAC"
+          fill
+          className="object-cover opacity-30"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-secondary/50"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_var(--color-secondary)_100%)]"></div>
+      </div>
+
+      <div className={cn(LAYOUT.container, "relative z-10 pt-12 pb-12 flex-grow flex flex-col justify-center items-center text-center")}>
+
+        {/* LOGO */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 md:mb-14"
+        >
+
+          <Link href="/" className="inline-block cursor-pointer">
+            <Image
+              width={160}
+              height={50}
+              src="/images/logo-online-sac.svg"
+              alt="Online Sac"
+              className="mx-auto transition-all duration-300 ease-in-out invert brightness-0 opacity-90 hover:opacity-100"
+            />
+
+          </Link>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="max-w-4xl flex flex-col items-center"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-orange-100 text-sm font-bold uppercase tracking-wider mb-8 backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Logística Reversa & Ressarcimento
+          </div>
+
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight">
+            {data.title}
+          </h1>
+
+          <p className="text-xl md:text-2xl text-blue-100 leading-relaxed mb-10 max-w-3xl font-light">
+            {data.subtitle}
+          </p>
+
+          <Button
+            size="lg"
+            className="text-lg px-10 py-6 shadow-2xl shadow-primary/30 w-full sm:w-auto transform hover:scale-105 transition-all duration-300"
+            tracking={{ event: "clique_hero_logistica", category: "Logistica_LP", label: "CTA Principal" }}
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {data.cta} <ArrowRight className="ml-2 w-6 h-6" />
+          </Button>
+        </motion.div>
+      </div>
+
+      {/* Trust Bar */}
+      <div className="relative z-10 bg-white/5 backdrop-blur-md border-t border-white/10 py-6 mt-auto">
+        <div className={LAYOUT.container}>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 text-center">
+            <Truck className="text-primary w-6 h-6 shrink-0" />
+            <p className="text-white font-medium text-base md:text-lg opacity-90">
+              {data.trustBar}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Features.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Smartphone, RefreshCcw, PenTool, Zap, MessageCircle, Settings } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const ICONS = [Smartphone, RefreshCcw, PenTool, Zap, MessageCircle, Settings];
+
+export const LogisticaFeatures = ({ data }: { data: any }) => {
+  return (
+    <section className="bg-secondary text-white py-24">
+      <div className={LAYOUT.container}>
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+           <h2 className="text-3xl md:text-4xl font-bold mb-4">{data.title}</h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {data.items.map((item: any, idx: number) => {
+            const Icon = ICONS[idx] || Smartphone;
+            return (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors group"
+              >
+                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                  <Icon size={24} />
+                </div>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-blue-100/90 leading-relaxed text-md">
+                  {item.desc}
+                </p>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Contact.tsx
+================================================================================
+"use client";
+import { Button } from "@/components/ui/Button";
+import { Send, Phone, Mail, MapPin } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import { ContactForm } from "@/components/shared/ContactForm";
+
+export const LogisticaContact = ({ data }: { data: any }) => {
+  return (
+    <section id="contato" className={cn("bg-secondary py-24 text-white relative overflow-hidden")}>
+      <div className={cn(LAYOUT.container, "relative z-10")}>
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          
+          <div className="space-y-8">
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight">{data.title}</h2>
+            <p className="text-xl text-blue-100">{data.subtitle}</p>
+            
+            <div className="space-y-4 pt-4">
+               <div className="flex items-center gap-4">
+                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Phone className="w-5 h-5 text-primary"/></div>
+                 <span className="font-bold text-lg">{data.info.phone}</span>
+               </div>
+               <div className="flex items-center gap-4">
+                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Mail className="w-5 h-5 text-primary"/></div>
+                 <span>{data.info.email}</span>
+               </div>
+               <div className="flex items-center gap-4">
+                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><MapPin className="w-5 h-5 text-primary"/></div>
+                 <span className="max-w-xs text-sm">{data.info.address}</span>
+               </div>
+            </div>
+          </div>
+
+          <div className="bg-white text-text-main p-8 rounded-3xl shadow-2xl">
+             <h3 className="text-2xl font-bold mb-6 text-center">Fale com Especialista</h3>
+
+            <ContactForm
+              btnText="SOLICITAR PROPOSTA"
+              tracking={{ category: "SAC_LP", label: "Formulario_Conversao" }}
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Storage.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Box, Thermometer, Shield, Award, Search, PackageCheck } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const ICONS = [Box, Thermometer, Shield, Award, Search, PackageCheck];
+
+export const LogisticaStorage = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+          {/* Lado Texto + Grid de Ícones */}
+          <div className="order-2 lg:order-1">
+             <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 leading-tight">{data.title}</h2>
+             <p className="text-lg text-gray-700 mb-4">{data.description}</p>
+             <p className="text-lg font-bold text-primary mb-10">{data.highlight}</p>
+
+             <div className="grid sm:grid-cols-2 gap-6">
+               {data.items.map((item: any, idx: number) => {
+                 const Icon = ICONS[idx] || Box;
+                 return (
+                   <motion.div 
+                     key={idx}
+                     initial={{ opacity: 0, x: -20 }}
+                     whileInView={{ opacity: 1, x: 0 }}
+                     transition={{ delay: idx * 0.1 }}
+                     viewport={{ once: true }}
+                     className="flex gap-4"
+                   >
+                     <div className="shrink-0 w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-secondary shadow-sm">
+                       <Icon size={20} />
+                     </div>
+                     <div>
+                       <h4 className="font-bold text-text-main text-sm">{item.title}</h4>
+                       <p className="text-md text-gray-700 mt-1 leading-relaxed">{item.desc}</p>
+                     </div>
+                   </motion.div>
+                 )
+               })}
+             </div>
+          </div>
+
+          {/* Lado Imagem (Armazém) */}
+          <motion.div 
+             className="order-1 lg:order-2 relative h-[400px] lg:h-auto rounded-3xl overflow-hidden shadow-xl border border-gray-200"
+             initial={{ opacity: 0, x: 50 }}
+             whileInView={{ opacity: 1, x: 0 }}
+             viewport={{ once: true }}
+          >
+             <Image 
+               src="/images/infrastructure/infra_02.avif" 
+               alt="Armazenagem Segura Online SAC" 
+               fill 
+               className="object-cover hover:scale-105 transition-transform duration-700"
+             />
+             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+             <div className="absolute bottom-6 left-6 text-white pointer-events-none">
+                <p className="font-bold text-2xl">1.600 m²</p>
+                <p className="opacity-90">De área climatizada e segura.</p>
+             </div>
+          </motion.div>
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Testimonials.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { Quote } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const LogisticaTestimonials = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <h2 className="text-3xl font-bold text-center mb-12">{data.title}</h2>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          {data.items.map((item: any, idx: number) => (
+            <motion.div 
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.2 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col hover:border-primary/30 transition-colors"
+            >
+              <Quote className="text-primary/20 w-10 h-10 mb-4" />
+              <p className="text-gray-700 text-lg italic mb-6 flex-grow">"{item.quote}"</p>
+              <div className="mt-auto border-t border-gray-100 pt-4">
+                <p className="font-bold text-text-main">{item.author}</p>
+                <p className="text-sm text-primary">{item.role}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/PainPoints.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { AlertOctagon, XCircle } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const LogisticaPainPoints = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+      <div className={LAYOUT.container}>
+        <div className="text-center max-w-4xl mx-auto mb-16">
+          <span className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3 block">Sinais de Alerta</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6">{data.title}</h2>
+          <p className="text-lg text-text-muted leading-relaxed mb-8">{data.description}</p>
+          <p className="text-xl font-bold text-primary">{data.subtitle}</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {data.items.map((item: any, idx: number) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-red-200 hover:shadow-lg transition-all group"
+            >
+              <div className="flex items-start gap-4">
+                <div className="bg-red-50 p-2 rounded-lg shrink-0 group-hover:bg-red-100 transition-colors">
+                  <AlertOctagon className="w-6 h-6 text-red-500" />
+                </div>
+                <div>
+                    <h3 className="font-bold text-lg text-text-main mb-2 group-hover:text-red-600 transition-colors">{item.title}</h3>
+                    <p className="leading-relaxed text-md">
+                        {item.desc}
+                    </p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/sections/logistica/Solution.tsx
+================================================================================
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, ShieldCheck } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+
+export const LogisticaSolution = ({ data }: { data: any }) => {
+  return (
+    <section className={cn("bg-white overflow-hidden", LAYOUT.sectionPadding)}>
+      <div className={cn(LAYOUT.container, "grid lg:grid-cols-2 gap-16 items-center")}>
+        
+        <motion.div 
+          className="order-2 lg:order-1 space-y-6"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+        >
+          <div className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-sm">
+             <ShieldCheck className="w-5 h-5" />
+             Proteção e Eficiência
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{data.title}</h2>
+          
+          <div className="space-y-4 text-gray-700 text-lg leading-relaxed">
+            {data.description.map((text: string, i: number) => (
+              <p key={i}>{text}</p>
+            ))}
+          </div>
+
+          <div className="pt-6">
+            <Button 
+               size="lg"
+               tracking={{ event: "clique_solucao_logistica", category: "Logistica_LP", label: "CTA Meio" }}
+               onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+               {data.cta} <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          className="order-1 lg:order-2 relative h-[500px] rounded-3xl overflow-hidden shadow-2xl"
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+        >
+           {/* Imagem de Frota/Logística */}
+           <Image 
+             src="/images/infrastructure/infra_03.avif" 
+             alt="Logística Online SAC" 
+             fill 
+             className="object-cover"
+           />
+           <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
+           <div className="absolute bottom-8 left-8 right-8">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                 <p className="text-white font-bold text-xl mb-1">Rastreabilidade Total</p>
+                 <p className="text-blue-100 text-sm">Acompanhamento da coleta ao ressarcimento em tempo real.</p>
+              </div>
+           </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/layout/Footer.tsx
+================================================================================
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { Facebook, Instagram, Linkedin, MapPin, Mail, Phone } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import { HOME_CONTENT } from "@/data/home-content";
+
+export const Footer = () => {
+  const { contact } = HOME_CONTENT;
+
+  // Links Rápidos (Navegação)
+  const quickLinks = [
+    { label: "Home", href: "/" },
+    { label: "Serviços", href: "#solucoes" },
+    { label: "Sobre", href: "#sobre" },
+    { label: "Clientes", href: "#clientes" },
+    { label: "Contato", href: "#contato" },
+  ];
+
+  // Serviços (Específicos da Imagem de referência)
+  const serviceLinks = [
+    "Ressarcimento de Produtos",
+    "Call Center Terceirizado",
+    "Logística Promocional",
+    "Central 0800",
+  ];
+
+  return (
+    <footer className="bg-secondary text-white pt-20 pb-10 border-t border-white/10">
+      <div className={LAYOUT.container}>
+
+        {/* GRID PRINCIPAL - 4 COLUNAS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+
+          {/* COLUNA 1: Logo, Sobre e Redes */}
+          <div className="space-y-6">
+            <Link href="/" className="inline-block">
+              {/* Simulação do Logo Branco */}
+
+              <Image
+                width={120}
+                height={40}
+                src="/images/logo-online-sac.svg"
+                alt="Online Sac"
+                className={`mx-auto transition-all duration-300 ease-in-out w-28 md:w-32 invert brightness-0`}
+              />
+            </Link>
+
+            <p className="text-blue-100 text-sm leading-relaxed max-w-xs">
+              Desde 1987 conectando marcas e consumidores com excelência, qualidade e amor no atendimento.
+            </p>
+
+            <div className="flex gap-3 pt-2">
+              <SocialIcon href={contact.socials.facebook} icon={<Facebook size={18} />} />
+              <SocialIcon href={contact.socials.instagram} icon={<Instagram size={18} />} />
+              <SocialIcon href={contact.socials.linkedin} icon={<Linkedin size={18} />} />
+            </div>
+          </div>
+
+          {/* COLUNA 2: Links Rápidos */}
+          <div>
+            <h4 className="font-bold text-lg mb-6">Links Rápidos</h4>
+            <ul className="space-y-4">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-blue-100 hover:text-white hover:translate-x-1 transition-all inline-block text-sm"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* COLUNA 3: Serviços */}
+          <div>
+            <h4 className="font-bold text-lg mb-6">Serviços</h4>
+            <ul className="space-y-4">
+              {serviceLinks.map((service) => (
+                <li key={service} className="text-blue-100 text-sm hover:text-white transition-colors cursor-default">
+                  {service}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* COLUNA 4: Contato */}
+          <div>
+            <h4 className="font-bold text-lg mb-6">Contato</h4>
+            <ul className="space-y-5">
+              <li className="flex items-start gap-3 text-blue-100">
+                <Phone className="shrink-0 text-white mt-1" size={18} />
+                <span className="text-sm">{contact.phones[0]}</span>
+              </li>
+              <li className="flex items-start gap-3 text-blue-100">
+                <Mail className="shrink-0 text-white mt-1" size={18} />
+                <span className="text-sm">{contact.email}</span>
+              </li>
+              <li className="flex items-start gap-3 text-blue-100">
+                <MapPin className="shrink-0 text-white mt-1" size={18} />
+                <span className="text-sm leading-relaxed max-w-[200px]">
+                  {contact.address}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* BARRA INFERIOR (Copyright) */}
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-blue-200">
+          <p>© {new Date().getFullYear()} On Line SAC. Todos os direitos reservados.</p>
+          <p className="opacity-80">Especialistas em Atendimento ao Consumidor desde 1987</p>
+        </div>
+
+      </div>
+    </footer>
+  );
+};
+
+// Componente Auxiliar para Ícones Sociais (Estilo quadrado arredondado)
+const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-white transition-all duration-300"
+  >
+    {icon}
+  </a>
+);
+
+
+================================================================================
+ARQUIVO: src/components/layout/Header.tsx
+================================================================================
+"use client";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Menu, X, Phone } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { cn, LAYOUT } from "@/lib/utils";
+
+const NAV_LINKS = [
+  { name: "Home", href: "/" },
+  { name: "Quem Somos", href: "/quem-somos" },
+  { name: "Diferenciais", href: "/diferenciais" },
+  { name: "Soluções", href: "/solucoes" },
+  { name: "Trabalhe Conosco", href: "/trabalhe-conosco" },
+  { name: "Contato", href: "/contato" },
+];
+
+export const Header = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // O Header fica sólido se rolar a página OU se o menu mobile estiver aberto
+  const isSolid = isScrolled || isMobileOpen;
+
+  return (
+    <header className={cn(
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+      isSolid 
+        ? "bg-white py-2 border-gray-100 shadow-sm"
+        : "bg-transparent py-5 border-transparent"
+    )}>
+      <div className={cn(LAYOUT.container, "flex items-center justify-between")}>
+        
+        {/* Logo */}
+        <Link href="/" className="relative flex items-center z-50" onClick={() => setIsMobileOpen(false)}>
+          <div className="relative">
+            <Image
+              width={140}
+              height={45}
+              src="/images/logo-online-sac.svg"
+              alt="Online Sac"
+              className={cn(
+                "mx-auto transition-all duration-300 ease-in-out object-contain",
+                isSolid
+                  ? "w-20 md:w-24 invert-0 opacity-100"
+                  : "w-28 md:w-32 invert brightness-0"
+              )}
+            />
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 absolute left-1/2 -translate-x-1/2">
+          {NAV_LINKS.map((item) => (
+            <Link 
+              key={item.name} href={item.href} 
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-primary",
+                isSolid ? "text-text-main" : "text-white/90 hover:text-white"
+              )}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right Area */}
+        <div className="hidden lg:flex items-center gap-6">
+          <a href="tel:1141967777" className={cn(
+            "flex items-center gap-2 text-sm font-bold transition-colors",
+            isSolid ? "text-secondary" : "text-white"
+          )}>
+            <Phone size={16} className={isSolid ? "text-primary" : "text-white"} />
+            (11) 4196-7777
+          </a>
+          
+          <Button 
+            size="sm" 
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+            className={cn(
+               !isSolid ? "bg-primary border-transparent text-white hover:bg-primary-hover" : ""
+            )}
+          >
+            Solicitar Proposta
+          </Button>
+        </div>
+
+        {/* Mobile Toggle */}
+        <button 
+          className="lg:hidden z-50 p-2" 
+          onClick={() => setIsMobileOpen(!isMobileOpen)}
+          aria-label="Menu"
+        >
+          {isMobileOpen ? (
+            <X className="text-secondary" />
+          ) : (
+            <Menu className={isSolid ? "text-secondary" : "text-white"} />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMobileOpen && (
+        <div className="absolute top-[100%] left-0 w-full bg-white border-t border-gray-100 shadow-xl p-6 flex flex-col gap-6 lg:hidden animate-in slide-in-from-top-5 h-[calc(100vh-60px)] overflow-y-auto pb-20">
+           {NAV_LINKS.map((item) => (
+            <Link 
+              key={item.name} 
+              href={item.href} 
+              onClick={() => setIsMobileOpen(false)} 
+              className="text-lg font-bold text-text-main border-b border-gray-50 pb-4 active:text-primary"
+            >
+              {item.name}
+            </Link>
+           ))}
+           <div className="mt-4 space-y-4">
+             <a href="tel:1141967777" className="text-text-muted flex items-center gap-2 font-bold justify-center py-2">
+                <Phone size={18} className="text-primary"/> (11) 4196-7777
+             </a>
+             <Button 
+                className="w-full text-lg py-4"
+                onClick={() => {
+                  setIsMobileOpen(false);
+                  document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+             >
+                Solicitar Proposta
+             </Button>
+           </div>
+        </div>
+      )}
+    </header>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/shared/InternalHero.tsx
+================================================================================
+"use client";
+import { motion } from "framer-motion";
+import { cn, LAYOUT } from "@/lib/utils";
+
+interface InternalHeroProps {
+  title: string;
+  subtitle?: string;
+  className?: string;
+}
+
+export const InternalHero = ({ title, subtitle, className }: InternalHeroProps) => {
+  return (
+    <section className={cn("relative bg-secondary text-white pt-40 pb-20 overflow-hidden", className)}>
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary-dark to-secondary"></div>
+        {/* Pattern sutil de fundo */}
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] [background-size:24px_24px]"></div>
+      </div>
+
+      <div className={cn(LAYOUT.container, "relative z-10 text-center")}>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">{title}</h1>
+          {subtitle && (
+            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto font-light leading-relaxed">
+              {subtitle}
+            </p>
+          )}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/components/shared/ContactForm.tsx
+================================================================================
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Send, Loader2, CheckCircle2, RefreshCcw } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface ContactFormProps {
+  className?: string;
+  tracking: {
+    category: string;
+    label: string;
+  };
+  btnText?: string;
+}
+
+export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA" }: ContactFormProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false); // Estado de sucesso
+  const [phone, setPhone] = useState("");
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value;
+    value = value.replace(/\D/g, "");
+    value = value.slice(0, 11);
+    value = value.replace(/^(\d{2})(\d)/, "($1) $2");
+    value = value.replace(/^(\(\d{2}\) \d)(\d{4})/, "$1 $2");
+    value = value.replace(/(\d{4})(\d)/, "$1-$2");
+    setPhone(value);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    // Salva referência do formulário para resetar depois
+    const form = e.currentTarget;
+
+    // Simulação de envio
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    
+    setIsLoading(false);
+    setIsSuccess(true);
+    
+    // Limpeza
+    setPhone(""); 
+    form.reset(); // Limpa os campos não controlados (nome, email, msg)
+  };
+
+  const handleReset = () => {
+    setIsSuccess(false);
+  };
+
+  const inputStyles = "w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all text-text-main placeholder:text-gray-400";
+
+  return (
+    <div className={cn("relative", className)}>
+      
+      {/* OVERLAY DE SUCESSO (Glassmorphism) */}
+      {isSuccess && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-sm animate-in fade-in zoom-in-95 duration-300">
+          <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 shadow-sm">
+            <CheckCircle2 size={32} strokeWidth={3} />
+          </div>
+          <h3 className="text-2xl font-bold text-gray-800 mb-2">Mensagem Enviada!</h3>
+          <p className="text-gray-600 mb-6 max-w-xs">
+            Agradecemos o contato. Nossa equipe de especialistas retornará em breve.
+          </p>
+          <Button 
+            onClick={handleReset} 
+            variant="outline" 
+            size="sm"
+            className="bg-white/80 hover:bg-white"
+          >
+            Enviar nova mensagem <RefreshCcw className="w-4 h-4 ml-2" />
+          </Button>
+        </div>
+      )}
+
+      {/* FORMULÁRIO */}
+      <form 
+        onSubmit={handleSubmit} 
+        className={cn(
+            "space-y-4 transition-opacity duration-300",
+            isSuccess ? "opacity-20 pointer-events-none select-none filter blur-[1px]" : "opacity-100"
+        )}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1">
+              <label className="sr-only" htmlFor="name">Nome</label>
+              <input 
+                id="name"
+                required 
+                type="text" 
+                placeholder="Nome" 
+                name="nome"
+                className={inputStyles} 
+              />
+          </div>
+          <div className="space-y-1">
+              <label className="sr-only" htmlFor="company">Empresa</label>
+              <input 
+                id="company"
+                required 
+                type="text" 
+                placeholder="Empresa" 
+                name="empresa"
+                className={inputStyles} 
+              />
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          <label className="sr-only" htmlFor="email">E-mail Corporativo</label>
+          <input 
+              id="email"
+              required 
+              type="email" 
+              name="email"
+              placeholder="E-mail Corporativo" 
+              className={inputStyles} 
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="sr-only" htmlFor="phone">Telefone / WhatsApp</label>
+          <input 
+              id="phone"
+              required 
+              type="tel" 
+              placeholder="(00) 0 0000-0000"
+              className={inputStyles}
+              value={phone}
+              onChange={handlePhoneChange}
+              name="tel"
+              maxLength={16}
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="sr-only" htmlFor="message">Mensagem</label>
+          <textarea 
+              id="message"
+              required 
+              rows={3} 
+              placeholder="Descreva seu desafio atual..." 
+              name="mensagem"
+              className={cn(inputStyles, "resize-none")}
+          ></textarea>
+        </div>
+        
+        <Button 
+          type="submit" 
+          size="lg"
+          className="w-full text-lg py-6"
+          disabled={isLoading}
+          tracking={{ 
+              event: "envio_formulario", 
+              category: tracking.category, 
+              label: tracking.label 
+          }}
+        >
+          {isLoading ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+          ) : (
+              <>
+                  {btnText} <Send className="w-5 h-5 ml-2" />
+              </>
+          )}
+        </Button>
+      </form>
+    </div>
+  );
+};
+
+
+================================================================================
+ARQUIVO: src/lib/RDStationScript.tsx
+================================================================================
+import Script from 'next/script'
+
+export default function RDStationScript() {
+  return (
+    <Script
+      id="rd-station-loader"
+      src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/8e1c14c7-3286-48dc-9295-d0a82b47adf4-loader.js"
+      strategy="afterInteractive"
+    />
+  )
+}
+
+
+
+================================================================================
+ARQUIVO: src/lib/utils/index.ts
+================================================================================
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export const LAYOUT = {
+  // Container centralizado igual da referência
+  container: "container mx-auto px-4 md:px-6 lg:px-8 max-w-[1280px]",
+  
+  // Paddings padrões
+  sectionPadding: "py-16 md:py-24",
+  
+  // Estilos de texto padrão
+  sectionTitle: "text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-text-main text-center mb-6",
+  sectionSubtitle: "text-lg md:text-xl text-text-muted text-center max-w-3xl mx-auto mb-12 leading-relaxed"
+};
+
+
+================================================================================
+ARQUIVO: src/data/logistica-content.ts
+================================================================================
+// src/data/logistica-content.ts
+
+export const LOGISTICA_CONTENT = {
+  hero: {
+    title: "Sua operação de devoluções está gerando prejuízo e insatisfação?",
+    subtitle: "Terceirize sua Logística Reversa com a Online SAC e tenha uma operação completa, segura e rastreável, da coleta ao ressarcimento, com total controle e eficiência.",
+    cta: "VAMOS FALAR SOBRE SUA OPERAÇÃO?",
+    trustBar: "Mais de 38 anos de experiência em logística a serviço da sua marca."
+  },
+  painPoints: {
+    title: "Quando a devolução falha, o cliente não confia",
+    description: "A experiência de logística reversa é um momento decisivo para a fidelização. Falhas nesse estágio rompem o vínculo de credibilidade, transformando uma oportunidade de retenção em uma perda definitiva de clientes.",
+    subtitle: "Você se identifica com algum destes problemas?",
+    items: [
+      { title: "Processos manuais?", desc: "Controles em planilhas e falta de integração atrasam coletas, análises e ressarcimentos." },
+      { title: "Armazenagem precária?", desc: "Produtos armazenados sem controle adequado de temperatura, acesso ou organização." },
+      { title: "Ressarcimento lento?", desc: "Demora na devolução de valores ao consumidor, gerando insatisfação, reclamações e risco jurídico." },
+      { title: "Falta de controle?", desc: "Ausência de rastreabilidade sobre o status das devoluções, produtos e pagamentos." },
+      { title: "Perda de produtos?", desc: "Extravio, avarias e dificuldade na localização e expedição de itens." },
+      { title: "Risco legal?", desc: "Não conformidade com normas de defesa do consumidor e exigências regulatórias." }
+    ]
+  },
+  solution: {
+    title: "A logística reversa que protege sua marca e seu resultado",
+    description: [
+      "É exatamente para resolver esses desafios que a Online SAC estruturou uma operação de Logística Reversa completa, segura e totalmente rastreável.",
+      "Recebemos, analisamos, armazenamos e damos a destinação correta aos produtos, com ambientes segmentados por tipo de item, controle de acesso, monitoramento 24h e processos certificados. Tudo integrado a um sistema digital que permite acompanhar cada etapa em tempo real.",
+      "Enquanto cuidamos de toda a operação, sua empresa ganha previsibilidade, redução de perdas, conformidade legal e uma experiência muito mais positiva para o consumidor."
+    ],
+    cta: "TERCEIRIZE SUA LOGÍSTICA REVERSA COM A ONLINE SAC!"
+  },
+  features: {
+    title: "Muito mais que devolução. Uma operação completa",
+    items: [
+      { title: "Sistema digital", desc: "Plataforma 100% online para acompanhamento em tempo real do status das devoluções e ressarcimentos." },
+      { title: "Ressarcimento ágil", desc: "Processos automatizados para devolução de valores, inclusive via Pix, com total segurança." },
+      { title: "Assinatura digital", desc: "Coleta de assinatura do consumidor diretamente no celular no ato da visita." },
+      { title: "Decisão rápida", desc: "Autonomia do cliente para decidir ações via celular, como reagendar ou cancelar visitas." },
+      { title: "Comunicação ativa", desc: "Contato com o consumidor por e-mail, SMS e WhatsApp durante todo o processo." },
+      { title: "Processos sob medida", desc: "Fluxos desenhados de acordo com a necessidade de cada empresa e cada tipo de produto." }
+    ]
+  },
+  storage: {
+    title: "Armazenagem segura, organizada e preparada",
+    description: "Uma logística reversa eficiente começa com um armazenamento estruturado. Na Online SAC, seus produtos ficam em um centro logístico preparado para garantir integridade e rastreabilidade.",
+    highlight: "Mais de 1.600 m² de estrutura própria com controle rigoroso.",
+    items: [
+      { title: "Ambientes segmentados", desc: "Salas separadas por tipo de produto, com controle de acesso." },
+      { title: "Controle térmico", desc: "Armazenagem para produtos secos, climatizados, resfriados e congelados." },
+      { title: "Segurança 24h", desc: "Monitoramento com câmeras, alarmes e controle de acesso em toda a operação." },
+      { title: "Processos certificados", desc: "Operação padronizada, seguindo normas ISO 9001." },
+      { title: "Localização rápida", desc: "Processos inteligentes que garantem agilidade na localização e expedição." },
+      { title: "Serviços agregados", desc: "Montagem de kits, embalagens personalizadas e etiquetagem." }
+    ]
+  },
+  lab: {
+    title: "Laboratório técnico para inspeção e classificação",
+    description: "Para garantir controle e conformidade, contamos com laboratório próprio. Realizamos inspeções técnicas, testes e classificações dos itens devolvidos, identificando causas de defeito, avarias ou mau uso. Esse processo garante transparência e gera informações valiosas.",
+    cta: "FALE COM UM ESPECIALISTA!"
+  },
+  testimonials: {
+    title: "Quem confia, recomenda",
+    items: [
+      { quote: "A Online SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.", author: "Fabiana Antunes", role: "Diretora de Logística" },
+      { quote: "Reduzimos custos, perdas e reclamações depois que terceirizamos nossa logística reversa com a Online SAC.", author: "Miguel Tavares", role: "Gerente de Operações" },
+      { quote: "A estrutura de armazenagem e o sistema digital trouxeram segurança e eficiência para nossa operação.", author: "Luiz Miranda", role: "Gerente de Supply Chain" }
+    ]
+  },
+  contact: {
+    title: "Otimize sua logística reversa com quem é especialista",
+    subtitle: "Fale com a Online SAC e descubra como podemos estruturar uma operação de logística reversa completa, segura e eficiente para sua empresa.",
+    info: {
+      phone: "(11) 4196-7777",
+      email: "comercial01@onlinesac.com.br",
+      address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000"
+    }
+  }
+};
+
+
+================================================================================
+ARQUIVO: src/data/sac-content.ts
+================================================================================
+// src/data/sac-content.ts
+
+export const SAC_CONTENT = {
+  hero: {
+    title: "Seu SAC está prejudicando a experiência do seu cliente e a reputação da sua marca?",
+    subtitle: "Terceirize seu SAC e Call Center com a Online SAC e tenha uma operação multicanal focada na resolução rápida de problemas e na satisfação total do seu cliente.",
+    cta: "VAMOS FALAR SOBRE SUA OPERAÇÃO?",
+    trustBar: "Mais de 38 anos ajudando grandes marcas a transformar seu atendimento em diferencial competitivo."
+  },
+  painPoints: {
+    title: "Quando o atendimento falha, o cliente não volta.",
+    subtitle: "Sua empresa se identifica com alguma destas situações?",
+    items: [
+      { title: "Atendimento fragmentado?", desc: "Canais desconectados, informações espalhadas e falta de histórico unificado, gerando retrabalho e insatisfação do consumidor." },
+      { title: "Equipe sobrecarregada?", desc: "Times internos acumulando funções, com dificuldade para manter qualidade, empatia e velocidade no atendimento." },
+      { title: "Baixa resolução?", desc: "Atendimentos que não resolvem o problema do cliente, aumentando reclamações, retrabalho e desgaste da marca." },
+      { title: "Falta de controle?", desc: "Ausência de indicadores, relatórios e visibilidade sobre a performance da operação." },
+      { title: "Risco reputacional?", desc: "Reclamações públicas, avaliações negativas e perda de credibilidade em canais como Reclame Aqui e redes sociais." },
+      { title: "Custos elevados?", desc: "Alto investimento em estrutura, tecnologia e pessoas sem ganho real de eficiência." }
+    ]
+  },
+  solution: {
+    title: "O SAC que representa sua marca com excelência",
+    description: [
+      "É exatamente para resolver esses desafios que existe a solução de SAC e Call Center Terceirizado da Online SAC.",
+      "Há mais de 38 anos, ajudamos grandes marcas a transformar um SAC fragmentado, lento e sem controle em uma operação eficiente, organizada e estratégica. Assumimos toda a gestão do atendimento ao consumidor, integrando todos os canais em uma única plataforma, com processos claros, equipe especializada e monitoramento em tempo real.",
+      "Atuamos como uma extensão da sua marca, com atendimento humanizado, empático e focado em resolução. Sua empresa ganha agilidade, controle, indicadores e tranquilidade para focar no crescimento do negócio."
+    ],
+    cta: "TERCEIRIZE SEU SAC AGORA MESMO!"
+  },
+  features: {
+    title: "Muito mais que atendimento. Uma operação completa",
+    items: [
+      { title: "Multicanal integrado", desc: "Atendimento via 0800, WhatsApp, e-mail, SMS, formulários, redes sociais e Reclame Aqui, tudo em uma única plataforma." },
+      { title: "Monitoramento ativo", desc: "Acompanhamento da sua marca em redes sociais e plataformas públicas, com atuação preventiva e foco em reputação." },
+      { title: "Equipe especializada", desc: "Profissionais treinados com perfil ideal para representar sua marca com empatia, clareza e excelência." },
+      { title: "Sistema digital", desc: "Plataforma 100% online para acompanhamento em tempo real de atendimentos, indicadores e relatórios." },
+      { title: "Relatórios completos", desc: "Dados estratégicos, feedbacks e insights para apoiar decisões e melhorar continuamente sua operação." },
+      { title: "Atendimento bilíngue", desc: "Operação preparada para atender clientes em português e inglês." }
+    ]
+  },
+  benefits: {
+    title: "Atendimento que gera valor para o seu negócio",
+    subtitle: "Quais os benefícios de terceirizar seu SAC com a gente?",
+    items: [
+      { title: "Mais satisfação", desc: "Clientes bem atendidos, problemas resolvidos e uma experiência positiva com a sua marca." },
+      { title: "Mais eficiência", desc: "Processos ágeis, integrados e monitorados, reduzindo gargalos e retrabalho." },
+      { title: "Menos custo", desc: "Elimine estruturas internas complexas e reduza despesas operacionais." },
+      { title: "Mais controle", desc: "Acompanhe tudo em tempo real com relatórios e indicadores de performance." },
+      { title: "Mais reputação", desc: "Reduza reclamações públicas e fortaleça a imagem da sua marca." },
+      { title: "Mais foco", desc: "Libere sua equipe interna para focar no core business do seu negócio." }
+    ]
+  },
+  testimonials: {
+    title: "Quem confia, recomenda",
+    items: [
+      { quote: "A Online SAC transformou nosso atendimento ao consumidor. Hoje temos uma operação organizada, rápida e com total controle. A qualidade do atendimento faz toda a diferença para a nossa marca", author: "Daniel Gonçalves", role: "Gerente de Customer Experience" },
+      { quote: "Reduzimos drasticamente as reclamações e melhoramos nossa reputação no Reclame Aqui depois que terceirizamos nosso SAC com a Online SAC", author: "Felipe Barroso", role: "Diretor de Operações" },
+      { quote: "A equipe é extremamente profissional, empática e preparada. Hoje temos total segurança na nossa operação de atendimento", author: "Manoela Santos", role: "Gerente de Marketing" }
+    ]
+  },
+  contact: {
+    title: "Transforme seu atendimento em um diferencial competitivo",
+    subtitle: "Fale com nossos especialistas e descubra como a Online SAC pode estruturar uma operação de SAC e call center sob medida para a sua empresa.",
+    info: {
+      phone: "(11) 4196-7777",
+      email: "comercial01@onlinesac.com.br",
+      address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000"
+    }
+  }
+};
+
+
+================================================================================
+ARQUIVO: src/data/home-content.ts
+================================================================================
+// src/data/home-content.ts
+
+export const HOME_CONTENT = {
+  hero: {
+    title: "Atendimento e logística que geram confiança, controle e resultado",
+    subtitle:
+      "Há mais de 38 anos, a Online SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
+    cta: "FALE COM UM ESPECIALISTA!",
+  },
+  painPoints: {
+    topTitle: "Sinais de Alerta",
+    title: "Sua operação está travando o crescimento da sua marca?",
+    subtitle: "Com quais destes desafios você se identifica?",
+    items: [
+      "Atendimento ao consumidor desorganizado, com múltiplos canais sem integração.",
+      "Alto volume de reclamações, devoluções e processos manuais.",
+      "Lentidão no ressarcimento e risco de multas e processos.",
+      "Falta de controle sobre logística reversa e análise de produtos devolvidos.",
+      "Dificuldade em executar campanhas promocionais.",
+      "Custos elevados com equipes internas e baixa eficiência operacional.",
+    ],
+  },
+  solution: {
+    title: "A ONLINE SAC é a SOLUÇÃO!",
+    subtitle:
+      "O parceiro que cuida da sua operação para você focar no crescimento",
+    description:
+      "A Online SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Atuamos como um verdadeiro braço operacional das marcas, assumindo processos críticos como SAC multicanal, logística reversa, ressarcimento de produtos e logística promocional, com foco total em eficiência, controle, segurança e experiência do cliente.",
+    details:
+      "Contamos com uma estrutura robusta, tecnologia própria, laboratório de amostras, frota dedicada e uma operação preparada para atender marcas de médio e grande porte em todo o Brasil. Mais do que terceirizar processos, ajudamos sua empresa a ganhar produtividade, reduzir custos, proteger sua reputação e encantar seus clientes.",
+  },
+  services: [
+    {
+      title: "SAC Multicanal",
+      description:
+        "Atendimento ao consumidor com excelência, representando a sua marca em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como Reclame Aqui. Nossa operação é integrada, monitorada em tempo real e focada na resolução ágil de problemas, garantindo uma experiência positiva para o consumidor e mais tranquilidade para sua equipe interna.",
+      cta: "SAIBA MAIS",
+      href: "/sac",
+      image: "/images/services/sac.webp",
+    },
+    {
+      title: "Logística Reversa",
+      description:
+        "Gerenciamos todo o processo de devolução, troca, análise técnica e ressarcimento de produtos, com total controle, rastreabilidade e conformidade legal. Nossa estrutura conta com laboratório de amostras, armazenamento inteligente, frota própria e sistemas digitais que garantem segurança, agilidade e redução de custos operacionais.",
+      cta: "SAIBA MAIS",
+      href: "/logistica-reversa",
+      image: "/images/services/logistica-reversa.webp",
+    },
+    {
+      title: "Logística Promocional",
+      description:
+        "Executamos toda a operação de campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para influenciadores, parceiros e clientes em todo o Brasil. Sua marca ganha escala, agilidade e controle total, sem se preocupar com atrasos, extravios ou falhas na entrega.",
+      cta: "SAIBA MAIS",
+      href: "/logistica-promocional",
+      image: "/images/services/logistica-promocional.webp",
+    },
+  ],
+  features: [
+    {
+      title: "Sistema digital",
+      desc: "Plataforma 100% online que permite acompanhar em tempo real o status dos atendimentos, devoluções, ressarcimentos e operações logísticas.",
+    },
+    {
+      title: "Decisão em tempo real",
+      desc: "Tecnologia que permite tomadas de decisão rápidas e estratégicas, com indicadores, relatórios e acompanhamento conjunto com nossa equipe.",
+    },
+    {
+      title: "Armazenamento inteligente",
+      desc: "Estrutura de armazenamento setorizada, informatizada e preparada para diferentes tipos de produtos, garantindo organização, rastreabilidade e segurança.",
+    },
+    {
+      title: "Controle total",
+      desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
+    },
+    {
+      title: "Localização estratégica",
+      desc: "Centro operacional em Alphaville (SP), com fácil acesso logístico e distribuição nacional ágil e eficiente.",
+    },
+    {
+      title: "Cobertura nacional",
+      desc: "Estrutura e suporte para atender demandas em todo o Brasil, com frota própria, parceiros homologados e operação escalável.",
+    },
+  ],
+  infrastructure: {
+    title: "NOSSA ESTRUTURA",
+    subtitle: "Uma operação preparada para atender marcas de todo o Brasil",
+    items: [
+      "Call Center com operação multicanal.",
+      "Laboratório de análise de produtos.",
+      "Centro de distribuição e armazenamento inteligente.",
+      "Frota própria para coletas e entregas.",
+      "Sistemas digitais de monitoramento e controle.",
+      "Equipe especializada em SAC, logística e pós-venda.",
+    ],
+  },
+  contact: {
+    title: "Vamos falar sobre a sua operação?",
+    description:
+      "Fale com um de nossos especialistas e descubra como a Online SAC pode transformar seu SAC, sua logística reversa e suas campanhas promocionais em uma operação eficiente, segura e escalável.",
+    phones: ["(11) 4196-7777"],
+    email: "comercial01@onlinesac.com.br",
+    address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000",
+    socials: {
+      facebook: "https://www.facebook.com/onlinesacc1",
+      instagram: "https://www.instagram.com/on_line_sac/",
+      linkedin: "https://www.linkedin.com/company/on-line-sac/",
+    },
+  },
+};
+
+
+
+================================================================================
+ARQUIVO: src/data/site-content.ts
+================================================================================
+export const SITE_CONTENT = {
+  about: {
+    title: "Conectando marcas e consumidores desde 1987",
+    intro: "Desde 1987, a Online SAC atua com excelência na prestação de serviços de atendimento ao consumidor e soluções logísticas, com um único objetivo: ajudar empresas a fortalecerem o relacionamento com seus clientes e a fidelizarem suas marcas.",
+    history: "Construímos nossa trajetória com base na oferta de serviços de alto nível, combinando estrutura, tecnologia e uma equipe preparada para entregar qualidade, transparência e agilidade em cada operação. Mais do que atender, conectamos marcas e pessoas por meio de experiências positivas. Ao longo de quase quatro décadas, evoluímos constantemente para acompanhar as transformações do mercado e as novas necessidades das empresas, sempre mantendo nosso compromisso com a eficiência, o respeito e a confiança.",
+    mission: "Ser a primeira escolha para conectar sua empresa ao seu cliente, com qualidade, respeito e simpatia.",
+    vision: "Ser a maior e melhor empresa de serviços de atendimento ao consumidor, reconhecida pela ética, competência, inteligência e amor pelo que faz.",
+    values: ["Respeito", "Honestidade", "Agilidade", "Confiança"],
+    infra: [
+      { title: "Call center especializado", text: "Nossa central de atendimento é composta por equipes treinadas e capacitadas para representar sua marca com excelência. Atuamos com processos padronizados, monitoramento de qualidade e gestão de performance." },
+      { title: "Laboratório de análises", text: "Nosso laboratório é responsável pela triagem técnica, avaliação e classificação de produtos devolvidos por meio da logística reversa. Realizamos análises detalhadas para identificar condições de uso e avarias." },
+      { title: "Setor de armazenamento", text: "Contamos com uma área de armazenagem estruturada e segura, preparada para receber, organizar e controlar produtos. Inclui câmaras frias para produtos refrigerados e congelados." }
+    ]
+  },
+  differentials: [
+    { title: "Tradição e credibilidade", desc: "Desde 1987 no mercado, construímos uma trajetória sólida baseada em relacionamento, confiança e entrega consistente de resultados." },
+    { title: "Atendimento humanizado", desc: "Nosso atendimento é pautado pela empatia, cordialidade e respeito. Treinamos constantemente nossas equipes." },
+    { title: "Estrutura completa", desc: "Nossa operação conta com ambientes dedicados ao atendimento, logística, análises, treinamentos e gestão." },
+    { title: "Logística inteligente", desc: "Nossa operação foi projetada para atender diferentes tipos de produtos (secos, climatizados, refrigerados e congelados)." },
+    { title: "Tecnologia e controle", desc: "Trabalhamos com sistemas de gestão, monitoramento e relatórios que garantem a transparência das operações." },
+    { title: "Equipe especializada", desc: "Contamos com profissionais treinados e capacitados para atuar em todas as etapas do processo." }
+  ],
+  solutions: [
+    {
+      title: "SAC e Call Center terceirizado",
+      desc: "Fortalecemos o relacionamento entre marcas e consumidores com atendimento humanizado.",
+      items: ["Atendimento multicanal (0800, WhatsApp, Chat)", "Gestão de demandas e reclamações", "Monitoramento de indicadores (SLA, NPS)", "Relatórios gerenciais", "Representação da marca com empatia"]
+    },
+    {
+      title: "Logística Reversa",
+      desc: "Processo completo, estruturado e rastreável, da coleta ao descarte ou devolução.",
+      items: ["Atendimento para abertura de ocorrências", "Coleta em todo território nacional", "Triagem técnica em laboratório", "Classificação e destinação", "Relatórios de causa"]
+    },
+    {
+      title: "Logística Promocional",
+      desc: "Operação completa para ações de marketing e trade marketing em todo o Brasil.",
+      items: ["Atendimento via canais digitais", "Armazenamento de brindes", "Montagem de kits personalizados", "Transporte e entrega em PDVs", "Gestão de prêmios e ativações"]
+    }
+  ],
+  contact: {
+    text: "Estamos prontos para atender sua empresa e apresentar as melhores soluções para o seu negócio.",
+    phone: "(11) 4196-7777",
+    email: "comercial01@onlinesac.com.br",
+    address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000"
+  }
+};
+
+
+================================================================================
+ARQUIVO: src/data/promocional-content.ts
+================================================================================
+// src/data/promocional-content.ts
+
+export const PROMOCIONAL_CONTENT = {
+  hero: {
+    title: "Suas campanhas promocionais estão perdendo impacto por falhas na logística?",
+    subtitle: "Uma campanha bem planejada precisa de uma operação à altura para gerar experiência, engajamento e resultado. A Online SAC pode te ajudar com isso.",
+    cta: "VAMOS FALAR SOBRE SUA CAMPANHA?",
+    trustBar: "Mais de 38 anos de experiência em logística a serviço da sua marca."
+  },
+  painPoints: {
+    title: "Quando a logística falha, a campanha perde força",
+    subtitle: "Com quais destes desafios você se identifica?",
+    items: [
+      { title: "Execução falha?", desc: "Ações promocionais com atrasos, extravios, erros na entrega de brindes e falhas na ativação em PDVs." },
+      { title: "Falta de controle?", desc: "Ausência de visibilidade sobre onde está o material promocional, quem recebeu e quando foi instalado." },
+      { title: "Operação complexa?", desc: "Múltiplos fornecedores, processos descentralizados e dificuldade de coordenação entre marketing, trade e SAC." },
+      { title: "Custos elevados?", desc: "Gastos excessivos com transporte, armazenagem e retrabalho por falta de planejamento logístico." },
+      { title: "Baixa escala?", desc: "Dificuldade para executar campanhas em nível nacional com padrão de qualidade." },
+      { title: "Experiência ruim?", desc: "Consumidores insatisfeitos com atrasos na entrega de prêmios e brindes." }
+    ]
+  },
+  solution: {
+    title: "A logística que transforma sua campanha em sucesso",
+    description: [
+      "Campanhas promocionais exigem muito mais do que criatividade. Elas precisam de uma operação logística precisa, coordenada e confiável para funcionar de verdade.",
+      "A Online SAC atua nos bastidores das grandes campanhas do mercado, garantindo que cada material, prêmio ou brinde chegue ao lugar certo, no prazo certo e com a qualidade que sua marca exige.",
+      "Assumimos toda a operação promocional: armazenagem, montagem de kits, transporte, ativação em PDV, entrega de prêmios, atendimento 0800, monitoramento da campanha e acompanhamento em tempo real.",
+      "Você planeja a campanha. Nós garantimos a execução."
+    ],
+    cta: "FALE COM UM ESPECIALISTA!"
+  },
+  features: {
+    title: "Tudo o que sua campanha precisa para acontecer",
+    items: [
+      { title: "Campanha integrada", desc: "Acompanhamento da campanha nas mídias sociais, atendimento aos consumidores via 0800 e entrega de prêmios e brindes." },
+      { title: "Armazenagem promocional", desc: "Estrutura para armazenamento de materiais, brindes e kits até a data de montagem e positivação." },
+      { title: "Abrangência nacional", desc: "Retiramos e entregamos seus materiais em qualquer cidade do Brasil." },
+      { title: "Transporte dedicado", desc: "Frota rodoviária preparada para diferentes tipos de produtos, garantindo prazo e qualidade." },
+      { title: "Tratamento ideal", desc: "Cuidado adequado para cada tipo de material promocional, da retirada à instalação." },
+      { title: "Acompanhamento online", desc: "Sistema integrado com rastreamento em tempo real e imagens da instalação no PDV." }
+    ]
+  },
+  benefits: {
+    title: "Campanhas mais fortes, organizadas e eficientes",
+    items: [
+      { title: "Impacto real", desc: "Execução impecável que valoriza a campanha, fortalece a percepção da marca e aumenta o engajamento do público." },
+      { title: "Controle total", desc: "Acompanhamento em tempo real de cada etapa da operação, com rastreabilidade completa dos materiais e ações." },
+      { title: "Redução de riscos", desc: "Menos atrasos, extravios e falhas de ativação em PDVs, protegendo o investimento da campanha." },
+      { title: "Otimização de custos", desc: "Planejamento logístico eficiente que reduz retrabalho, desperdícios e gastos desnecessários." },
+      { title: "Escala nacional", desc: "Capacidade de executar campanhas promocionais em todo o Brasil com padrão de qualidade." },
+      { title: "Foco estratégico", desc: "Sua equipe concentrada na criação e na estratégia, enquanto cuidamos da operação." }
+    ]
+  },
+  testimonials: {
+    title: "Quem confia, recomenda",
+    items: [
+      { quote: "A Online SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.", author: "Filipe Camargo", role: "Gerente de Marketing" },
+      { quote: "Ter uma operação que cuida de toda a logística promocional nos deu escala e tranquilidade.", author: "Eduardo Mendes", role: "Diretor de Trade Marketing" },
+      { quote: "O acompanhamento em tempo real trouxe total segurança para nossa campanha.", author: "Mikaela Oliveira", role: "Coordenadora de Operações" }
+    ]
+  },
+  contact: {
+    title: "Leve suas campanhas para outro nível",
+    subtitle: "Fale com um especialista e descubra como a Online SAC pode estruturar uma operação de logística promocional sob medida para sua empresa.",
+    info: {
+      phone: "(11) 4196-7777",
+      email: "comercial01@onlinesac.com.br",
+      address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000"
+    }
+  }
+};
+
+

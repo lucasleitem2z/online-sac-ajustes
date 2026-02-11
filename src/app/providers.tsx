@@ -3,6 +3,7 @@ import RDStationScript from '@/lib/RDStationScript';
 import { TrackingProvider } from 'ninetwo-user-tracking';
 import { NineTwoWppBtn } from 'ninetwo-wpp-btn';
 import { VisualEditorProvider } from "m2z-content-editor";
+import { Suspense } from 'react';
 
 import { ReactNode } from 'react';
 
@@ -15,14 +16,18 @@ export function Providers({ children }: ProvidersProps) {
   // from environment variables or through its own internal setup.
   // The plan did not provide a specific TrackingID to pass here.
   return (
-    <TrackingProvider gtmId="GTM-5B4KQ78K" debug>
-      <VisualEditorProvider 
-        projectId="online-sac"
-      >
-        {children}
-      </VisualEditorProvider>
-      <RDStationScript />
-      {/* <NineTwoWppBtn /> */}
-    </TrackingProvider>
+    <Suspense fallback={null}>
+
+      <TrackingProvider gtmId="GTM-5B4KQ78K" debug>
+
+        <VisualEditorProvider
+          projectId="online-sac"
+        >
+          {children}
+        </VisualEditorProvider>
+        <RDStationScript />
+        {/* <NineTwoWppBtn /> */}
+      </TrackingProvider>
+    </Suspense>
   );
 } 
