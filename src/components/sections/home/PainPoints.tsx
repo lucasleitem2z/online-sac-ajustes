@@ -2,20 +2,38 @@
 
 import { motion } from "framer-motion";
 import { cn, LAYOUT } from "@/lib/utils";
-// 1. Importamos AMBOS os componentes do seu pacote
 import { EditableText, EditableIcon } from "m2z-content-editor";
 
+// 1. Atualizamos a estrutura de dados para incluir o nome do ícone
 const DEFAULT_DATA = {
   topTitle: "Sinais de Alerta",
   title: "Sinais que sua operação está travada",
   subtitle: "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
   items: [
-    "Processos manuais que consomem horas da equipe",
-    "Falta de visibilidade dos dados em tempo real",
-    "Sistemas antigos que não conversam entre si",
-    "Dependência excessiva de planilhas complexas",
-    "Dificuldade em treinar novos colaboradores",
-    "Perda de vendas por falta de agilidade no atendimento"
+    { 
+      text: "Processos manuais que consomem horas da equipe", 
+      icon: "Clock" // Ícone de relógio
+    },
+    { 
+      text: "Falta de visibilidade dos dados em tempo real", 
+      icon: "EyeOff" // Ícone de olho cortado
+    },
+    { 
+      text: "Sistemas antigos que não conversam entre si", 
+      icon: "Unplug" // Ícone desconectado
+    },
+    { 
+      text: "Dependência excessiva de planilhas complexas", 
+      icon: "FileSpreadsheet" // Ícone de planilha
+    },
+    { 
+      text: "Dificuldade em treinar novos colaboradores", 
+      icon: "Users" // Ícone de usuários
+    },
+    { 
+      text: "Perda de vendas por falta de agilidade no atendimento", 
+      icon: "TrendingDown" // Ícone de queda
+    }
   ]
 };
 
@@ -46,7 +64,6 @@ export const PainPointsSection = ({ data }: { data?: any }) => {
           viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-
           <EditableText
             id="pain_section_top_title"
             tag="span"
@@ -76,7 +93,8 @@ export const PainPointsSection = ({ data }: { data?: any }) => {
           viewport={{ once: true, margin: "-100px" }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {content.items.map((item: string, idx: number) => (
+          {/* 2. Alteramos o map para desestruturar o objeto item */}
+          {content.items.map((item: any, idx: number) => (
             <motion.div
               key={idx}
               variants={itemAnim}
@@ -84,22 +102,23 @@ export const PainPointsSection = ({ data }: { data?: any }) => {
               className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 group transition-all duration-300"
             >
               <div className="flex items-start gap-4">
-                <div className="bg-red-50 p-3 rounded-xl shrink-0 group-hover:bg-red-500 group-hover:text-white transition-colors duration-300">
-                  {/* ATUALIZAÇÃO AQUI: Substituímos o <XCircle> pelo <EditableIcon> */}
+                <div className="bg-blue-50 p-3 rounded-xl shrink-0 transition-colors duration-300">
+                  
+                  {/* 3. Passamos o item.icon dinamicamente para o EditableIcon */}
                   <EditableIcon
-                    id={`pain_icon_${idx}`} // ID Único para cada card
-                    iconName="XCircle"      // O ícone padrão inicial
+                    id={`pain_icon_${idx}`} 
+                    iconName={item.icon} // Usa o nome sugerido acima
                     size={24}
-                    // Mantivemos as classes para garantir a cor vermelha e o hover branco
-                    className="text-red-500 group-hover:text-white transition-colors duration-300"
+                    className="text-secondary transition-colors duration-300"
                   />
                 </div>
                 
+                {/* 4. Passamos item.text para o texto */}
                 <EditableText
                   id={`pain_item_${idx}`} 
                   tag="p"
-                  defaultValue={item}
-                  className="text-gray-900 font-lg leading-relaxed group-hover:text-red-900 transition-colors flex-1"
+                  defaultValue={item.text}
+                  className="text-gray-900 font-lg leading-relaxed transition-colors flex-1"
                 />
               </div>
             </motion.div>

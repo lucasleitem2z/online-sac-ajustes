@@ -4,20 +4,39 @@ export const HOME_CONTENT = {
   hero: {
     title: "Atendimento e logística que geram confiança, controle e resultado",
     subtitle:
-      "Há mais de 38 anos, a On Line SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
+      "Há mais de 39 anos, a On Line SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
     cta: "FALE COM UM ESPECIALISTA!",
   },
   painPoints: {
     topTitle: "Sinais de Alerta",
-    title: "Sua operação está travando o crescimento da sua marca?",
-    subtitle: "Com quais destes desafios você se identifica?",
+    title: "Sinais que sua operação está travada",
+    subtitle:
+      "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
     items: [
-      "Atendimento ao consumidor desorganizado, com múltiplos canais sem integração.",
-      "Alto volume de reclamações, devoluções e processos manuais.",
-      "Lentidão no ressarcimento e risco de multas e processos.",
-      "Falta de controle sobre logística reversa e análise de produtos devolvidos.",
-      "Dificuldade em executar campanhas promocionais.",
-      "Custos elevados com equipes internas e baixa eficiência operacional.",
+      {
+        text: "Processos manuais que consomem horas da equipe",
+        icon: "Clock", // Ícone de relógio
+      },
+      {
+        text: "Falta de visibilidade dos dados em tempo real",
+        icon: "EyeOff", // Ícone de olho cortado
+      },
+      {
+        text: "Sistemas antigos que não conversam entre si",
+        icon: "Unplug", // Ícone desconectado
+      },
+      {
+        text: "Dependência excessiva de planilhas complexas",
+        icon: "FileSpreadsheet", // Ícone de planilha
+      },
+      {
+        text: "Dificuldade em treinar novos colaboradores",
+        icon: "Users", // Ícone de usuários
+      },
+      {
+        text: "Perda de vendas por falta de agilidade no atendimento",
+        icon: "TrendingDown", // Ícone de queda
+      },
     ],
   },
   solution: {

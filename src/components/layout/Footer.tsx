@@ -12,18 +12,17 @@ export const Footer = () => {
   // Links Rápidos (Navegação)
   const quickLinks = [
     { label: "Home", href: "/" },
-    { label: "Serviços", href: "#solucoes" },
-    { label: "Sobre", href: "#sobre" },
+    { label: "Serviços", href: "/solucoes" }, // Ajustei para a rota interna criada
+    { label: "Sobre", href: "/quem-somos" }, // Ajustei para a rota interna criada
     { label: "Clientes", href: "#clientes" },
-    { label: "Contato", href: "#contato" },
+    { label: "Contato", href: "/contato" }, // Ajustei para a rota interna criada
   ];
 
-  // Serviços (Específicos da Imagem de referência)
+  // Serviços
   const serviceLinks = [
     "Ressarcimento de Produtos",
-    "Call Center Terceirizado",
+    "Call center terceirizado/SAC",
     "Logística Promocional",
-    "Central 0800",
   ];
 
   return (
@@ -36,8 +35,6 @@ export const Footer = () => {
           {/* COLUNA 1: Logo, Sobre e Redes */}
           <div className="space-y-6">
             <Link href="/" className="inline-block">
-              {/* Simulação do Logo Branco */}
-
               <Image
                 width={120}
                 height={40}
@@ -52,9 +49,9 @@ export const Footer = () => {
             </p>
 
             <div className="flex gap-3 pt-2">
-              <SocialIcon href={contact.socials.facebook} icon={<Facebook size={18} />} />
-              <SocialIcon href={contact.socials.instagram} icon={<Instagram size={18} />} />
               <SocialIcon href={contact.socials.linkedin} icon={<Linkedin size={18} />} />
+              <SocialIcon href={contact.socials.instagram} icon={<Instagram size={18} />} />
+              <SocialIcon href={contact.socials.facebook} icon={<Facebook size={18} />} />
             </div>
           </div>
 
@@ -109,9 +106,21 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* BARRA INFERIOR (Copyright) */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-blue-200">
+        {/* BARRA INFERIOR (Copyright e Links Legais) */}
+        <div className="pt-8 border-t border-white/10 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-blue-200 text-center lg:text-left">
+          
           <p>© {new Date().getFullYear()} On Line SAC. Todos os direitos reservados.</p>
+          
+          {/* LINKS LEGAIS ADICIONADOS AQUI */}
+          <div className="flex items-center gap-6">
+            <Link href="/politica-de-privacidade" className="hover:text-white transition-colors border-b border-transparent hover:border-white/50 pb-0.5">
+              Política de Privacidade
+            </Link>
+            <Link href="/politica-de-cokies" className="hover:text-white transition-colors border-b border-transparent hover:border-white/50 pb-0.5">
+              Política de Cookies
+            </Link>
+          </div>
+
           <p className="opacity-80">Especialistas em Atendimento ao Consumidor desde 1987</p>
         </div>
 
@@ -120,7 +129,6 @@ export const Footer = () => {
   );
 };
 
-// Componente Auxiliar para Ícones Sociais (Estilo quadrado arredondado)
 const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
   <a
     href={href}

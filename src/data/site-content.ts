@@ -24,7 +24,7 @@ export const SITE_CONTENT = {
     {
       title: "SAC e Call Center terceirizado",
       desc: "Fortalecemos o relacionamento entre marcas e consumidores com atendimento humanizado.",
-      items: ["Atendimento multicanal (0800, WhatsApp, Chat)", "Gestão de demandas e reclamações", "Monitoramento de indicadores (SLA, NPS)", "Relatórios gerenciais", "Representação da marca com empatia"]
+      items: ["Atendimento multicanal (Call Center/SAC, WhatsApp, Chat)", "Gestão de demandas e reclamações", "Monitoramento de indicadores (SLA, NPS)", "Relatórios gerenciais", "Representação da marca com empatia"]
     },
     {
       title: "Logística Reversa",

@@ -2,10 +2,10 @@
 
 export const LOGISTICA_CONTENT = {
   hero: {
-    title: "Sua operação de devoluções está gerando prejuízo e insatisfação?",
+    title: "Sua operação de logistica reversa está gerando prejuízo e insatisfação?",
     subtitle: "Terceirize sua Logística Reversa com a On Line SAC e tenha uma operação completa, segura e rastreável, da coleta ao ressarcimento, com total controle e eficiência.",
     cta: "VAMOS FALAR SOBRE SUA OPERAÇÃO?",
-    trustBar: "Mais de 38 anos de experiência em logística a serviço da sua marca."
+    trustBar: "mais de 39 anos de experiência em logística a serviço da sua marca."
   },
   painPoints: {
     title: "Quando a devolução falha, o cliente não confia",
@@ -59,7 +59,7 @@ export const LOGISTICA_CONTENT = {
     cta: "FALE COM UM ESPECIALISTA!"
   },
   testimonials: {
-    title: "Quem confia, recomenda",
+    title: "Quem confia, recomenda!",
     items: [
       { quote: "A On Line SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.", author: "Fabiana Antunes", role: "Diretora de Logística" },
       { quote: "Reduzimos custos, perdas e reclamações depois que terceirizamos nossa logística reversa com a On Line SAC.", author: "Miguel Tavares", role: "Gerente de Operações" },

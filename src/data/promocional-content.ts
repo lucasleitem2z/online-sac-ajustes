@@ -5,7 +5,7 @@ export const PROMOCIONAL_CONTENT = {
     title: "Suas campanhas promocionais estão perdendo impacto por falhas na logística?",
     subtitle: "Uma campanha bem planejada precisa de uma operação à altura para gerar experiência, engajamento e resultado. A On Line SAC pode te ajudar com isso.",
     cta: "VAMOS FALAR SOBRE SUA CAMPANHA?",
-    trustBar: "Mais de 38 anos de experiência em logística a serviço da sua marca."
+    trustBar: "mais de 39 anos de experiência em logística a serviço da sua marca."
   },
   painPoints: {
     title: "Quando a logística falha, a campanha perde força",
@@ -24,7 +24,7 @@ export const PROMOCIONAL_CONTENT = {
     description: [
       "Campanhas promocionais exigem muito mais do que criatividade. Elas precisam de uma operação logística precisa, coordenada e confiável para funcionar de verdade.",
       "A On Line SAC atua nos bastidores das grandes campanhas do mercado, garantindo que cada material, prêmio ou brinde chegue ao lugar certo, no prazo certo e com a qualidade que sua marca exige.",
-      "Assumimos toda a operação promocional: armazenagem, montagem de kits, transporte, ativação em PDV, entrega de prêmios, atendimento 0800, monitoramento da campanha e acompanhamento em tempo real.",
+      "Assumimos toda a operação promocional: armazenagem, montagem de kits, transporte, ativação em PDV, entrega de prêmios, atendimento Call Center/SAC, monitoramento da campanha e acompanhamento em tempo real.",
       "Você planeja a campanha. Nós garantimos a execução."
     ],
     cta: "FALE COM UM ESPECIALISTA!"
@@ -32,7 +32,7 @@ export const PROMOCIONAL_CONTENT = {
   features: {
     title: "Tudo o que sua campanha precisa para acontecer",
     items: [
-      { title: "Campanha integrada", desc: "Acompanhamento da campanha nas mídias sociais, atendimento aos consumidores via 0800 e entrega de prêmios e brindes." },
+      { title: "Campanha integrada", desc: "Acompanhamento da campanha nas mídias sociais, atendimento aos consumidores via Call Center/SAC e entrega de prêmios e brindes." },
       { title: "Armazenagem promocional", desc: "Estrutura para armazenamento de materiais, brindes e kits até a data de montagem e positivação." },
       { title: "Abrangência nacional", desc: "Retiramos e entregamos seus materiais em qualquer cidade do Brasil." },
       { title: "Transporte dedicado", desc: "Frota rodoviária preparada para diferentes tipos de produtos, garantindo prazo e qualidade." },
@@ -52,7 +52,7 @@ export const PROMOCIONAL_CONTENT = {
     ]
   },
   testimonials: {
-    title: "Quem confia, recomenda",
+    title: "Quem confia, recomenda!",
     items: [
       { quote: "A On Line SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.", author: "Filipe Camargo", role: "Gerente de Marketing" },
       { quote: "Ter uma operação que cuida de toda a logística promocional nos deu escala e tranquilidade.", author: "Eduardo Mendes", role: "Diretor de Trade Marketing" },

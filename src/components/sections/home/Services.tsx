@@ -20,7 +20,7 @@ export const ServicesSection = ({ data }: { data: any }) => {
             Soluções completas de ponta a ponta
           </h2>
           <p className="text-lg text-text-muted text-gray-800">
-            Integramos atendimento e logística para oferecer uma experiência fluida.
+            Integramos atendimento e logística para oferecer uma experiência completa.
           </p>
         </motion.div>
 
@@ -65,8 +65,8 @@ export const ServicesSection = ({ data }: { data: any }) => {
                   <div className="pt-6 border-t border-gray-50 mt-auto">
                     <Button 
                       href={service.href} 
-                      variant="ghost" 
-                      className="pl-0 hover:bg-transparent hover:pl-2 gap-2 text-primary font-bold transition-all"
+                      variant="secondary" 
+                      className="pl-4 hover:bg-transparent hover:pl-2 gap-2 text-white font-bold transition-all"
                     >
                       {service.cta} <ArrowRight className="w-4 h-4" />
                     </Button>
