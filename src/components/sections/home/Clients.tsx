@@ -44,7 +44,7 @@ const Marquee = ({ children, direction = "left", speed = 40 }: { children: React
   );
 };
 
-export const ClientsSection = () => {
+export const ClientsSection = ({ title, subtitle }: { title?: string, subtitle?: string }) => {
   // Função para renderizar o Card do Logo
   const renderLogos = (files: string[]) => (
     files.map((filename, idx) => (
@@ -69,10 +69,10 @@ export const ClientsSection = () => {
         <div className="text-center mb-16">
            <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Confiança</h3>
            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
-             Grandes marcas que movem o mercado
+             {title || "Grandes marcas que movem o mercado"}
            </h2>
            <p className="text-text-muted max-w-2xl mx-auto text-lg text-gray-900">
-             Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo.
+             {subtitle || "Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo."}
            </p>
         </div>
 
