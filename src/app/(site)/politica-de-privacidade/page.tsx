@@ -3,8 +3,8 @@ import { LAYOUT, cn } from "@/lib/utils";
 import { Shield, Mail, MapPin, Globe, Lock, UserCheck } from "lucide-react";
 
 export const metadata = {
-  title: "Política de Privacidade | Online SAC",
-  description: "Saiba como a Online SAC protege seus dados pessoais e garante sua privacidade.",
+  title: "Política de Privacidade |  On Line SAC",
+  description: "Saiba como a  On Line SAC protege seus dados pessoais e garante sua privacidade.",
 };
 
 export default function PoliticaPrivacidadePage() {

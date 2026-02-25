@@ -2,7 +2,7 @@
 export const SOLUCOES_CONTENT = {
   hero: {
     title: "Atendimento e logística que protegem sua marca e escalam resultados",
-    subtitle: "Há mais de 38 anos, a Online SAC é referência nacional em terceirização estratégica de SAC, Logística Reversa e Logística Promocional. Atuamos ao lado de marcas que não podem falhar e precisam de controle absoluto, agilidade operacional e experiência impecável para o consumidor.",
+    subtitle: "Há mais de 38 anos, a  On Line SAC é referência nacional em terceirização estratégica de SAC, Logística Reversa e Logística Promocional. Atuamos ao lado de marcas que não podem falhar e precisam de controle absoluto, agilidade operacional e experiência impecável para o consumidor.",
     cta: "VAMOS CONVERSAR SOBRE SUA OPERAÇÃO?",
     trustBar: "Mais de 38 anos ajudando grandes marcas a transformar seu atendimento em diferencial competitivo.",
   },
@@ -38,7 +38,7 @@ export const SOLUCOES_CONTENT = {
     cta: "QUERO SOLUCIONAR ESTES DESAFIOS!",
   },
   solution: {
-    title: "A Online SAC é o parceiro que assume sua operação para você focar no crescimento",
+    title: "A  On Line SAC é o parceiro que assume sua operação para você focar no crescimento",
     description: [
       "Atuamos como uma extensão da sua empresa, assumindo processos complexos com método, tecnologia e responsabilidade.",
       "Cuidamos de todo o ecossistema de atendimento e logística: SAC multicanal, logística reversa, análise técnica, ressarcimentos e campanhas promocionais, sempre com processos auditáveis, indicadores claros e total transparência.",
@@ -47,7 +47,7 @@ export const SOLUCOES_CONTENT = {
     cta: "FALE COM UM ESPECIALISTA!",
   },
   clients: {
-    title: "Marcas que confiam na Online SAC",
+    title: "Marcas que confiam na  On Line SAC",
     subtitle: "Há décadas, atendemos algumas das principais empresas do país, oferecendo operações sólidas, seguras e escaláveis.",
   },
   services: {
@@ -55,7 +55,7 @@ export const SOLUCOES_CONTENT = {
     items: [
       {
         title: "SAC MULTICANAL",
-        desc: "Atendimento ao consumidor integrado em canais como WhatsApp, telefone, e-mail, redes sociais e Reclame Aqui. A Online SAC representa sua marca com padrão de excelência, monitoramento em tempo real e foco na resolução ágil, reduzindo reclamações, fortalecendo a confiança do consumidor e liberando sua equipe interna para atividades estratégicas.",
+        desc: "Atendimento ao consumidor integrado em canais como WhatsApp, telefone, e-mail, redes sociais e Reclame Aqui. A  On Line SAC representa sua marca com padrão de excelência, monitoramento em tempo real e foco na resolução ágil, reduzindo reclamações, fortalecendo a confiança do consumidor e liberando sua equipe interna para atividades estratégicas.",
       },
       {
         title: "LOGÍSTICA REVERSA",
@@ -63,12 +63,12 @@ export const SOLUCOES_CONTENT = {
       },
       {
         title: "LOGÍSTICA PROMOCIONAL",
-        desc: "Execução completa de campanhas promocionais, do armazenamento à montagem e envio de kits personalizados em todo o Brasil. A Online SAC assegura prazos, controle e escala operacional, eliminando riscos de atrasos e falhas na entrega, enquanto sua marca ganha eficiência, organização e impacto nas ações promocionais.",
+        desc: "Execução completa de campanhas promocionais, do armazenamento à montagem e envio de kits personalizados em todo o Brasil. A  On Line SAC assegura prazos, controle e escala operacional, eliminando riscos de atrasos e falhas na entrega, enquanto sua marca ganha eficiência, organização e impacto nas ações promocionais.",
       },
     ],
   },
   features: {
-    title: "Por que grandes marcas escolhem a Online SAC?",
+    title: "Por que grandes marcas escolhem a  On Line SAC?",
     items: [
       {
         title: "Sistema digital",
@@ -113,17 +113,17 @@ export const SOLUCOES_CONTENT = {
     title: "Quem confia, recomenda",
     items: [
       {
-        quote: "A Online SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.",
+        quote: "A  On Line SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.",
         author: "Filipe Camargo",
         role: "gerente de marketing",
       },
       {
-        quote: "A Online SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.",
+        quote: "A  On Line SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.",
         author: "Fabiana Antunes",
         role: "diretora de Logística",
       },
       {
-        quote: "A Online SAC transformou nosso atendimento ao consumidor. Hoje temos uma operação organizada, rápida e com total controle. A qualidade do atendimento faz toda a diferença para a nossa marca.",
+        quote: "A  On Line SAC transformou nosso atendimento ao consumidor. Hoje temos uma operação organizada, rápida e com total controle. A qualidade do atendimento faz toda a diferença para a nossa marca.",
         author: "Daniel Gonçalves",
         role: "gerente de Customer Experience",
       },
@@ -131,7 +131,7 @@ export const SOLUCOES_CONTENT = {
   },
   contact: {
     title: "Vamos transformar sua operação?",
-    subtitle: "Preencha seus dados e descubra como a Online SAC pode tornar seu atendimento, logística reversa e campanhas promocionais mais eficientes, seguras e escaláveis.",
+    subtitle: "Preencha seus dados e descubra como a  On Line SAC pode tornar seu atendimento, logística reversa e campanhas promocionais mais eficientes, seguras e escaláveis.",
     form: {},
     info: {
       title: "Contato",

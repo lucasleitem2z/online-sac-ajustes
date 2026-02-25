@@ -3,8 +3,8 @@ import { LAYOUT, cn } from "@/lib/utils";
 import { ShieldCheck, Mail, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: "Política de Cookies e Privacidade | Online SAC",
-  description: "Entenda como a Online SAC utiliza cookies e protege seus dados.",
+  title: "Política de Cookies e Privacidade |  On Line SAC",
+  description: "Entenda como a  On Line SAC utiliza cookies e protege seus dados.",
 };
 
 export default function PoliticaPrivacidadePage() {

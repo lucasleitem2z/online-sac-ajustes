@@ -69,9 +69,9 @@ export const HeroSection = ({ data }: { data: any }) => {
             variant="outline-white"
             size="lg"
             className="w-full sm:w-auto"
-            onClick={() => document.getElementById('solucoes')?.scrollIntoView({ behavior: 'smooth' })}
+            href="https://docs.google.com/forms/d/e/1FAIpQLSczxvYC32YnZBai--TekswCofkn185blLCS7ussFj4E9ITYWg/viewform?usp=dialog"
           >
-            Conheça Nossos Serviços
+            Faça seu diagnóstico gratuito
           </Button>
         </motion.div>
 

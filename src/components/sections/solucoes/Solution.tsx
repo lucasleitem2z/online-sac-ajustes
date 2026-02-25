@@ -49,7 +49,7 @@ export const SolucoesSolution = ({ data }: { data: any }) => {
         >
            <Image 
              src="/images/infrastructure/infra_02.avif" 
-             alt="Operação Online SAC" 
+             alt="Operação  On Line SAC" 
              fill 
              className="object-cover"
            />
