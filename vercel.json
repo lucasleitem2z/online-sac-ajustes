@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/atendimento-ao-consumidor/:path*",
+      "destination": "https://192.185.217.8/atendimento-ao-consumidor/:path*"
+    }
+  ]
+}
