@@ -5,11 +5,11 @@
 */
 @theme {
   /* Cores definidas no manual */
-  --color-primary: #e35835;
-  --color-primary-hover: #c94e2f;
+  --color-primary: #ea1232;
+  --color-primary-hover: #df324b;
   
-  --color-secondary: #1b4b98;
-  --color-secondary-dark: #153a7a;
+  --color-secondary: #052dd1;
+  --color-secondary-dark: #0626a8;
   
   --color-background: #fcfcff;
   --color-text-main: #120700;
