@@ -9,7 +9,7 @@ export const PromoTestimonials = ({ data }: { data: any }) => {
       <div className={LAYOUT.container}>
         <h2 className="text-3xl font-bold text-center mb-12">{data.title}</h2>
         
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-4 gap-4">
           {data.items.map((item: any, idx: number) => (
             <motion.div 
               key={idx}

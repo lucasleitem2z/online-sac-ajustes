@@ -117,6 +117,7 @@ export const SOLUCOES_CONTENT = {
         author: "Filipe Camargo",
         role: "gerente de marketing",
       },
+      { quote: "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...", author: "Maria de Oliveira (BIC)", role: "Coordenadora de Operações" },
       {
         quote: "A  On Line SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.",
         author: "Fabiana Antunes",

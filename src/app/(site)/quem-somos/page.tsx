@@ -3,7 +3,7 @@ import { InternalHero } from "@/components/shared/InternalHero";
 import { ClientsSection } from "@/components/sections/home/Clients";
 import { LAYOUT, cn } from "@/lib/utils";
 import { SITE_CONTENT } from "@/data/site-content";
-import { Target, Eye, Heart, Headset, Microscope, Warehouse } from "lucide-react";
+import { Target, Eye, Heart, Headset, Microscope, Warehouse, Star } from "lucide-react";
 
 export const metadata = { title: "Quem Somos | On Line SAC" };
 
@@ -35,11 +35,12 @@ export default function QuemSomosPage() {
       {/* Missão, Visão e Valores */}
       <section className="bg-gray-50 py-20">
         <div className={LAYOUT.container}>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-4 gap-4">
             {[
               { icon: Target, title: "Missão", text: about.mission, color: "text-primary", border: "border-primary" },
               { icon: Eye, title: "Visão", text: about.vision, color: "text-secondary", border: "border-secondary" },
-              { icon: Heart, title: "Valores", values: about.values, color: "text-primary", border: "border-primary" }
+              { icon: Star, title: "Propósito", text: about.purpose, color: "text-primary", border: "border-primary" },
+              { icon: Heart, title: "Valores", values: about.values, color: "text-secondary", border: "border-secondary" }
             ].map((item, idx) => (
               <div key={idx} className={cn("bg-white p-8 rounded-2xl shadow-sm text-center border-t-4", item.border)}>
                 <item.icon className={cn("w-12 h-12 mx-auto mb-4", item.color)} />

@@ -117,6 +117,7 @@ export const SAC_CONTENT = {
         author: "Daniel Gonçalves",
         role: "Gerente de Customer Experience",
       },
+      { quote: "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...", author: "Maria de Oliveira (BIC)", role: "Coordenadora de Operações" },
       {
         quote:
           "Reduzimos drasticamente as reclamações e melhoramos nossa reputação no Reclame AQUI  depois que terceirizamos nosso SAC com a On Line SAC",

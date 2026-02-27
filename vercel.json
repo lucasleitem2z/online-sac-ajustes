@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/atendimento-ao-consumidor/:path*",
-      "destination": "https://onlinesac.com.br/atendimento-ao-consumidor/:path*"
+      "destination": "https://www2.onlinesac.com.br/atendimento-ao-consumidor/:path*"
     }
   ]
 }
