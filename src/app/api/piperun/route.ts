@@ -35,6 +35,7 @@ export async function POST(request: Request) {
         name: nome,
         company: empresa,
         personal_phone: tel,
+        email:email,
         // contacts: [
         //   {
         //     id: 0,
