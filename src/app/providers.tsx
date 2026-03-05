@@ -1,5 +1,6 @@
 'use client';
 import RDStationScript from '@/lib/RDStationScript';
+import { RDStationInterceptor } from '@/components/shared/RDStationInterceptor';
 import { TrackingProvider } from 'ninetwo-user-tracking';
 import { NineTwoWppBtn } from 'ninetwo-wpp-btn';
 import { VisualEditorProvider } from "m2z-content-editor";
@@ -26,6 +27,7 @@ export function Providers({ children }: ProvidersProps) {
           {children}
         </VisualEditorProvider>
         <RDStationScript />
+        <RDStationInterceptor />
         {/* <NineTwoWppBtn /> */}
       </TrackingProvider>
     </Suspense>
