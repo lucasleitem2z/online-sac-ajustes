@@ -28,28 +28,24 @@ export const SITE_CONTENT = {
   },
   differentials: [
     {
-      title: "Tradição e credibilidade",
-      desc: "Desde 1987 no mercado, construímos uma trajetória sólida baseada em relacionamento, confiança e entrega consistente de resultados.",
+      title: "SAC completo e integrado",
+      desc: "Somos a única operação que integra todos os canais de SAC com logística e ressarcimento, centralizando toda a jornada do consumidor em um único parceiro, com mais controle, agilidade e eficiência.",
     },
     {
-      title: "Atendimento humanizado",
-      desc: "Nosso atendimento é pautado pela empatia, cordialidade e respeito. Treinamos constantemente nossas equipes.",
+      title: "Ressarcimento ágil",
+      desc: "Reduzimos o tempo médio de ressarcimento via PIX para até 24 horas, garantindo rapidez e total rastreabilidade. Oferecemos ainda três formatos de ressarcimento, adaptados à necessidade de cada operação.",
     },
     {
-      title: "Estrutura completa",
-      desc: "Nossa operação conta com ambientes dedicados ao atendimento, logística, análises, treinamentos e gestão.",
+      title: "Controle em tempo real",
+      desc: "Disponibilizamos dois sistemas exclusivos para que nossos clientes acompanhem remotamente, em tempo real, toda a operação de SAC, logística e controle de estoque, com total transparência.",
     },
     {
-      title: "Logística inteligente",
-      desc: "Nossa operação foi projetada para atender diferentes tipos de produtos (secos, climatizados, refrigerados e congelados).",
+      title: "Soluções flexíveis",
+      desc: "Desenvolvemos operações personalizadas, adaptadas à realidade de cada cliente, com processos ajustáveis, escalabilidade e capacidade de rápida adaptação às demandas do negócio.",
     },
     {
-      title: "Tecnologia e controle",
-      desc: "Trabalhamos com sistemas de gestão, monitoramento e relatórios que garantem a transparência das operações.",
-    },
-    {
-      title: "Equipe especializada",
-      desc: "Contamos com profissionais treinados e capacitados para atuar em todas as etapas do processo.",
+      title: "Relacionamento sólido",
+      desc: "Atuamos com proximidade e visão de longo prazo, construindo parcerias consistentes, com suporte contínuo, comunicação ativa e foco permanente na evolução da operação e no sucesso de nossos clientes.",
     },
   ],
   solutions: [
