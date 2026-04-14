@@ -52,7 +52,7 @@ export const HOME_CONTENT = {
     {
       title: "SAC Multicanal",
       description:
-        "Atendimento ao consumidor com excelência, representando a sua marca em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como Reclame AQUI . Nossa operação é integrada, monitorada em tempo real e focada na resolução ágil de problemas, garantindo uma experiência positiva para o consumidor e mais tranquilidade para sua equipe interna.",
+        "Atendimento completo ao consumidor em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como o Reclame AQUI.",
       cta: "SAIBA MAIS",
       href: "/sac",
       image: "/images/services/sac.webp",
@@ -60,15 +60,15 @@ export const HOME_CONTENT = {
     {
       title: "Logística Reversa",
       description:
-        "Gerenciamos todo o processo de devolução, troca, análise técnica e ressarcimento de produtos, com total controle, rastreabilidade e conformidade legal. Nossa estrutura conta com laboratório de amostras, armazenamento inteligente, frota própria e sistemas digitais que garantem segurança, agilidade e redução de custos operacionais.",
+        "Gestão completa de devoluções, trocas, análises e ressarcimentos, com controle, rastreabilidade e conformidade legal.",
       cta: "SAIBA MAIS",
       href: "/logistica-reversa",
-      image: "/images/services/logistica-reversa.webp",
+      image: "/images/services/logistica-desfoque.jpg",
     },
     {
       title: "Logística Promocional",
       description:
-        "Executamos toda a operação de campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para influenciadores, parceiros e clientes em todo o Brasil. Sua marca ganha escala, agilidade e controle total, sem se preocupar com atrasos, extravios ou falhas na entrega.",
+        "Operação completa para campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para clientes e parceiros.",
       cta: "SAIBA MAIS",
       href: "/logistica-promocional",
       image: "/images/services/logistica-promocional.webp",

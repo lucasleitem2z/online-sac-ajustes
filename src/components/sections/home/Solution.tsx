@@ -36,7 +36,7 @@ export const SolutionSection = ({ data }: { data: any }) => {
             transition={{ delay: 0.5 }}
             className="absolute -bottom-8 -right-8 md:bottom-8 md:-right-8 bg-white p-6 rounded-2xl shadow-xl max-w-[260px] border border-gray-100 hidden md:block"
           >
-             <p className="text-primary font-bold text-4xl mb-1">+38</p>
+             <p className="text-primary font-bold text-4xl mb-1">+39</p>
              <p className="text-gray-600 font-medium leading-tight">Anos de experiência em operações críticas.</p>
           </motion.div>
         </motion.div>

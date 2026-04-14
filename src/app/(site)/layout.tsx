@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   keywords: ["Terceirização de SAC", "Logística Reversa", "Logística Promocional", "Call Center", "Atendimento ao Consumidor"],
   openGraph: {
     title: "On Line SAC - Soluções Integradas de Atendimento e Logística",
-    description: "Transforme sua operação com quem é especialista há 38 anos. SAC Multicanal e Logística Estratégica.",
+    description: "Transforme sua operação com quem é especialista há 39 anos. SAC Multicanal e Logística Estratégica.",
     images: ["/images/hero/hero_01.avif"], // Usando a imagem do Hero como preview
     locale: "pt_BR",
     type: "website",

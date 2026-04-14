@@ -50,7 +50,7 @@ export const ClientsSection = ({ title, subtitle }: { title?: string, subtitle?:
     files.map((filename, idx) => (
       <div 
         key={`${filename}-${idx}`} 
-        className="relative w-[140px] h-[80px] md:w-[180px] md:h-[100px] flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 hover:scale-110 cursor-pointer"
+        className="relative w-[140px] h-[80px] md:w-[180px] md:h-[100px] flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer"
       >
         <Image
           src={`/images/portfolio/${filename}`}

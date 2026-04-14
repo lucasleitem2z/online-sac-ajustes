@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/Button";
 import { cn, LAYOUT } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { name: "Home", href: "/" },
   { name: "Quem Somos", href: "/quem-somos" },
   { name: "Diferenciais", href: "/diferenciais" },
   { name: "Soluções", href: "/solucoes" },
@@ -38,7 +37,7 @@ export const Header = () => {
       <div className={cn(LAYOUT.container, "flex items-center justify-between")}>
         
         {/* Logo */}
-        <Link href="/" className="relative flex items-center z-50" onClick={() => setIsMobileOpen(false)}>
+        <Link href="/" className="relative flex items-center z-50 shrink-0" onClick={() => setIsMobileOpen(false)}>
           <div className="relative">
             <Image
               width={140}
@@ -56,12 +55,12 @@ export const Header = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden xl:flex items-center justify-center flex-1 gap-4 2xl:gap-8 mx-4">
           {NAV_LINKS.map((item) => (
             <Link 
               key={item.name} href={item.href} 
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
+                "text-sm font-medium transition-colors hover:text-primary whitespace-nowrap",
                 isSolid ? "text-text-main" : "text-white/90 hover:text-white"
               )}
             >
@@ -71,23 +70,50 @@ export const Header = () => {
         </nav>
 
         {/* Right Area */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden xl:flex items-center gap-4 shrink-0">
           <a href="tel:1141967777" className={cn(
-            "flex items-center gap-2 text-sm font-bold transition-colors",
+            "flex items-center gap-2 text-sm font-bold transition-colors whitespace-nowrap",
             isSolid ? "text-secondary" : "text-white"
           )}>
             <Phone size={16} className={isSolid ? "text-primary" : "text-white"} />
             (11) 4196-7777
           </a>
           
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
             className={cn(
+               "whitespace-nowrap",
                !isSolid ? "bg-primary border-transparent text-white hover:bg-primary-hover" : ""
             )}
           >
             Solicitar Proposta
+          </Button>
+          <Button
+            size="sm"
+            variant="outline" 
+            href="https://portal.faleexperience.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "whitespace-nowrap transition-colors",
+              isSolid ? "!text-primary !border-primary hover:bg-primary/5" : "!text-white !border-white hover:bg-white/10"
+            )}
+          >
+            Sistema Web FALE Experience
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            href="http://sistema.onlinesac.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "whitespace-nowrap transition-colors",
+              isSolid ? "!text-primary !border-primary hover:bg-primary/5" : "!text-white !border-white hover:bg-white/10"
+            )}
+          >
+            Sistema Logística
           </Button>
         </div>
 
@@ -122,7 +148,7 @@ export const Header = () => {
              <a href="tel:1141967777" className="text-text-muted flex items-center gap-2 font-bold justify-center py-2">
                 <Phone size={18} className="text-primary"/> (11) 4196-7777
              </a>
-             <Button 
+             <Button
                 className="w-full text-lg py-4"
                 onClick={() => {
                   setIsMobileOpen(false);
@@ -130,6 +156,26 @@ export const Header = () => {
                 }}
              >
                 Solicitar Proposta
+             </Button>
+             <Button
+                className="w-full text-lg py-4 !text-primary !border-primary hover:bg-primary/5"
+                variant="outline"
+                href="https://portal.faleexperience.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMobileOpen(false)}
+             >
+                Sistema Web FALE Experience
+             </Button>
+             <Button
+                className="w-full text-lg py-4 !text-primary !border-primary hover:bg-primary/5"
+                variant="outline"
+                href="http://sistema.onlinesac.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMobileOpen(false)}
+             >
+                Sistema Logística
              </Button>
            </div>
         </div>

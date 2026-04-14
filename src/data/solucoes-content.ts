@@ -2,9 +2,9 @@
 export const SOLUCOES_CONTENT = {
   hero: {
     title: "Atendimento e logística que protegem sua marca e escalam resultados",
-    subtitle: "Há mais de 38 anos, a  On Line SAC é referência nacional em terceirização estratégica de SAC, Logística Reversa e Logística Promocional. Atuamos ao lado de marcas que não podem falhar e precisam de controle absoluto, agilidade operacional e experiência impecável para o consumidor.",
+    subtitle: "Há mais de 39 anos, a  On Line SAC é referência nacional em terceirização estratégica de SAC, Logística Reversa e Logística Promocional. Atuamos ao lado de marcas que não podem falhar e precisam de controle absoluto, agilidade operacional e experiência impecável para o consumidor.",
     cta: "VAMOS CONVERSAR SOBRE SUA OPERAÇÃO?",
-    trustBar: "Mais de 38 anos ajudando grandes marcas a transformar seu atendimento em diferencial competitivo.",
+    trustBar: "Mais de 39 anos ajudando grandes marcas a transformar seu atendimento em diferencial competitivo.",
   },
   painPoints: {
     title: "Sua operação está limitando o crescimento da sua marca?",

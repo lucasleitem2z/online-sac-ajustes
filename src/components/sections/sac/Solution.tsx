@@ -57,7 +57,7 @@ export const SacSolution = ({ data }: { data: any }) => {
            <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
            <div className="absolute bottom-8 left-8 right-8">
               <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
-                 <p className="text-white font-bold text-2xl mb-1">+38 Anos</p>
+                 <p className="text-white font-bold text-2xl mb-1">+39 Anos</p>
                  <p className="text-blue-100">De experiência em gestão de crises e atendimento.</p>
               </div>
            </div>

@@ -22,12 +22,15 @@ export default function QuemSomosPage() {
                 <p className="text-xl font-medium text-primary">{about.intro}</p>
                 <p>{about.history}</p>
              </div>
-             <div className="relative h-[400px] bg-gray-100 rounded-3xl overflow-hidden shadow-lg">
-                {/* Substitua por uma foto real da equipe/escritório */}
-                <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-bold bg-gray-200">
-                   <Image src="/images/hero/hero_01.avif" alt="História On Line SAC" fill className="object-cover" />
-                </div>
-             </div>
+                           <div className="relative h-[400px] bg-gray-100 rounded-3xl overflow-hidden shadow-lg">
+                <iframe
+                  src="https://www.youtube.com/embed/naEBx-GCdzc"
+                  title="Vídeo sobre a On Line SAC"
+                  className="absolute inset-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
           </div>
         </div>
       </section>
@@ -67,9 +70,9 @@ export default function QuemSomosPage() {
           <h2 className="text-3xl font-bold text-center mb-16 text-text-main">Nossa Infraestrutura</h2>
           <div className="grid lg:grid-cols-3 gap-8">
             {[
-               { icon: Headset, img: "/images/infrastructure/infra_01.avif" },
-               { icon: Microscope, img: "/images/infrastructure/infra_02.avif" }, // usando infra_02 como placeholder
-               { icon: Warehouse, img: "/images/infrastructure/infra_03.avif" }
+               { icon: Headset, img: "/images/infraestrutura/call-center-especializado.jpg" },
+               { icon: Microscope, img: "/images/infraestrutura/laboratório-de-analises.jpg" }, // usando infra_02 como placeholder
+               { icon: Warehouse, img: "/images/infraestrutura/setor-de-armazenamento.jpg" }
             ].map((imgData, idx) => (
               <div key={idx} className="space-y-4 group">
                  <div className="h-64 bg-gray-200 rounded-2xl relative overflow-hidden shadow-md">

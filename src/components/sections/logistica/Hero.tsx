@@ -72,14 +72,6 @@ export const LogisticaHero = ({ data }: { data: any }) => {
             {data.cta} <ArrowRight className="ml-2 w-6 h-6" />
           </Button>
 
-          <Button
-            variant="outline-white"
-            size="lg"
-            className="w-full sm:w-auto mt-4"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSczxvYC32YnZBai--TekswCofkn185blLCS7ussFj4E9ITYWg/viewform?usp=dialog"
-          >
-            Faça seu diagnóstico gratuito
-          </Button>
         </motion.div>
       </div>
 
