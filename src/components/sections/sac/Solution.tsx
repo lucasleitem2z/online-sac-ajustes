@@ -49,7 +49,7 @@ export const SacSolution = ({ data }: { data: any }) => {
         >
            {/* Usando uma das imagens de infraestrutura que você baixou como contexto */}
            <Image 
-             src="/images/infrastructure/infra_01.avif" 
+             src="/images/infrastructure/IMG_1324.jpg" 
              alt="Operação SAC Profissional" 
              fill 
              className="object-cover"

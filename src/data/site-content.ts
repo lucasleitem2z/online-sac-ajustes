@@ -28,6 +28,30 @@ export const SITE_CONTENT = {
   },
   differentials: [
     {
+      title: "Tradição e credibilidade",
+      desc: "Desde 1987 no mercado, construímos uma trajetória sólida baseada em relacionamento, confiança e entrega consistente de resultados.",
+    },
+    {
+      title: "Atendimento humanizado",
+      desc: "Nosso atendimento é pautado pela empatia, cordialidade e respeito. Treinamos constantemente nossas equipes para representar sua marca com excelência em cada contato com o consumidor.",
+    },
+    {
+      title: "Estrutura completa",
+      desc: "Nossa operação conta com ambientes dedicados ao atendimento, logística, análises, treinamentos e gestão, garantindo processos integrados e padronizados.",
+    },
+    {
+      title: "Logística inteligente",
+      desc: "Nossa operação foi projetada para atender diferentes tipos de produtos (secos, climatizados, refrigerados e congelados), com controle total de armazenamento, movimentação e expedição.",
+    },
+    {
+      title: "Tecnologia e controle",
+      desc: "Trabalhamos com sistemas de gestão, monitoramento e relatórios que garantem a transparência das operações, permitindo o acompanhamento em tempo real e a tomada de decisões estratégicas.",
+    },
+    {
+      title: "Equipe especializada",
+      desc: "Contamos com profissionais treinados e capacitados para atuar em todas as etapas do processo, do atendimento ao consumidor até a logística reversa e promocional.",
+    },
+    {
       title: "SAC completo e integrado",
       desc: "Somos a única operação que integra todos os canais de SAC com logística e ressarcimento, centralizando toda a jornada do consumidor em um único parceiro, com mais controle, agilidade e eficiência.",
     },

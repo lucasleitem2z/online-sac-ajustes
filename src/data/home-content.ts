@@ -55,7 +55,7 @@ export const HOME_CONTENT = {
         "Atendimento completo ao consumidor em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como o Reclame AQUI.",
       cta: "SAIBA MAIS",
       href: "/sac",
-      image: "/images/services/sac.webp",
+      image: "/images/services/IMG_1418.jpg",
     },
     {
       title: "Logística Reversa",
