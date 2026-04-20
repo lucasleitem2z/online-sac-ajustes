@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Send, Loader2, CheckCircle2, RefreshCcw, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,8 +16,8 @@ interface ContactFormProps {
 }
 
 export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA" }: ContactFormProps) => {
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [phone, setPhone] = useState("");
@@ -61,9 +62,13 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
             throw new Error(errorData.message || "Falha ao enviar lead.");
         }
 
-        setIsSuccess(true);
-        setPhone(""); 
+        setPhone("");
         form.reset();
+        
+        // Redireciona para a página de obrigado após um breve delay
+        setTimeout(() => {
+          router.push('/obrigado');
+        }, 800);
 
     } catch (error: any) {
         setIsError(true);
@@ -74,7 +79,6 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
   };
 
   const handleReset = () => {
-    setIsSuccess(false);
     setIsError(false);
     setErrorMessage("");
   };
@@ -84,27 +88,6 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
   return (
     <div className={cn("relative", className)}>
       
-      {/* OVERLAY DE SUCESSO */}
-      {isSuccess && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-sm animate-in fade-in zoom-in-95 duration-300">
-          <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 shadow-sm">
-            <CheckCircle2 size={32} strokeWidth={3} />
-          </div>
-          <h3 className="text-2xl font-bold text-gray-800 mb-2">Mensagem Enviada!</h3>
-          <p className="text-gray-600 mb-6 max-w-xs">
-            Agradecemos o contato. Nossa equipe de especialistas retornará em breve.
-          </p>
-          <Button 
-            onClick={handleReset} 
-            variant="outline" 
-            size="sm"
-            className="bg-white/80 hover:bg-white"
-          >
-            Enviar nova mensagem <RefreshCcw className="w-4 h-4 ml-2" />
-          </Button>
-        </div>
-      )}
-
       {/* OVERLAY DE ERRO */}
       {isError && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center rounded-2xl bg-red-50/60 backdrop-blur-md border border-white/40 shadow-sm animate-in fade-in zoom-in-95 duration-300">
@@ -127,13 +110,13 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
       )}
 
       {/* FORMULÁRIO */}
-      <form 
-        onSubmit={handleSubmit} 
-        className={cn(
-            "space-y-4 transition-opacity duration-300",
-            (isSuccess || isError) ? "opacity-20 pointer-events-none select-none filter blur-[1px]" : "opacity-100"
-        )}
-      >
+      <form
+       onSubmit={handleSubmit}
+       className={cn(
+           "space-y-4 transition-opacity duration-300",
+           isError ? "opacity-20 pointer-events-none select-none filter blur-[1px]" : "opacity-100"
+       )}
+     >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
               <label className="sr-only" htmlFor="name">Nome</label>
