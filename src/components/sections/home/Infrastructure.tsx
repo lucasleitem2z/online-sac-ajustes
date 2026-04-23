@@ -107,7 +107,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                     
                     {/* Texto sobre a imagem */}
                     <div className="absolute bottom-6 left-6 right-6 pointer-events-auto">
-                       <div className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl">
+                       <div className="bg-primary/90 backdrop-blur-md border border-white/20 p-4 rounded-xl">
                           <EditableText 
                             id="infra_img_label_1_title"
                             tag="p"
@@ -155,6 +155,18 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+                    <div className="absolute bottom-4 left-4 pointer-events-auto">
+                       <div className="inline-block px-3 py-1 bg-primary/90 rounded-lg backdrop-blur-sm shadow-sm">
+                         <EditableText 
+                            id="infra_img_label_2"
+                            tag="span"
+                            defaultValue="Frota própria"
+                            className="text-white text-xs font-bold"
+                         />
+                       </div>
+                    </div>
                 </div>
             </motion.div>
 

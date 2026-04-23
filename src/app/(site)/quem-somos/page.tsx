@@ -71,7 +71,7 @@ export default function QuemSomosPage() {
           <div className="grid lg:grid-cols-3 gap-8">
             {[
                { icon: Headset, img: "/images/infraestrutura/call-center-especializado.jpg" },
-               { icon: Microscope, img: "/images/infraestrutura/laboratório-de-analises.jpg" }, // usando infra_02 como placeholder
+               { icon: Microscope, img: "/images/infraestrutura/laboratorio-2.jpeg" }, // usando infra_02 como placeholder
                { icon: Warehouse, img: "/images/infraestrutura/setor-de-armazenamento-borrado.jpeg" }
             ].map((imgData, idx) => (
               <div key={idx} className="space-y-4 group">

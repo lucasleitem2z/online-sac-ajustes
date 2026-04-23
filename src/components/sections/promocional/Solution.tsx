@@ -47,7 +47,7 @@ export const PromoSolution = ({ data }: { data: any }) => {
         >
            {/* Imagem de Armazém/Kits */}
            <Image 
-             src="/images/infrastructure/infra_02.avif" 
+             src="/images/infraestrutura/armazenagem.jpeg" 
              alt="Armazém de Logística Promocional" 
              fill 
              className="object-cover"
