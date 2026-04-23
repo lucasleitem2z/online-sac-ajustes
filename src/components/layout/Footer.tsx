@@ -11,7 +11,6 @@ export const Footer = () => {
 
   // Links Rápidos (Navegação)
   const quickLinks = [
-    { label: "Home", href: "/" },
     { label: "Serviços", href: "/solucoes" }, // Ajustei para a rota interna criada
     { label: "Sobre", href: "/quem-somos" }, // Ajustei para a rota interna criada
     { label: "Clientes", href: "#clientes" },
