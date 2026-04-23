@@ -51,7 +51,7 @@ export const LogisticaStorage = ({ data }: { data: any }) => {
              viewport={{ once: true }}
           >
              <Image 
-               src="/images/infrastructure/infra_02.avif" 
+               src="/images/home/img_02.jpeg" 
                alt="Armazenagem Segura On Line SAC" 
                fill 
                className="object-cover hover:scale-105 transition-transform duration-700"

@@ -79,7 +79,7 @@ export const SolucoesHero = ({ data }: { data: any }) => {
             className="w-full sm:w-auto mt-4"
             href="https://docs.google.com/forms/d/e/1FAIpQLSczxvYC32YnZBai--TekswCofkn185blLCS7ussFj4E9ITYWg/viewform?usp=dialog"
           >
-            Faça seu diagnóstico gratuito
+            Faça seu diagnóstico de SAC
           </Button>
         </motion.div>
 

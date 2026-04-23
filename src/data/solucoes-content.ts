@@ -55,15 +55,15 @@ export const SOLUCOES_CONTENT = {
     items: [
       {
         title: "SAC MULTICANAL",
-        desc: "Atendimento ao consumidor integrado em canais como WhatsApp, telefone, e-mail, redes sociais e Reclame Aqui. A  On Line SAC representa sua marca com padrão de excelência, monitoramento em tempo real e foco na resolução ágil, reduzindo reclamações, fortalecendo a confiança do consumidor e liberando sua equipe interna para atividades estratégicas.",
+        desc: "Atendimento completo ao consumidor em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como o Reclame AQUI.",
       },
       {
         title: "LOGÍSTICA REVERSA",
-        desc: "Gestão completa de devoluções, trocas, análise técnica e ressarcimentos, com total controle e rastreabilidade. Nossa estrutura conta com laboratório de amostras, sistemas digitais, armazenamento inteligente e frota própria, garantindo agilidade, conformidade legal, redução de custos operacionais e segurança em todas as etapas do processo.",
+        desc: "Gestão completa de devoluções, trocas, análises e ressarcimentos, com controle, rastreabilidade e conformidade legal.",
       },
       {
         title: "LOGÍSTICA PROMOCIONAL",
-        desc: "Execução completa de campanhas promocionais, do armazenamento à montagem e envio de kits personalizados em todo o Brasil. A  On Line SAC assegura prazos, controle e escala operacional, eliminando riscos de atrasos e falhas na entrega, enquanto sua marca ganha eficiência, organização e impacto nas ações promocionais.",
+        desc: "Operação completa para campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para clientes e parceiros.",
       },
     ],
   },
