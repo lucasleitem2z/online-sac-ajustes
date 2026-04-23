@@ -98,7 +98,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                 <div className="relative row-span-2 rounded-3xl overflow-hidden shadow-2xl group">
                     <EditableImage 
                       id="infra_img_main"
-                      src="/images/infrastructure/infra_01.avif"
+                      src="/images/home/img_01.jpg"
                       alt="Operação de Call Center On Line SAC"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -128,7 +128,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                 <div className="relative rounded-3xl overflow-hidden shadow-xl group">
                     <EditableImage 
                       id="infra_img_top"
-                      src="/images/infrastructure/infra_02.avif"
+                      src="/images/home/img_02.jpeg"
                       alt="Centro de Distribuição"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -150,22 +150,11 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                 <div className="relative rounded-3xl overflow-hidden shadow-xl group">
                     <EditableImage 
                       id="infra_img_bottom"
-                      src="/images/infrastructure/infra_03.avif"
+                      src="/images/home/img_03.jpeg"
                       alt="Frota Própria"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
-                    <div className="absolute bottom-4 left-4 pointer-events-auto">
-                       <div className="inline-block px-3 py-1 bg-secondary/90 rounded-lg backdrop-blur-sm shadow-sm">
-                         <EditableText 
-                            id="infra_img_label_3"
-                            tag="span"
-                            defaultValue="Frota Própria"
-                            className="text-white text-xs font-bold"
-                         />
-                       </div>
-                    </div>
                 </div>
             </motion.div>
 

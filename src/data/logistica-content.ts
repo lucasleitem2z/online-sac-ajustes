@@ -84,7 +84,7 @@ export const LOGISTICA_CONTENT = {
     title: "Armazenagem segura, organizada e preparada",
     description:
       "Uma logística reversa eficiente começa com um armazenamento estruturado. Na On Line SAC, seus produtos ficam em um centro logístico preparado para garantir integridade e rastreabilidade.",
-    highlight: "Mais de 1.600 m² de estrutura própria com controle rigoroso.",
+    highlight: "Mais de 1.200 m² de estrutura própria com controle rigoroso.",
     items: [
       {
         title: "Ambientes segmentados",
@@ -99,7 +99,7 @@ export const LOGISTICA_CONTENT = {
         desc: "Monitoramento com câmeras, alarmes e controle de acesso em toda a operação.",
       },
       {
-        title: "Processos certificados",
+        title: "Processos Padronizados",
         desc: "Operação padronizada, seguindo normas ISO 9001.",
       },
       {

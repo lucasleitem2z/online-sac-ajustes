@@ -58,7 +58,7 @@ export const LogisticaStorage = ({ data }: { data: any }) => {
              />
              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
              <div className="absolute bottom-6 left-6 text-white pointer-events-none">
-                <p className="font-bold text-2xl">1.600 m²</p>
+                <p className="font-bold text-2xl">1.200 m²</p>
                 <p className="opacity-90">De área climatizada e segura.</p>
              </div>
           </motion.div>
