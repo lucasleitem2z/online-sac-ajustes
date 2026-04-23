@@ -20,9 +20,9 @@ export const Footer = () => {
 
   // Serviços
   const serviceLinks = [
-    "Ressarcimento de Produtos",
-    "Call center terceirizado/SAC",
-    "Logística Promocional",
+    { label: "SAC / Atendimento ao Consumidor", href: "/sac" },
+    { label: "Logística Reversa e Ressarcimento", href: "/logistica-reversa" },
+    { label: "Logística Promocional", href: "/logistica-promocional" },
   ];
 
   return (
@@ -77,8 +77,13 @@ export const Footer = () => {
             <h4 className="font-bold text-lg mb-6">Serviços</h4>
             <ul className="space-y-4">
               {serviceLinks.map((service) => (
-                <li key={service} className="text-blue-100 text-sm hover:text-white transition-colors cursor-default">
-                  {service}
+                <li key={service.label}>
+                  <Link
+                    href={service.href}
+                    className="text-blue-100 hover:text-white hover:translate-x-1 transition-all inline-block text-sm"
+                  >
+                    {service.label}
+                  </Link>
                 </li>
               ))}
             </ul>
