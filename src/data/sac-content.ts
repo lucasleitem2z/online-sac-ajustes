@@ -113,22 +113,13 @@ export const SAC_CONTENT = {
     items: [
       {
         quote:
-          "A On Line SAC transformou nosso atendimento ao consumidor. Hoje temos uma operação organizada, rápida e com total controle. A qualidade do atendimento faz toda a diferença para a nossa marca",
-        author: "Daniel Gonçalves",
-        role: "Gerente de Customer Experience",
-      },
-      { quote: "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...", author: "Maria de Oliveira (BIC)", role: "Coordenadora de Operações" },
-      {
-        quote:
-          "Reduzimos drasticamente as reclamações e melhoramos nossa reputação no Reclame AQUI  depois que terceirizamos nosso SAC com a On Line SAC",
-        author: "Felipe Barroso",
-        role: "Diretor de Operações",
+          "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
+        author: "Marcos, SUZANO",
       },
       {
         quote:
-          "A equipe é extremamente profissional, empática e preparada. Hoje temos total segurança na nossa operação de atendimento",
-        author: "Manoela Santos",
-        role: "Gerente de Marketing",
+          "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
+        author: "Maria de Oliveira (BIC)",
       },
     ],
   },

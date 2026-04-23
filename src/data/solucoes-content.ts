@@ -110,23 +110,17 @@ export const SOLUCOES_CONTENT = {
     ],
   },
   testimonials: {
-    title: "Quem confia, recomenda",
+    title: "Quem confia, recomenda!",
     items: [
       {
-        quote: "A  On Line SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.",
-        author: "Filipe Camargo",
-        role: "gerente de marketing",
-      },
-      { quote: "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...", author: "Maria de Oliveira (BIC)", role: "Coordenadora de Operações" },
-      {
-        quote: "A  On Line SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.",
-        author: "Fabiana Antunes",
-        role: "diretora de Logística",
+        quote:
+          "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
+        author: "Marcos, SUZANO",
       },
       {
-        quote: "A  On Line SAC transformou nosso atendimento ao consumidor. Hoje temos uma operação organizada, rápida e com total controle. A qualidade do atendimento faz toda a diferença para a nossa marca.",
-        author: "Daniel Gonçalves",
-        role: "gerente de Customer Experience",
+        quote:
+          "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
+        author: "Maria de Oliveira (BIC)",
       },
     ],
   },

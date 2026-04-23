@@ -9,7 +9,7 @@ export const SacTestimonials = ({ data }: { data: any }) => {
       <div className={LAYOUT.container}>
         <h2 className="text-3xl font-bold text-center mb-12">{data.title}</h2>
         
-        <div className="grid md:grid-cols-4 gap-4">
+        <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
           {data.items.map((item: any, idx: number) => (
             <motion.div 
               key={idx}
@@ -23,7 +23,6 @@ export const SacTestimonials = ({ data }: { data: any }) => {
               <p className="text-lg text-gray-700 italic mb-6 flex-grow">"{item.quote}"</p>
               <div className="mt-auto border-t border-gray-100 pt-4">
                 <p className="font-bold text-text-main">{item.author}</p>
-                <p className="text-sm text-primary">{item.role}</p>
               </div>
             </motion.div>
           ))}

@@ -54,11 +54,17 @@ export const PROMOCIONAL_CONTENT = {
   testimonials: {
     title: "Quem confia, recomenda!",
     items: [
-      { quote: "A On Line SAC executou nossa campanha nacional com perfeição. Do armazenamento à entrega dos kits, tudo foi impecável.", author: "Filipe Camargo", role: "Gerente de Marketing" },
-      { quote: "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...", author: "Maria de Oliveira (BIC)", role: "Coordenadora de Operações" },
-      { quote: "Ter uma operação que cuida de toda a logística promocional nos deu escala e tranquilidade.", author: "Eduardo Mendes", role: "Diretor de Trade Marketing" },
-      { quote: "O acompanhamento em tempo real trouxe total segurança para nossa campanha.", author: "Mikaela Oliveira", role: "Coordenadora de Operações" },
-    ]
+      {
+        quote:
+          "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
+        author: "Marcos, SUZANO",
+      },
+      {
+        quote:
+          "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
+        author: "Maria de Oliveira (BIC)",
+      },
+    ],
   },
   contact: {
     title: "Leve suas campanhas para outro nível",

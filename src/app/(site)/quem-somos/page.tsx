@@ -72,7 +72,7 @@ export default function QuemSomosPage() {
             {[
                { icon: Headset, img: "/images/infraestrutura/call-center-especializado.jpg" },
                { icon: Microscope, img: "/images/infraestrutura/laboratório-de-analises.jpg" }, // usando infra_02 como placeholder
-               { icon: Warehouse, img: "/images/infraestrutura/setor-de-armazenamento.jpg" }
+               { icon: Warehouse, img: "/images/infraestrutura/setor-de-armazenamento-borrado.jpeg" }
             ].map((imgData, idx) => (
               <div key={idx} className="space-y-4 group">
                  <div className="h-64 bg-gray-200 rounded-2xl relative overflow-hidden shadow-md">

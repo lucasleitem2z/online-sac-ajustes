@@ -125,13 +125,11 @@ export const LOGISTICA_CONTENT = {
         quote:
           "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
         author: "Marcos, SUZANO",
-        role: "Diretora de Logística",
       },
       {
         quote:
           "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
         author: "Maria de Oliveira (BIC)",
-        role: "Coordenadora de Operações",
       },
     ],
   },
