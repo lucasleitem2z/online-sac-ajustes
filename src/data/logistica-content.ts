@@ -100,7 +100,7 @@ export const LOGISTICA_CONTENT = {
       },
       {
         title: "Processos Padronizados",
-        desc: "Operação padronizada, seguindo normas ISO 9001.",
+        desc: "Operação estruturada e controle de qualidade em todas as etapas.",
       },
       {
         title: "Localização rápida",
