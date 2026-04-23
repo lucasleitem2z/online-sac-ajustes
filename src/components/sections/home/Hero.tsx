@@ -12,7 +12,7 @@ export const HeroSection = ({ data }: { data: any }) => {
       {/* 1. Background Image + Overlay Azul Profundo */}
       <div className="absolute inset-0 z-0">
         {/* Imagem de escritório ao fundo (Placeholder) */}
-        <div className="absolute inset-0 bg-[url('/images/hero/hero_01.avif')] bg-cover bg-center opacity-40"></div>
+        <div className="absolute inset-0 bg-[url('/images/banner/banner.jpg')] bg-cover bg-center opacity-40"></div>
         {/* Gradiente Azul Overlay (Multiplicação para dar o tom da marca) */}
         <div className="absolute inset-0 bg-secondary/90 mix-blend-multiply"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 via-transparent to-secondary"></div>

@@ -123,8 +123,8 @@ export const LOGISTICA_CONTENT = {
     items: [
       {
         quote:
-          "A On Line SAC organizou completamente nossa operação de devoluções. Hoje temos controle total e ressarcimento rápido para nossos clientes.",
-        author: "Fabiana Antunes",
+          "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
+        author: "Marcos, SUZANO",
         role: "Diretora de Logística",
       },
       {
@@ -132,18 +132,6 @@ export const LOGISTICA_CONTENT = {
           "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
         author: "Maria de Oliveira (BIC)",
         role: "Coordenadora de Operações",
-      },
-      {
-        quote:
-          "Reduzimos custos, perdas e reclamações depois que terceirizamos nossa logística reversa com a On Line SAC.",
-        author: "Miguel Tavares",
-        role: "Gerente de Operações",
-      },
-      {
-        quote:
-          "A estrutura de armazenagem e o sistema digital trouxeram segurança e eficiência para nossa operação.",
-        author: "Luiz Miranda",
-        role: "Gerente de Supply Chain",
       },
     ],
   },

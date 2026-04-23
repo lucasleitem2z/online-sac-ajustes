@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sua operação de SAC está travando o crescimento?",
     description: "Conheça a solução completa de SAC Multicanal da On Line SAC. Atendimento ágil e estratégico.",
-    images: ["/images/hero/hero_01.avif"],
+    images: ["/images/banner/banner.jpg"],
     url: "/sac",
   },
 };
