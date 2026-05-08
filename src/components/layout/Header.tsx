@@ -81,7 +81,14 @@ export const Header = () => {
           
           <Button
             size="sm"
-            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => {
+              const contatoElement = document.getElementById('contato');
+              if (contatoElement) {
+                contatoElement.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                window.location.href = '/contato';
+              }
+            }}
             className={cn(
                "whitespace-nowrap",
                !isSolid ? "bg-primary border-transparent text-white hover:bg-primary-hover" : ""
@@ -152,7 +159,12 @@ export const Header = () => {
                 className="w-full text-lg py-4"
                 onClick={() => {
                   setIsMobileOpen(false);
-                  document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+                  const contatoElement = document.getElementById('contato');
+                  if (contatoElement) {
+                    contatoElement.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    window.location.href = '/contato';
+                  }
                 }}
              >
                 Solicitar Proposta
