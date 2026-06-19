@@ -1,80 +1,132 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { EditableForm, type FormConfig, type FormField, type FormValues } from "@agencia/m2z-control";
+import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { Btn } from "@/components/editor/Btn";
+import { usePageContextOptional } from "@/context/PageContext";
 import { Button } from "@/components/ui/Button";
-import { Send, Loader2, CheckCircle2, RefreshCcw, AlertTriangle } from "lucide-react";
+import {
+  DEFAULT_CONTACT_FORM_CONFIG,
+  DEFAULT_CONTACT_FORM_FIELDS,
+  DEFAULT_TRABALHE_FORM_CONFIG,
+  DEFAULT_TRABALHE_FORM_FIELDS,
+  mapFormValuesToLeadPayload,
+  mapFormValuesToTrabalheFormData,
+} from "@/lib/form-fields";
+import { Send, Loader2, AlertTriangle, RefreshCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ContactFormProps {
   className?: string;
+  variant?: "default" | "trabalhe";
   tracking: {
     category: string;
     label: string;
   };
+  btnTextPath?: string;
   btnText?: string;
 }
 
-export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA" }: ContactFormProps) => {
+type ContactFormSnapshot = {
+  fields?: FormField[];
+  trabalheFields?: FormField[];
+  config?: FormConfig;
+  trabalheConfig?: FormConfig;
+};
+
+function readContactFormSnapshot(state: Record<string, unknown> | undefined): ContactFormSnapshot {
+  const contactForm = state?.contactForm;
+  if (!contactForm || typeof contactForm !== "object") return {};
+  return contactForm as ContactFormSnapshot;
+}
+
+export const ContactForm = ({
+  className,
+  variant = "default",
+  tracking,
+  btnTextPath,
+  btnText = "SOLICITAR PROPOSTA",
+}: ContactFormProps) => {
   const router = useRouter();
+  const mode = useM2ZEditMode();
+  const ctx = usePageContextOptional();
+  const isTrabalhe = variant === "trabalhe";
+  const snapshot = readContactFormSnapshot(ctx?.state);
+
+  const fields = useMemo(
+    () =>
+      (isTrabalhe ? snapshot.trabalheFields : snapshot.fields) ??
+      (isTrabalhe ? DEFAULT_TRABALHE_FORM_FIELDS : DEFAULT_CONTACT_FORM_FIELDS),
+    [isTrabalhe, snapshot.fields, snapshot.trabalheFields],
+  );
+
+  const formConfig = useMemo(
+    () =>
+      (isTrabalhe ? snapshot.trabalheConfig : snapshot.config) ??
+      (isTrabalhe ? DEFAULT_TRABALHE_FORM_CONFIG : DEFAULT_CONTACT_FORM_CONFIG),
+    [isTrabalhe, snapshot.config, snapshot.trabalheConfig],
+  );
+
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [phone, setPhone] = useState("");
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value;
-    value = value.replace(/\D/g, "");
-    value = value.slice(0, 11);
-    value = value.replace(/^(\d{2})(\d)/, "($1) $2");
-    value = value.replace(/^(\(\d{2}\) \d)(\d{4})/, "$1 $2");
-    value = value.replace(/(\d{4})(\d)/, "$1-$2");
-    setPhone(value);
+  const inputStyles =
+    "w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all text-text-main placeholder:text-gray-400";
+
+  const patchContactForm = (patch: Partial<ContactFormSnapshot>) => {
+    if (!ctx) return;
+    ctx.update({
+      contactForm: {
+        ...readContactFormSnapshot(ctx.state),
+        ...patch,
+      },
+    });
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (values: FormValues) => {
     setIsLoading(true);
     setIsError(false);
     setErrorMessage("");
 
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
-
-    // Adiciona a origem do lead (pode ser dinâmico)
-    const leadPayload = {
-        ...data,
-        origin: tracking.label 
-    };
-
     try {
-        const response = await fetch('/api/piperun', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(leadPayload),
+      if (isTrabalhe) {
+        const formData = mapFormValuesToTrabalheFormData(values, fields, tracking.label);
+        const response = await fetch("/api/trabalhe", {
+          method: "POST",
+          body: formData,
         });
 
         if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || "Falha ao enviar lead.");
+          const errorData = await response.json();
+          throw new Error(errorData.message || "Falha ao enviar currículo.");
         }
+      } else {
+        const leadPayload = mapFormValuesToLeadPayload(values, fields, tracking.label);
+        const response = await fetch("/api/piperun", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(leadPayload),
+        });
 
-        setPhone("");
-        form.reset();
-        
-        // Redireciona para a página de obrigado após um breve delay
-        setTimeout(() => {
-          router.push('/obrigado');
-        }, 800);
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || "Falha ao enviar lead.");
+        }
+      }
 
-    } catch (error: any) {
-        setIsError(true);
-        setErrorMessage(error.message || "Ocorreu um erro inesperado. Tente novamente.");
+      setTimeout(() => {
+        router.push(isTrabalhe ? "/obrigado?from=rh" : "/obrigado");
+      }, 800);
+    } catch (error: unknown) {
+      setIsError(true);
+      setErrorMessage(
+        error instanceof Error ? error.message : "Ocorreu um erro inesperado. Tente novamente.",
+      );
     } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   };
 
@@ -83,124 +135,70 @@ export const ContactForm = ({ className, tracking, btnText = "SOLICITAR PROPOSTA
     setErrorMessage("");
   };
 
-  const inputStyles = "w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all text-text-main placeholder:text-gray-400";
-
   return (
     <div className={cn("relative", className)}>
-      
-      {/* OVERLAY DE ERRO */}
-      {isError && (
+      {isError ? (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center rounded-2xl bg-red-50/60 backdrop-blur-md border border-white/40 shadow-sm animate-in fade-in zoom-in-95 duration-300">
           <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4 shadow-sm">
             <AlertTriangle size={32} strokeWidth={3} />
           </div>
           <h3 className="text-2xl font-bold text-gray-800 mb-2">Ocorreu um Erro</h3>
-          <p className="text-gray-600 mb-6 max-w-xs">
-            {errorMessage}
-          </p>
-          <Button 
-            onClick={handleReset} 
-            variant="outline" 
+          <p className="text-gray-600 mb-6 max-w-xs">{errorMessage}</p>
+          <Button
+            onClick={handleReset}
+            variant="outline"
             size="sm"
             className="bg-white/80 hover:bg-white"
           >
             Tentar Novamente <RefreshCcw className="w-4 h-4 ml-2" />
           </Button>
         </div>
-      )}
+      ) : null}
 
-      {/* FORMULÁRIO */}
-      <form
-       onSubmit={handleSubmit}
-       className={cn(
-           "space-y-4 transition-opacity duration-300",
-           isError ? "opacity-20 pointer-events-none select-none filter blur-[1px]" : "opacity-100"
-       )}
-     >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-1">
-              <label className="sr-only" htmlFor="name">Nome</label>
-              <input 
-                id="name"
-                required 
-                type="text" 
-                placeholder="Nome" 
-                name="nome"
-                className={inputStyles} 
-              />
-          </div>
-          <div className="space-y-1">
-              <label className="sr-only" htmlFor="company">Empresa</label>
-              <input 
-                id="company"
-                required 
-                type="text" 
-                placeholder="Empresa" 
-                name="empresa"
-                className={inputStyles} 
-              />
-          </div>
-        </div>
-
-        <div className="space-y-1">
-          <label className="sr-only" htmlFor="email">E-mail Corporativo</label>
-          <input 
-              id="email"
-              required 
-              type="email" 
-              name="email"
-              placeholder="E-mail Corporativo" 
-              className={inputStyles} 
-          />
-        </div>
-
-        <div className="space-y-1">
-          <label className="sr-only" htmlFor="phone">Telefone / WhatsApp</label>
-          <input 
-              id="phone"
-              required 
-              type="tel" 
-              placeholder="(00) 0 0000-0000"
-              className={inputStyles}
-              value={phone}
-              onChange={handlePhoneChange}
-              name="tel"
-              maxLength={16}
-          />
-        </div>
-
-        <div className="space-y-1">
-          <label className="sr-only" htmlFor="message">Mensagem</label>
-          <textarea 
-              id="message"
-              required 
-              rows={3} 
-              placeholder="Descreva seu desafio atual..." 
-              name="mensagem"
-              className={cn(inputStyles, "resize-none")}
-          ></textarea>
-        </div>
-        
-        <Button 
-          type="submit" 
-          size="lg"
-          className="w-full text-lg py-6"
-          disabled={isLoading}
-          tracking={{ 
-              event: "envio_formulario", 
-              category: tracking.category, 
-              label: tracking.label 
-          }}
-        >
-          {isLoading ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
-          ) : (
-              <>
-                  {btnText} <Send className="w-5 h-5 ml-2" />
-              </>
+      <div
+        className={cn(
+          "space-y-4 transition-opacity duration-300",
+          isError ? "opacity-20 pointer-events-none select-none filter blur-[1px]" : "opacity-100",
+        )}
+      >
+        <EditableForm
+          mode={mode}
+          fields={fields}
+          formConfig={formConfig}
+          onFieldsChange={(nextFields) =>
+            patchContactForm(isTrabalhe ? { trabalheFields: nextFields } : { fields: nextFields })
+          }
+          onFormConfigChange={(nextConfig) =>
+            patchContactForm(isTrabalhe ? { trabalheConfig: nextConfig } : { config: nextConfig })
+          }
+          onSubmit={handleSubmit}
+          isSubmitting={isLoading}
+          hideFieldLabels
+          inputClassName={inputStyles}
+          className="space-y-4"
+          renderSubmit={() => (
+            <Btn
+              path={btnTextPath ?? "contactForm.submit"}
+              legacy={btnTextPath ? { labelPath: btnTextPath } : undefined}
+              fallback={{ label: btnText, size: "lg" }}
+              type="submit"
+              className="w-full text-lg py-6"
+              disabled={isLoading}
+              tracking={{
+                event: formConfig.gtmEventName ?? "envio_formulario",
+                category: tracking.category,
+                label: tracking.label,
+              }}
+            >
+              {isLoading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Send className="w-5 h-5 ml-2" />
+              )}
+            </Btn>
           )}
-        </Button>
-      </form>
+        />
+      </div>
     </div>
   );
 };

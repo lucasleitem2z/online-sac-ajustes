@@ -1,26 +1,34 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { PageSection } from "@/components/editor/PageSection";
+import { Img } from "@/components/editor/Img";
+import { SOLUCOES_CONTENT } from "@/data/solucoes-content";
 
-const images = [
-  "/images/infrastructure/infra_01.avif",
-  "/images/infrastructure/infra_02.avif",
-  "/images/infrastructure/infra_03.avif",
-];
+const { infrastructure } = SOLUCOES_CONTENT;
+const ITEM_COUNT = infrastructure.items.length;
+const IMAGE_COUNT = infrastructure.images.length;
 
-export const SolucoesInfrastructure = ({ data }: { data: any }) => {
+export const SolucoesInfrastructure = () => {
   return (
-    <section className={cn("bg-white", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="infrastructure" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Lado do Conteúdo */}
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6">{data.title}</h2>
-            <p className="text-xl text-text-muted mb-8">{data.subtitle}</p>
+            <Copy
+              path="infrastructure.title"
+              fallback={infrastructure.title}
+              viewClassName="mb-6 block text-3xl font-bold text-text-main md:text-4xl"
+            />
+            <Copy
+              path="infrastructure.subtitle"
+              fallback={infrastructure.subtitle}
+              viewClassName="mb-8 block text-xl text-text-muted"
+            />
             <ul className="space-y-4">
-              {data.items.map((item: string, idx: number) => (
+              {Array.from({ length: ITEM_COUNT }, (_, idx) => (
                 <motion.li
                   key={idx}
                   initial={{ opacity: 0, x: -20 }}
@@ -29,45 +37,42 @@ export const SolucoesInfrastructure = ({ data }: { data: any }) => {
                   viewport={{ once: true }}
                   className="flex items-center gap-3"
                 >
-                  <Check className="w-6 h-6 text-primary bg-primary/10 p-1 rounded-full" />
-                  <span className="text-lg text-text-muted">{item}</span>
+                  <Check className="h-6 w-6 rounded-full bg-primary/10 p-1 text-primary" />
+                  <Copy
+                    path={`infrastructure.items[${idx}]`}
+                    fallback={infrastructure.items[idx] ?? ""}
+                    viewClassName="block text-lg text-text-muted"
+                  />
                 </motion.li>
               ))}
             </ul>
           </div>
 
-          {/* Lado das Imagens */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[500px]">
-            <motion.div 
-              className="relative col-span-2 row-span-1 rounded-2xl overflow-hidden shadow-lg"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Image src={images[0]} alt="Infraestrutura 1" fill className="object-cover" />
-            </motion.div>
-            <motion.div 
-              className="relative col-span-1 row-span-1 rounded-2xl overflow-hidden shadow-lg"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Image src={images[1]} alt="Infraestrutura 2" fill className="object-cover" />
-            </motion.div>
-            <motion.div 
-              className="relative col-span-1 row-span-1 rounded-2xl overflow-hidden shadow-lg"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 }}
-              viewport={{ once: true }}
-            >
-              <Image src={images[2]} alt="Infraestrutura 3" fill className="object-cover" />
-            </motion.div>
+          <div className="grid h-[500px] grid-cols-2 grid-rows-2 gap-4">
+            {Array.from({ length: IMAGE_COUNT }, (_, idx) => (
+              <motion.div
+                key={idx}
+                className={cn(
+                  "relative overflow-hidden rounded-2xl shadow-lg",
+                  idx === 0 ? "col-span-2 row-span-1" : "col-span-1 row-span-1",
+                )}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: (idx + 1) * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <Img
+                  path={`infrastructure.images[${idx}]`}
+                  fallback={infrastructure.images[idx] ?? ""}
+                  alt={`Infraestrutura ${idx + 1}`}
+                  fill
+                  className="object-cover"
+                />
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 };

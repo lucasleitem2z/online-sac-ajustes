@@ -1,0 +1,46 @@
+---
+description: Gate de entrega — rodar validação M2Z antes de concluir qualquer tarefa no online-sac
+alwaysApply: true
+---
+
+# Gate de entrega — Online SAC
+
+**Antes de dizer que a tarefa está pronta**, execute no projeto:
+
+```bash
+cd clientes/online-sac && pnpm validate:m2z
+```
+
+Se falhar, **corrija tudo** e rode de novo. Não peça ao usuário para testar o que o script já detecta.
+
+## O que o gate garante
+
+- `PageSection` / `EditableSection` em sections (sem `<section bg-*>` fixo)
+- `sectionBackgrounds` + `patchSectionBackground` no snapshot
+- Rotas do dashboard (`/dashboard`, leads, integrações)
+- Infraestrutura obrigatória (`PageSection.tsx`, `section-backgrounds.ts`)
+
+## Ao implementar sections novas
+
+1. `PageSection` com `sectionId` único
+2. Entrada em `lib/section-backgrounds.ts`
+3. `withSectionBackgrounds(slug, …)` em `defaults.ts` se página nova
+4. Ícones de conteúdo → `LucideIcon` (não array hardcoded)
+5. `<Copy>` standalone → `viewClassName` com `block` (ou `inline` se dentro de flex inline)
+6. Links (`Link`, `<a>`, `tel:`, externo) → `EditSafeLink` / `EditSafeAnchor`
+7. CTAs → `Btn` (`EditableButton`), nunca `Button` + copy estático
+
+## Referência cross-cliente
+
+- `shared/cursor-rules/client/mode-edit.mdc` — armadilhas WYSIWYG, z-index, navegação em edit (sincronizar com `pnpm sync:cursor-rules`)
+
+## Ao alterar `shared/m2z-control`
+
+```bash
+pnpm --filter @agencia/m2z-control build
+```
+
+## Proibido marcar como feito sem
+
+- `pnpm validate:m2z` passando
+- Verificar modo view **e** `/?mode=edit` quando mexeu em UI editável

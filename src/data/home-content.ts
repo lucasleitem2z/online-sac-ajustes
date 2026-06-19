@@ -2,9 +2,9 @@
 
 export const HOME_CONTENT = {
   hero: {
-    title: "Atendimento e logística que geram confiança, controle e resultado",
+    title: "SAC completo para operações que exigem controle e excelência",
     subtitle:
-      "Há mais de 39 anos, a On Line SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
+      "Na On Line SAC, o SAC vai além dos canais de atendimento. Nossa solução integra logística reversa e logística promocional, garantindo uma operação completa de pós-venda com mais controle, rastreabilidade e eficiência para a sua empresa.",
     cta: "FALE COM UM ESPECIALISTA!",
   },
   painPoints: {
@@ -15,38 +15,53 @@ export const HOME_CONTENT = {
     items: [
       {
         text: "Processos manuais que consomem horas da equipe",
-        icon: "Clock", // Ícone de relógio
+        icon: "Clock",
+        iconColor: "#052dd1",
+        iconBgColor: "#eff6ff",
       },
       {
         text: "Falta de visibilidade dos dados em tempo real",
-        icon: "EyeOff", // Ícone de olho cortado
+        icon: "EyeOff",
+        iconColor: "#052dd1",
+        iconBgColor: "#eff6ff",
       },
       {
         text: "Sistemas antigos que não conversam entre si",
-        icon: "Unplug", // Ícone desconectado
+        icon: "Unplug",
+        iconColor: "#052dd1",
+        iconBgColor: "#eff6ff",
       },
       {
         text: "Dependência excessiva de planilhas complexas",
-        icon: "FileSpreadsheet", // Ícone de planilha
+        icon: "FileSpreadsheet",
+        iconColor: "#052dd1",
+        iconBgColor: "#eff6ff",
       },
       {
         text: "Dificuldade em treinar novos colaboradores",
-        icon: "Users", // Ícone de usuários
+        icon: "Users",
+        iconColor: "#052dd1",
+        iconBgColor: "#eff6ff",
       },
       {
         text: "Perda de vendas por falta de agilidade no atendimento",
-        icon: "TrendingDown", // Ícone de queda
+        icon: "TrendingDown",
+        iconColor: "#052dd1",
+        iconBgColor: "#eff6ff",
       },
     ],
   },
   solution: {
-    title: "A On Line SAC é a SOLUÇÃO!",
-    subtitle:
-      "O parceiro que cuida da sua operação para você focar no crescimento",
+    badge: "A Solução Definitiva",
+    title: "Pensou em SAC, pensou em On Line SAC.",
+    subtitle: "",
     description:
-      "A On Line SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Atuamos como um verdadeiro braço operacional das marcas, assumindo processos críticos como SAC multicanal, logística reversa, ressarcimento de produtos e logística promocional, com foco total em eficiência, controle, segurança e experiência do cliente.",
+      "A On Line SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Desde 1987, nossa missão é modernizar o SAC das empresas, oferecendo um atendimento ágil, respeitoso e eficiente, capaz de transformar cada contato em uma experiência positiva para o consumidor. Somos únicos porque integramos, em uma única operação, SAC multicanal, logística reversa e logística promocional, garantindo mais controle, agilidade e inteligência para nossos clientes.",
     details:
-      "Contamos com uma estrutura robusta, tecnologia própria, laboratório de amostras, frota dedicada e uma operação preparada para atender marcas de médio e grande porte em todo o Brasil. Mais do que terceirizar processos, ajudamos sua empresa a ganhar produtividade, reduzir custos, proteger sua reputação e encantar seus clientes.",
+      "Contamos com uma estrutura robusta, tecnologia própria, laboratório de análises, frota dedicada e uma operação preparada para atender marcas de médio e grande porte em todo o Brasil. Mais do que terceirizar processos, atuamos como um verdadeiro braço operacional das empresas, ajudando a aumentar a produtividade, reduzir custos, fortalecer a reputação da marca e elevar a satisfação dos consumidores por meio de uma operação completa, integrada e focada em resultados.",
+    mediaTitle: "Controle Total",
+    mediaSubtitle: "Da coleta à entrega final",
+    image: "/images/home/solution-bg.jpg",
   },
   services: [
     {
@@ -60,7 +75,7 @@ export const HOME_CONTENT = {
     {
       title: "Logística Reversa",
       description:
-        "Gestão completa de devoluções, trocas, análises e ressarcimentos, com controle, rastreabilidade e conformidade legal.",
+        "Gestão completa de devoluções, trocas, análises e ressarcimentos com controle, rastreabilidade e qualidade.",
       cta: "SAIBA MAIS",
       href: "/logistica-reversa",
       image: "/images/services/logistica-desfoque.jpg",
@@ -80,7 +95,7 @@ export const HOME_CONTENT = {
       desc: "Plataforma 100% online que permite acompanhar em tempo real o status dos atendimentos, devoluções, ressarcimentos e operações logísticas.",
     },
     {
-      title: "Decisão em tempo real",
+      title: "Tomada de decisão rápida e estratégica",
       desc: "Tecnologia que permite tomadas de decisão rápidas e estratégicas, com indicadores, relatórios e acompanhamento conjunto com nossa equipe.",
     },
     {
@@ -88,8 +103,8 @@ export const HOME_CONTENT = {
       desc: "Estrutura de armazenamento setorizada, informatizada e preparada para diferentes tipos de produtos, garantindo organização, rastreabilidade e segurança.",
     },
     {
-      title: "Controle total",
-      desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
+      title: "Atendimento humanizado",
+      desc: "Equipe treinada para representar sua marca com empatia, respeito e agilidade, oferecendo um atendimento personalizado que fortalece o relacionamento com o consumidor.",
     },
     {
       title: "Localização estratégica",
@@ -104,13 +119,29 @@ export const HOME_CONTENT = {
     title: "NOSSA ESTRUTURA",
     subtitle: "Uma operação preparada para atender marcas de todo o Brasil",
     items: [
-      "Call Center com operação multicanal.",
+      "Call center com operação multicanal integrada pelo app FALE.",
       "Laboratório de análise de produtos.",
       "Centro de distribuição e armazenamento inteligente.",
       "Frota própria para coletas e entregas.",
       "Sistemas digitais de monitoramento e controle.",
       "Equipe especializada em SAC, logística e pós-venda.",
     ],
+    images: [
+      "/images/home/img_01.jpg",
+      "/images/home/img_02.jpeg",
+      "/images/home/img_03.jpeg",
+    ],
+  },
+  faleExperience: {
+    badge: "FALE EXPERIENCE",
+    title: "Acompanhe seu SAC em tempo real",
+    description:
+      "O app Fale Experience transforma a experiência do consumidor ao oferecer total visibilidade sobre o andamento de cada solicitação. Pelo aplicativo, o cliente acompanha em tempo real todas as etapas do atendimento, dos ressarcimentos e das demais demandas, sem precisar entrar em contato para solicitar atualizações.",
+    description2:
+      "Essa transparência reduz a ansiedade, fortalece a confiança na marca e torna a jornada do consumidor muito mais positiva. Afinal, quando o cliente sabe exatamente o que está acontecendo, a percepção de qualidade do atendimento aumenta naturalmente.",
+    cta: "ACESSE O PORTAL!",
+    ctaHref: "https://portal.faleexperience.com.br/",
+    videoUrl: "https://www.youtube.com/embed/KffjvFAMs4o",
   },
   contact: {
     title: "Vamos falar sobre a sua operação?",

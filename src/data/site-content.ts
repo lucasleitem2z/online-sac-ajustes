@@ -13,8 +13,8 @@ export const SITE_CONTENT = {
     values: ["Respeito", "Honestidade", "Qualidade", "Confiança", "Ética"],
     infra: [
       {
-        title: "Call center especializado",
-        text: "Nossa central de atendimento é composta por equipes treinadas e capacitadas para representar sua marca com excelência. Atuamos com processos padronizados, monitoramento de qualidade e gestão de performance.",
+        title: "Operação de ressarcimento",
+        text: "Nossa infraestrutura foi planejada para dar suporte às operações de logística reversa e ressarcimento. Com um estoque exclusivo para reposição de produtos, garantimos mais agilidade, controle e eficiência na resolução das demandas dos consumidores.",
       },
       {
         title: "Laboratório de análises",
@@ -53,11 +53,11 @@ export const SITE_CONTENT = {
     },
     {
       title: "SAC completo e integrado",
-      desc: "Somos a única operação que integra todos os canais de SAC com logística e ressarcimento, centralizando toda a jornada do consumidor em um único parceiro, com mais controle, agilidade e eficiência.",
+      desc: "Somos a única operação que integra todos os canais de SAC com logística e ressarcimento, centralizando toda a jornada do consumidor com mais controle, agilidade e eficiência.",
     },
     {
       title: "Ressarcimento ágil",
-      desc: "Reduzimos o tempo médio de ressarcimento via PIX para até 24 horas, garantindo rapidez e total rastreabilidade. Oferecemos ainda três formatos de ressarcimento, adaptados à necessidade de cada operação.",
+      desc: "Reduzimos o tempo médio de ressarcimento via PIX para 24 horas, garantindo rapidez e total rastreabilidade. Oferecemos ainda três formatos de ressarcimento, adaptados à necessidade de cada operação.",
     },
     {
       title: "Controle em tempo real",
@@ -74,14 +74,15 @@ export const SITE_CONTENT = {
   ],
   solutions: [
     {
-      title: "SAC e Call Center terceirizado",
+      title: "SAC/Call Center terceirizado",
       desc: "Fortalecemos o relacionamento entre marcas e consumidores com atendimento humanizado.",
       items: [
-        "Atendimento multicanal (Call Center/SAC, WhatsApp, Chat)",
-        "Gestão de demandas e reclamações",
+        "Atendimento multicanal (Call center/SAC, WhatsApp, redes sociais e Reclame Aqui)",
+        "Controle de demandas e atendimentos via app FALE Experience",
         "Monitoramento de indicadores (SLA, NPS)",
-        "Relatórios gerenciais",
+        "Relatórios gerenciais (B.I)",
         "Representação da marca com empatia",
+        "Ação com influenciadores",
       ],
     },
     {
@@ -90,9 +91,9 @@ export const SITE_CONTENT = {
       items: [
         "Atendimento para abertura de ocorrências",
         "Coleta em todo território nacional",
-        "Triagem técnica em laboratório",
-        "Classificação e destinação",
-        "Relatórios de causa",
+        "Análise digital de produtos não conforme",
+        "Acompanhamento online das etapas da operação",
+        "Relatórios gerenciais (B.I)",
       ],
     },
     {

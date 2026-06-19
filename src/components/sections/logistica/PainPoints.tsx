@@ -1,21 +1,44 @@
 "use client";
 import { motion } from "framer-motion";
-import { AlertOctagon, XCircle } from "lucide-react";
+import { AlertOctagon } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { LucideIcon } from "@/components/editor/LucideIcon";
+import { PageSection } from "@/components/editor/PageSection";
+import { LOGISTICA_CONTENT } from "@/data/logistica-content";
 
-export const LogisticaPainPoints = ({ data }: { data: any }) => {
+const { painPoints } = LOGISTICA_CONTENT;
+const ITEM_COUNT = painPoints.items.length;
+
+export const LogisticaPainPoints = () => {
   return (
-    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="painPoints" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
         <div className="text-center max-w-4xl mx-auto mb-16">
-          <span className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3 block">Sinais de Alerta</span>
-          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6">{data.title}</h2>
-          <p className="text-lg text-text-muted leading-relaxed mb-8">{data.description}</p>
-          <p className="text-xl font-bold text-primary">{data.subtitle}</p>
+          <Copy
+            path="painPoints.badge"
+            fallback={painPoints.badge}
+            viewClassName="mb-3 block text-sm font-bold uppercase tracking-widest text-red-500"
+          />
+          <Copy
+            path="painPoints.title"
+            fallback={painPoints.title}
+            viewClassName="mb-6 block text-3xl font-bold text-text-main md:text-4xl"
+          />
+          <Copy
+            path="painPoints.description"
+            fallback={painPoints.description}
+            viewClassName="mb-8 block text-lg leading-relaxed text-text-muted"
+          />
+          <Copy
+            path="painPoints.subtitle"
+            fallback={painPoints.subtitle}
+            viewClassName="block text-xl font-bold text-primary"
+          />
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.items.map((item: any, idx: number) => (
+          {Array.from({ length: ITEM_COUNT }, (_, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
@@ -25,20 +48,34 @@ export const LogisticaPainPoints = ({ data }: { data: any }) => {
               className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-red-200 hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
-                <div className="bg-red-50 p-2 rounded-lg shrink-0 group-hover:bg-red-100 transition-colors">
-                  <AlertOctagon className="w-6 h-6 text-red-500" />
-                </div>
+                <LucideIcon
+                  path={`painPoints.items[${idx}].icon`}
+                  colorPath={`painPoints.items[${idx}].iconColor`}
+                  bgColorPath={`painPoints.items[${idx}].iconBgColor`}
+                  fallback="AlertOctagon"
+                  defaultIcon={AlertOctagon}
+                  fallbackColor="#ef4444"
+                  fallbackBgColor="#fef2f2"
+                  wrapperClassName="rounded-lg p-2 group-hover:bg-red-100"
+                  iconClassName="h-6 w-6"
+                />
                 <div>
-                    <h3 className="font-bold text-lg text-text-main mb-2 group-hover:text-red-600 transition-colors">{item.title}</h3>
-                    <p className="leading-relaxed text-md">
-                        {item.desc}
-                    </p>
+                  <Copy
+                    path={`painPoints.items[${idx}].title`}
+                    fallback={painPoints.items[idx]?.title ?? ""}
+                    viewClassName="mb-2 block text-lg font-bold text-text-main transition-colors group-hover:text-red-600"
+                  />
+                  <Copy
+                    path={`painPoints.items[${idx}].desc`}
+                    fallback={painPoints.items[idx]?.desc ?? ""}
+                    viewClassName="block text-md leading-relaxed"
+                  />
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 };

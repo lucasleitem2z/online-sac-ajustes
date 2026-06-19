@@ -1,19 +1,33 @@
 {
-  "name": "online-sac",
+  "name": "@cliente/online-sac",
   "version": "0.1.0",
   "private": true,
+  "description": "On Line SAC — site + dashboard + API (monolito M2Z)",
   "scripts": {
-    "dev": "next dev",
+    "predev": "pnpm --filter @agencia/m2z-control build && pnpm --filter @agencia/m2z-dashboard build",
+    "dev": "concurrently -n api,web -c blue,green \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:web": "next dev -p 3000",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:clean": "rm -rf .next && pnpm dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "validate:m2z": "node scripts/validate-m2z-patterns.mjs",
+    "check:m2z": "pnpm validate:m2z && pnpm typecheck",
+    "sanity:deploy-schema": "node scripts/deploy-sanity-schema.mjs"
   },
   "dependencies": {
+    "@agencia/m2z-client-api": "workspace:*",
+    "@agencia/m2z-control": "workspace:*",
+    "@agencia/m2z-dashboard": "workspace:*",
+    "@agencia/m2z-runtime": "workspace:*",
     "clsx": "^2.1.1",
+    "dotenv": "^16.5.0",
     "framer-motion": "^12.29.2",
     "lucide-react": "^0.563.0",
-    "m2z-content-editor": "^0.5.1",
     "next": "16.1.6",
+    "next-sanity": "^9.12.0",
     "ninetwo-user-tracking": "^1.2.1",
     "ninetwo-wpp-btn": "^1.2.5",
     "react": "19.2.3",
@@ -26,9 +40,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "concurrently": "^9.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4.1.18",
+    "tsx": "^4.19.4",
     "typescript": "^5"
   }
 }

@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { PageSection } from "@/components/editor/PageSection";
+import { Img } from "@/components/editor/Img";
 
-// Lista completa de Logos baseada nos arquivos fornecidos
 const CLIENT_LOGOS = [
   "3-coracoes.jpg", "c-vale.jpg", "froneri.jpg", "parceiro_03.png", "queensberry.jpg",
   "adria-life-plus.jpg", "cacau-show.jpg", "gomes-da-costa.jpg", "parceiro_04.png", "richs.jpg",
@@ -21,14 +21,21 @@ const CLIENT_LOGOS = [
   "bic.jpg", "fini.jpg", "ole.jpg", "piraque.jpg", "zinho.jpg",
   "bonduelle.jpg", "flora.jpg", "osram.jpg", "predilecta.jpg", "brf.jpg",
   "forno-de-minas.jpg", "parceiro_01.png", "proibida.jpg", "brown-forman.jpg",
-  "frigo-estrela.jpg", "parceiro_02.png", "quata.jpg"
+  "frigo-estrela.jpg", "parceiro_02.png", "quata.jpg",
 ];
 
-// Divide os logos em duas listas para criar o efeito de "fluxo duplo"
 const ROW_1 = CLIENT_LOGOS.slice(0, Math.ceil(CLIENT_LOGOS.length / 2));
 const ROW_2 = CLIENT_LOGOS.slice(Math.ceil(CLIENT_LOGOS.length / 2));
 
-const Marquee = ({ children, direction = "left", speed = 40 }: { children: React.ReactNode, direction?: "left" | "right", speed?: number }) => {
+const Marquee = ({
+  children,
+  direction = "left",
+  speed = 40,
+}: {
+  children: React.ReactNode;
+  direction?: "left" | "right";
+  speed?: number;
+}) => {
   return (
     <div className="flex overflow-hidden w-full mask-linear-fade">
       <motion.div
@@ -44,58 +51,47 @@ const Marquee = ({ children, direction = "left", speed = 40 }: { children: React
   );
 };
 
-export const ClientsSection = ({ title, subtitle }: { title?: string, subtitle?: string }) => {
-  // Função para renderizar o Card do Logo
-  const renderLogos = (files: string[]) => (
-    files.map((filename, idx) => (
-      <div 
-        key={`${filename}-${idx}`} 
-        className="relative w-[140px] h-[80px] md:w-[180px] md:h-[100px] flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer"
-      >
-        <Image
-          src={`/images/portfolio/${filename}`}
-          alt={filename.replace(/-/g, ' ').replace(/\.[^/.]+$/, "")} // Remove extensão e hifens para o alt
-          fill
-          className="object-contain p-2"
-          sizes="(max-width: 768px) 140px, 180px"
-        />
-      </div>
-    ))
-  );
+export const ClientsSection = () => {
+  const renderLogos = (files: string[], offset: number) =>
+    files.map((filename, idx) => {
+      const logoIndex = offset + idx;
+      return (
+        <div
+          key={`${filename}-${logoIndex}`}
+          className="relative flex h-[80px] w-[140px] cursor-pointer items-center justify-center transition-all duration-300 hover:scale-110 md:h-[100px] md:w-[180px]"
+        >
+          <Img
+            path={`clients.logos[${logoIndex}]`}
+            fallback={`/images/portfolio/${filename}`}
+            alt={filename.replace(/-/g, " ").replace(/\.[^/.]+$/, "")}
+            fill
+            className="object-contain p-2"
+          />
+        </div>
+      );
+    });
 
   return (
-    <section id="clientes" className="py-20 bg-white border-y border-gray-100 overflow-hidden">
-      <div >
-        <div className="text-center mb-16">
-           <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Confiança</h3>
-           <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
-             {title || "Grandes marcas que movem o mercado"}
-           </h2>
-           <p className="text-text-muted max-w-2xl mx-auto text-lg text-gray-900">
-             {subtitle || "Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo."}
-           </p>
+    <PageSection sectionId="clients" id="clientes" className="overflow-hidden border-y border-gray-100" contentClassName="py-20">
+      <div>
+        <div className="mb-16 text-center">
+          <Copy
+            path="clients.title"
+            fallback="Marcas que confiam na On Line SAC"
+            viewClassName="mb-4 block text-3xl font-bold text-text-main md:text-4xl"
+          />
         </div>
 
         <div className="space-y-8 md:space-y-12">
-          {/* Linha 1: Esquerda para Direita */}
           <Marquee direction="left" speed={60}>
-            {renderLogos(ROW_1)}
+            {renderLogos(ROW_1, 0)}
           </Marquee>
 
-          {/* Linha 2: Direita para Esquerda */}
           <Marquee direction="right" speed={60}>
-            {renderLogos(ROW_2)}
+            {renderLogos(ROW_2, ROW_1.length)}
           </Marquee>
         </div>
       </div>
-      
-      {/* Estilos para o efeito de fade nas bordas */}
-      <style jsx>{`
-        .mask-linear-fade {
-          mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-          -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-        }
-      `}</style>
-    </section>
+    </PageSection>
   );
 };

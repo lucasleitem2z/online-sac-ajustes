@@ -38,7 +38,13 @@ export const SOLUCOES_CONTENT = {
     cta: "QUERO SOLUCIONAR ESTES DESAFIOS!",
   },
   solution: {
+    badge: "Parceiro Estratégico",
     title: "A  On Line SAC é o parceiro que assume sua operação para você focar no crescimento",
+    image: "/images/infrastructure/infra_02.avif",
+    imageCaption: {
+      title: "Tecnologia e Segurança",
+      subtitle: "Processos auditáveis e indicadores claros para sua gestão.",
+    },
     description: [
       "Atuamos como uma extensão da sua empresa, assumindo processos complexos com método, tecnologia e responsabilidade.",
       "Cuidamos de todo o ecossistema de atendimento e logística: SAC multicanal, logística reversa, análise técnica, ressarcimentos e campanhas promocionais, sempre com processos auditáveis, indicadores claros e total transparência.",
@@ -56,14 +62,17 @@ export const SOLUCOES_CONTENT = {
       {
         title: "SAC MULTICANAL",
         desc: "Atendimento completo ao consumidor em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como o Reclame AQUI.",
+        image: "/images/services/sac.webp",
       },
       {
         title: "LOGÍSTICA REVERSA",
         desc: "Gestão completa de devoluções, trocas, análises e ressarcimentos, com controle, rastreabilidade e conformidade legal.",
+        image: "/images/services/logistica-reversa.webp",
       },
       {
         title: "LOGÍSTICA PROMOCIONAL",
         desc: "Operação completa para campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para clientes e parceiros.",
+        image: "/images/services/logistica-promocional.webp",
       },
     ],
   },
@@ -100,6 +109,11 @@ export const SOLUCOES_CONTENT = {
   infrastructure: {
     title: "Uma estrutura pronta para operar em alto nível",
     subtitle: "Nossa infraestrutura foi pensada para sustentar operações complexas.",
+    images: [
+      "/images/infrastructure/infra_01.avif",
+      "/images/infrastructure/infra_02.avif",
+      "/images/infrastructure/infra_03.avif",
+    ],
     items: [
       "Call Center com operação multicanal.",
       "Laboratório de análise de produtos.",
@@ -115,7 +129,7 @@ export const SOLUCOES_CONTENT = {
       {
         quote:
           "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
-        author: "Marcos, SUZANO",
+        author: "Marcos (Suzano)",
       },
       {
         quote:

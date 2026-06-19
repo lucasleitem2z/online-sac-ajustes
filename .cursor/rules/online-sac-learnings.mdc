@@ -1,0 +1,78 @@
+---
+description: Lições aprendidas — site Online SAC (edição, hero, hidratação, copy, botões, ícones)
+globs: clientes/online-sac/**
+alwaysApply: false
+---
+
+# Online SAC — lições de implementação
+
+Referência para manter acertividade em próximas rodadas. **Atualizar este arquivo** quando surgir novo aprendizado.
+
+> Regras **genéricas para todos os clientes** estão em `shared/cursor-rules/client/mode-edit.mdc` — sincronize com `pnpm sync:cursor-rules`.
+
+## Botões editáveis (`EditableButton`)
+
+- Botões de conteúdo usam **`Btn`** (`components/editor/Btn.tsx`) → `@agencia/m2z-control` `EditableButton`.
+- Snapshot: objeto em `path` (ex. `hero.primaryButton`) com `label`, `href`, `action`, `variant`, `size`, `icon`.
+- `legacy={{ labelPath, hrefPath }}` mantém compatibilidade com campos antigos (`hero.cta`, etc.).
+- Em modo edição: texto editável + ícone ⚙ para link, âncora, ação, estilo e ícone.
+- **Bug real (rodada 3):** `m2z-editor-root--wysiwyg` no wrapper do `<Button>` apagava `bg-primary` — classe fica só no `EditableText` do label. Corrigido em `m2z-control` `EditableButton.tsx`.
+
+## Ícones editáveis (`LucideIcon`)
+
+- Ícones de conteúdo (features, pain points, pills do hero, MVV, etc.) → **`LucideIcon`** — não arrays `const ICONS = [...]`.
+- Paths no snapshot: `icon`, `iconColor`, `iconBgColor`.
+- Catálogo do picker: `lib/lucide-icon-options.ts` (~50 ícones); `resolveLucideIcon` resolve qualquer nome Lucide.
+- **Bug real (rodada 3):** picker `absolute` dentro do grid ficava atrás dos cards — corrigido com `createPortal` + `M2Z_Z_CLASS.panel`.
+
+## Navegação bloqueada em edit mode
+
+- **`EditSafeLink`** / **`EditSafeAnchor`**: em `mode=edit` viram `<span>` sem navegação.
+- Aplicado em: Header, Footer, Hero pills, LpHero, Contact (redes), Obrigado (tel/mailto).
+- `Btn` / `EditableButton` / `Button` já bloqueiam ações em edit via `handleButtonNavigate({ isEdit: true })`.
+
+## Section backgrounds (`EditableSection`) — obrigatório
+
+- Toda section com fundo visível usa **`PageSection`** + `sectionBackgrounds` no snapshot — **não** `className="bg-*"` fixo.
+- Padrão: `lib/section-backgrounds.ts` + `patchSectionBackground` no `PageContext`.
+
+## Modo edição vs visualização (WYSIWYG)
+
+- O `M2ZEditor` em edit mode deve receber `className` (ex.: `text-white text-4xl`) no **wrapper** `.m2z-editor-root--wysiwyg`, não só no `ProseMirror`.
+- **Título hero em duas partes:** dois `<Copy>` com `viewClassName="inline [&_p]:inline"` dentro do mesmo `<h1>` — sem `<span className="text-primary">` wrapper.
+- Em view mode, `M2ZEditor` sem `inline` usa `block` no root → texto colado/empilhado. Corrigido em `m2z-control` para respeitar `inline` em edit e view.
+- `viewClassName` do `<Copy>` deve incluir cor + tamanho; em botões usar `text-inherit [&_p]:text-inherit`.
+
+## HTML válido e hidratação
+
+- **Nunca** colocar `<Copy>` / `M2ZEditor` dentro de `<p>`, `<button>` ou `<a>`.
+- `<h1>` com trechos inline: ok com `viewClassName="inline"` (gera `<span>`, não `<div>`).
+- `Button` do site: sem `href` usar `motion.div` com `role="button"`.
+- Evitar `<style jsx>` — usar `globals.css`.
+
+## EditableHeroBanner (hero)
+
+- `contentVerticalAlign`: `center` na home e LPs.
+- Modo edição: `-mt-12` na hero para compensar spacer da `SiteEditorToolbar`.
+- `IntersectionObserver` `rootMargin`: **apenas px ou %** (nunca `rem`).
+
+## Validação automática
+
+```bash
+cd clientes/online-sac && pnpm validate:m2z
+```
+
+Detecta: sections sem `PageSection`, ícones hardcoded, `<Copy>` sem block/inline, rotas dashboard.
+
+## Dev e pacotes compartilhados
+
+- Após alterar `shared/m2z-control`: `pnpm --filter @agencia/m2z-control build`.
+- Login edição: `online-sac@m2z.app.br` → `/?mode=edit`.
+
+## Checklist rápido antes de entregar
+
+1. Hero igual em view e edit (título inline, overlay, botões com mesma variante).
+2. Picker de ícone por cima dos cards em grid.
+3. Nenhum link navega em `?mode=edit`.
+4. `pnpm validate:m2z` passando.
+5. Sem erros de hidratação no console.

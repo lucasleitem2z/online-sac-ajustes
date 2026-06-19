@@ -2,16 +2,26 @@
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { PageSection } from "@/components/editor/PageSection";
+import { SAC_CONTENT } from "@/data/sac-content";
 
-export const SacTestimonials = ({ data }: { data: any }) => {
+const { testimonials } = SAC_CONTENT;
+const ITEM_COUNT = testimonials.items.length;
+
+export const SacTestimonials = () => {
   return (
-    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="testimonials" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
-        <h2 className="text-3xl font-bold text-center mb-12">{data.title}</h2>
-        
+        <Copy
+          path="testimonials.title"
+          fallback={testimonials.title}
+          viewClassName="mb-12 block text-center text-3xl font-bold"
+        />
+
         <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-          {data.items.map((item: any, idx: number) => (
-            <motion.div 
+          {Array.from({ length: ITEM_COUNT }, (_, idx) => (
+            <motion.div
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -20,14 +30,26 @@ export const SacTestimonials = ({ data }: { data: any }) => {
               className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col"
             >
               <Quote className="text-primary/20 w-10 h-10 mb-4" />
-              <p className="text-lg text-gray-700 italic mb-6 flex-grow">"{item.quote}"</p>
+              <div className="mb-6 flex-grow text-lg italic text-gray-700">
+                &ldquo;
+                <Copy
+                  path={`testimonials.items[${idx}].quote`}
+                  fallback={testimonials.items[idx]?.quote ?? ""}
+                  viewClassName="inline text-lg italic text-gray-700"
+                />
+                &rdquo;
+              </div>
               <div className="mt-auto border-t border-gray-100 pt-4">
-                <p className="font-bold text-text-main">{item.author}</p>
+                <Copy
+                  path={`testimonials.items[${idx}].author`}
+                  fallback={testimonials.items[idx]?.author ?? ""}
+                  viewClassName="block font-bold text-text-main"
+                />
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 };

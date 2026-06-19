@@ -2,16 +2,15 @@
 
 export const LOGISTICA_CONTENT = {
   hero: {
-    title:
-      "Sua operação de logistica reversa está gerando prejuízo e insatisfação?",
+    title: "Transforme sua logística reversa em uma experiência que fideliza",
     subtitle:
       "Terceirize sua Logística Reversa com a On Line SAC e tenha uma operação completa, segura e rastreável, da coleta ao ressarcimento, com total controle e eficiência.",
     cta: "VAMOS FALAR SOBRE SUA OPERAÇÃO?",
-    trustBar:
-      "mais de 39 anos de experiência em logística a serviço da sua marca.",
+    trustBar: "Desde 1987, levando eficiência logística para empresas de todo o Brasil.",
   },
   painPoints: {
-    title: "Quando a devolução falha, o cliente não confia",
+    badge: "Sinais de Alerta",
+    title: "Quando o ressarcimento falha, o cliente não confia",
     description:
       "A experiência de logística reversa é um momento decisivo para a fidelização. Falhas nesse estágio rompem o vínculo de credibilidade, transformando uma oportunidade de retenção em uma perda definitiva de clientes.",
     subtitle: "Você se identifica com algum destes problemas?",
@@ -43,24 +42,31 @@ export const LOGISTICA_CONTENT = {
     ],
   },
   solution: {
+    badge: "Proteção e Eficiência",
     title: "A logística reversa que protege sua marca e seu resultado",
+    image: "/images/home/img_03.jpeg",
+    imageCaption: {
+      title: "Rastreabilidade Total",
+      subtitle: "Acompanhamento da coleta ao ressarcimento em tempo real.",
+    },
     description: [
-      "É exatamente para resolver esses desafios que a On Line SAC estruturou uma operação de Logística Reversa completa, segura e totalmente rastreável.",
-      "Recebemos, analisamos, armazenamos e damos a destinação correta aos produtos, com ambientes segmentados por tipo de item, controle de acesso, monitoramento 24h e processos certificados. Tudo integrado a um sistema digital que permite acompanhar cada etapa em tempo real.",
-      "Enquanto cuidamos de toda a operação, sua empresa ganha previsibilidade, redução de perdas, conformidade legal e uma experiência muito mais positiva para o consumidor.",
+      "É exatamente para resolver esses desafios que a On Line SAC estruturou uma operação completa de logística reversa, com processos rastreáveis, atendimento especializado e acompanhamento em tempo real.",
+      "Quando o consumidor registra uma ocorrência, nossa equipe assume toda a operação. Realizamos a coleta do produto em qualquer região do Brasil e conduzimos o processo de ressarcimento ao consumidor ou, quando previsto pela política da empresa, efetuamos a substituição por um novo produto.",
+      "Paralelamente, o item não conforme pode passar por uma análise técnica em nosso laboratório, seguindo os procedimentos definidos pelo cliente.",
+      "Enquanto cuidamos de todas as etapas da logística reversa, sua empresa ganha mais controle, redução de perdas, informações estratégicas para a operação e uma experiência muito mais positiva para o consumidor.",
     ],
     cta: "TERCEIRIZE SUA LOGÍSTICA REVERSA COM A On Line SAC!",
   },
   features: {
-    title: "Muito mais que devolução. Uma operação completa",
+    title: "Muita mais que ressarcimento, uma operação completa de logística reversa",
     items: [
       {
         title: "Sistema digital",
         desc: "Plataforma 100% online para acompanhamento em tempo real do status das devoluções e ressarcimentos.",
       },
       {
-        title: "Ressarcimento ágil",
-        desc: "Processos automatizados para devolução de valores, inclusive via Pix, com total segurança.",
+        title: "Ressarcimento flexível",
+        desc: "Três modalidades de ressarcimento: coleta presencial da amostra, envio pelos Correios (Sedex ou PAC) e ressarcimento financeiro via Pix em até 48 horas.",
       },
       {
         title: "Assinatura digital",
@@ -68,7 +74,7 @@ export const LOGISTICA_CONTENT = {
       },
       {
         title: "Decisão rápida",
-        desc: "Autonomia do cliente para decidir ações via celular, como reagendar ou cancelar visitas.",
+        desc: "Autonomia do cliente para decidir ações via sistema integrado, como reagendar ou cancelar visitas.",
       },
       {
         title: "Comunicação ativa",
@@ -82,9 +88,14 @@ export const LOGISTICA_CONTENT = {
   },
   storage: {
     title: "Armazenagem segura, organizada e preparada",
+    image: "/images/home/img_02.jpeg",
+    imageCaption: {
+      title: "1.200 m²",
+      subtitle: "De área de armazenagem.",
+    },
     description:
       "Uma logística reversa eficiente começa com um armazenamento estruturado. Na On Line SAC, seus produtos ficam em um centro logístico preparado para garantir integridade e rastreabilidade.",
-    highlight: "Mais de 1.200 m² de estrutura própria com controle rigoroso.",
+    highlight: "1.200 m² de área de armazenagem.",
     items: [
       {
         title: "Ambientes segmentados",
@@ -115,7 +126,7 @@ export const LOGISTICA_CONTENT = {
   lab: {
     title: "Laboratório técnico para inspeção e classificação",
     description:
-      "Para garantir controle e conformidade, contamos com laboratório próprio. Realizamos inspeções técnicas, testes e classificações dos itens devolvidos, identificando causas de defeito, avarias ou mau uso. Esse processo garante transparência e gera informações valiosas.",
+      "Para garantir controle e conformidade, contamos com um laboratório próprio. Realizamos inspeções técnicas, testes e classificações dos itens devolvidos, identificando os problemas reclamados. Esse processo garante transparência e gera informações valiosas para sua operação.",
     cta: "FALE COM UM ESPECIALISTA!",
   },
   testimonials: {
@@ -124,7 +135,7 @@ export const LOGISTICA_CONTENT = {
       {
         quote:
           "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
-        author: "Marcos, SUZANO",
+        author: "Marcos (Suzano)",
       },
       {
         quote:

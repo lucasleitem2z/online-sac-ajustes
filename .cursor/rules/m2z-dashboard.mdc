@@ -1,0 +1,35 @@
+---
+description: Uso de @agencia/m2z-dashboard em sites de cliente — toolbar, login, modo edição
+globs: app/**,components/**,context/**
+alwaysApply: false
+---
+
+# @agencia/m2z-dashboard — sites de cliente
+
+Ao integrar **`@agencia/m2z-dashboard`** (toolbar, login, configurações) no site do cliente.
+
+## Modo edição
+
+- Edição **somente** com `?mode=edit` **e** usuário logado (`useEditMode`).
+- `SiteEditorToolbar` aparece apenas nesse contexto — não no preview autenticado sem `mode=edit`.
+- Publicar: `publishLabel` / `publishDisabled` / `onPublish` na toolbar; estado dirty vs publicado no contexto da página.
+
+## Visual (Linear — dark-first)
+
+- **Tema escuro:** canvas `#010102`, surfaces `#0f1011` / `#141516`.
+- **Texto:** `m2z-text-m2z-ink`, `m2z-text-m2z-ink-muted`, `m2z-text-m2z-muted`.
+- **Acento:** `m2z-primary` (#5e6ad2) — CTAs, focus, nav ativo.
+- **Classes:** `m2z-dash-input`, `m2z-dash-btn-primary`, `m2z-dash-btn-secondary`, `m2z-dash-btn-ghost`, `m2z-dash-card`, `m2z-dash-nav-active`.
+
+## Componentes comuns
+
+- `SiteEditorToolbar` — barra fixa no topo em modo edição.
+- `SiteSettingsPanel` — paleta `ProjectColorPalette` (CSS vars `--vc-*` no site).
+- `M2ZLogo` — logo oficial M2Z; nunca placeholder “M2”.
+- Login: `/dashboard/login` → redireciona para `/?mode=edit` após auth.
+
+## Não fazer
+
+- Não usar fundo branco no chrome do dashboard.
+- Não misturar tokens Apple do m2z-control no dashboard.
+- Não alterar o pacote `@agencia/m2z-dashboard` no monorepo sem pedido explícito.

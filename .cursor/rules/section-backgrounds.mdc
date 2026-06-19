@@ -1,0 +1,48 @@
+---
+description: Backgrounds editáveis de sections — EditableSection, ícones, gradiente, parallax
+globs: app/**,components/**,lib/**,context/**
+alwaysApply: false
+---
+
+# Section backgrounds (`EditableSection`)
+
+Fundos editáveis em LP de cliente usam **`EditableSection`** (`@agencia/m2z-control`).
+
+## Regra
+
+- Sections com fundo editável usam **`EditableSection`**, não `className="bg-*"` fixo.
+- Estado em **`SectionBackgroundConfig`** controlado (snapshot/CMS) + `onBackgroundChange`.
+- Imagens de fundo: **`onImageUpload`** com `createImageUploadHandler` (mesmo padrão do hero).
+
+## Tipos (`kind`)
+
+| kind | Campos principais |
+|------|-------------------|
+| `solid` | `color` |
+| `gradient` | `color`, `color2`, `gradientDirection` |
+| `image` | `imageUrl`, `color`, `imageParallax` |
+| `icons` | `iconId`, `iconCount`, `iconOpacity`, `iconColor`, `iconEffect` |
+
+## Ícones — obrigatório
+
+- Persistir **`iconId`** (ex. `"star"`, `"diamond-outline"`), não o glifo Unicode.
+- UI de seleção: `SectionIconPicker` (grid no painel Background).
+- Para novo ícone na plataforma: pedir alteração em `@agencia/m2z-control` (catálogo `SECTION_ICON_PRESETS`).
+
+## Novo cliente — checklist
+
+1. Copiar padrão de `HomeSection.tsx` + `sectionBackgrounds` no snapshot da página.
+2. Incluir configs no snapshot tipado (`createDefaultSectionBackground()`).
+3. Ajustar `textTone` / classes de texto para contraste (fundo escuro → texto claro).
+4. Integrar undo via histórico de edição se o snapshot participa do undo.
+
+## Paleta global
+
+Toolbar → **Configurações** → `SiteSettingsPanel` → `ProjectColorPalette` → CSS vars `--vc-*`.  
+Separado dos backgrounds de section; não confundir com `SectionBackgroundConfig.color`.
+
+## Proibido
+
+- Text input livre para ícone em UI de produção — usar `SectionIconPicker`.
+- Commitar uploads em `public/uploads/` — usar API + `.gitignore`.
+- z-index do site > 999 (cobre painel Background).
