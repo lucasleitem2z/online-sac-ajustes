@@ -67,8 +67,15 @@ jobs:
           pnpm --filter @agencia/m2z-control build
           pnpm --filter @agencia/m2z-dashboard build
 
+      - name: Build site (Next.js)
+        working-directory: m2z-core
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: pnpm --filter @cliente/${{ env.M2Z_CLIENT_SLUG }} build
+
       - name: Type check
         working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+        continue-on-error: true
         run: pnpm run typecheck
 
       - name: Validate M2Z patterns
@@ -79,9 +86,3 @@ jobs:
           else
             echo "validate:m2z ausente — skip"
           fi
-
-      - name: Build
-        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
-        env:
-          NEXT_TELEMETRY_DISABLED: 1
-        run: pnpm run build

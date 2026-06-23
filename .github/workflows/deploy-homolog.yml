@@ -67,6 +67,18 @@ jobs:
         working-directory: m2z-core
         run: pnpm install --frozen-lockfile
 
+      - name: Build pacotes @agencia
+        working-directory: m2z-core
+        run: |
+          pnpm --filter @agencia/m2z-control build
+          pnpm --filter @agencia/m2z-dashboard build
+
+      - name: Build site (Next.js)
+        working-directory: m2z-core
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: pnpm --filter @cliente/${{ env.M2Z_CLIENT_SLUG }} build
+
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
@@ -76,7 +88,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: vercel pull --yes --environment=preview --token="${VERCEL_TOKEN}"
 
-      - name: Build on GitHub Actions
+      - name: Package Vercel prebuilt (sem reinstalar deps)
         working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": "nextjs",
-  "installCommand": "pnpm install --frozen-lockfile",
+  "installCommand": "echo \"deps já instalados no monorepo (CI)\"",
   "buildCommand": "pnpm build",
   "github": {
     "enabled": true,
