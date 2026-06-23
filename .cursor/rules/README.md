@@ -14,3 +14,4 @@ pnpm sync:cursor-rules --target <caminho-deste-projeto>
 | `client-default-lp.mdc` | Template LP |
 | `client-scope.mdc` | Escopo monolito |
 | `mode-edit.mdc` | Modo edição — WYSIWYG, botões, ícones, links |
+| `edition-in-m2z-control.mdc` | Edição = pacote m2z-control (não duplicar no cliente) |

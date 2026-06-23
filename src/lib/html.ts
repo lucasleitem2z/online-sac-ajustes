@@ -1,3 +1,5 @@
+import { normalizeMediaUrl } from "@agencia/m2z-control";
+
 /** Converte texto plano em HTML para EditableText. */
 export function toHtml(text: string): string {
   if (!text) return "<p></p>";
@@ -13,6 +15,7 @@ export function fromHtml(html: string): string {
 /** Normaliza valor de URL que pode ter vindo do snapshot como HTML. */
 export function unwrapUrl(value: string): string {
   const plain = fromHtml(value).trim();
-  if (plain.startsWith("/") || plain.startsWith("http")) return plain;
-  return value.trim();
+  if (!plain) return "";
+  const candidate = plain.startsWith("http") || plain.startsWith("/") ? plain : value.trim();
+  return normalizeMediaUrl(candidate);
 }

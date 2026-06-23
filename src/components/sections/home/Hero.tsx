@@ -29,16 +29,18 @@ export const HeroSection = () => {
   return (
     <EditableHeroBanner
       {...bannerProps}
-      minHeight="100vh"
-      contentVerticalAlign="center"
-      className={cn("bg-secondary", editChromeActive && "-mt-12")}
+      contentClassName={cn(bannerProps.contentClassName, "flex h-full min-h-0 flex-col")}
+      minHeight="min(100svh, 900px)"
+      contentVerticalAlign="start"
+      className={cn("h-[min(100svh,900px)] bg-secondary", editChromeActive && "-mt-12")}
     >
-      <div className="relative flex min-h-[inherit] w-full flex-col items-center justify-center pb-20 pt-28 text-center text-white md:pt-32">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8 mx-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-medium tracking-wide text-white backdrop-blur-md"
-        >
+      <div className="flex h-full min-h-0 w-full flex-col pt-20 pb-5 text-center text-white md:pt-24 md:pb-6">
+        <div className="flex flex-1 flex-col items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-5 mx-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-medium tracking-wide text-white backdrop-blur-md md:mb-6"
+          >
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
           <Copy
             path="hero.pill"
@@ -51,7 +53,7 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mb-6 w-full max-w-5xl text-4xl font-bold leading-[1.15] text-white md:text-6xl lg:text-7xl"
+          className="mb-4 w-full max-w-5xl text-4xl font-bold leading-[1.15] text-white md:mb-5 md:text-6xl lg:text-7xl"
         >
           <Copy
             path="hero.titlePrefix"
@@ -69,7 +71,7 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="mb-10 w-full text-lg font-light leading-relaxed text-blue-100 md:text-xl"
+          className="mb-6 w-full max-w-3xl text-lg font-light leading-relaxed text-blue-100 md:mb-8 md:text-xl"
         >
           <Copy
             path="hero.subtitle"
@@ -110,12 +112,14 @@ export const HeroSection = () => {
             className="w-full sm:w-auto"
           />
         </motion.div>
+        </div>
 
+        <div className="w-full shrink-0">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-20 grid w-full grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6"
+          className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4"
         >
           {Array.from({ length: pillCount }).map((_, idx) => {
             const href = fromHtml(servicePills?.[idx]?.href ?? "") || "#";
@@ -149,13 +153,14 @@ export const HeroSection = () => {
         </motion.div>
 
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/30 md:flex"
+          className="mt-4 hidden flex-col items-center gap-1.5 text-white/40 md:flex"
         >
-          <span className="text-[10px] uppercase tracking-widest">Scroll</span>
-          <div className="h-8 w-[1px] bg-gradient-to-b from-white/0 via-white/50 to-white/0" />
+          <span className="text-[10px] uppercase tracking-widest">SCROLL</span>
+          <div className="h-6 w-px bg-gradient-to-b from-white/0 via-white/50 to-white/0" />
         </motion.div>
+        </div>
       </div>
     </EditableHeroBanner>
   );

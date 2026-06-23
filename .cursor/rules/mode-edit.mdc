@@ -6,6 +6,8 @@ alwaysApply: false
 
 # Modo edição (`?mode=edit`) — guia para novos clientes
 
+> **Onde implementar:** toda lógica de edição em `@agencia/m2z-control` — ver `edition-in-m2z-control.mdc`. Este arquivo cobre armadilhas WYSIWYG no cliente.
+
 Lições consolidadas a partir do **online-sac** (rodada 3). Use este arquivo ao implementar ou revisar qualquer cliente M2Z.
 
 ## Princípio

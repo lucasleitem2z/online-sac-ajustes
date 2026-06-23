@@ -1,5 +1,6 @@
 import { getClientIntegrationsEnv } from "@/lib/env";
 import { getSanityClient, getSanityWriteClient } from "./client";
+import { revalidateSanityContent, sanityFetchTags } from "./revalidate";
 
 const SITE_PAGE_QUERY = `*[_type == "sitePage" && siteId == $siteId && slug == $slug][0]{
   snapshot,
@@ -53,10 +54,11 @@ export async function loadPublishedPageSnapshot<T>(
   if (!client) return null;
 
   const { siteId } = getClientIntegrationsEnv();
-  const row = await client.fetch<{ snapshot?: T } | null>(SITE_PAGE_QUERY, {
-    siteId,
-    slug,
-  });
+  const row = await client.fetch<{ snapshot?: T } | null>(
+    SITE_PAGE_QUERY,
+    { siteId, slug },
+    { next: { tags: sanityFetchTags(slug) } },
+  );
 
   return row?.snapshot ?? null;
 }
@@ -91,6 +93,8 @@ export async function publishPageSnapshot<T extends object>(
     if (isSanityPermissionError(error)) throw error;
     throw new Error(formatSanityError(error));
   }
+
+  revalidateSanityContent(slug);
 
   return { publishedAt, documentId: id };
 }

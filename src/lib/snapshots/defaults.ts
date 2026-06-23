@@ -18,6 +18,7 @@ import {
   DEFAULT_INTERNAL_HERO_BANNER,
   DEFAULT_LP_HERO_BANNER,
 } from "./hero-banner";
+import { CLIENT_LOGO_URLS } from "@/lib/constants/client-logos";
 
 function withSectionBackgrounds(
   slug: PageSlug,
@@ -71,6 +72,17 @@ const CONTACT_FORM_SNAPSHOT = {
 };
 
 const SITE_LAYOUT_DEFAULTS = deepToHtml({
+  logoDual: false,
+  logo: {
+    src: "/images/logo-online-sac.svg",
+    alt: "Online Sac",
+    width: 128,
+  },
+  logoScrolled: {
+    src: "/images/logo-online-sac.svg",
+    alt: "Online Sac",
+    width: 96,
+  },
   nav: [
     { name: "Quem Somos", href: "/quem-somos" },
     { name: "Diferenciais", href: "/diferenciais" },
@@ -236,6 +248,14 @@ const HOME_DEFAULTS = {
   },
   clients: {
     title: "Marcas que confiam na On Line SAC",
+    gallery: {
+      layout: "marquee-rows",
+      marqueeDuration: 60,
+      mosaicColumns: 6,
+      itemHeight: 80,
+      gap: 16,
+    },
+    logos: CLIENT_LOGO_URLS,
   },
   }),
   contactForm: CONTACT_FORM_SNAPSHOT,

@@ -1,0 +1,52 @@
+---
+description: Toda lógica de edição vive em @agencia/m2z-control (e API m2z-client-api) — nunca duplicar no cliente
+globs: clientes/**,shared/m2z-control/**,shared/templates/client-default/**
+alwaysApply: true
+---
+
+# Edição = m2z-control (regra de ouro)
+
+**Tudo que for modo edição, WYSIWYG ou comportamento de componente editável pertence ao pacote `@agencia/m2z-control` (e servidor em `@agencia/m2z-client-api`), não ao código do cliente.**
+
+## O que fica no cliente
+
+| Permitido | Exemplo |
+|-----------|---------|
+| Wrappers finos | `Btn`, `Copy`, `Img`, `PageSection` — só ligam snapshot + `m2z-control` |
+| Layout / marca | classes Tailwind, `LAYOUT`, cores, seções da página |
+| Snapshot / defaults | `defaults.ts`, paths no `PageContext` |
+| Config de deploy | `next.config.ts` (`remotePatterns`, rewrites) |
+
+## O que NÃO fica no cliente
+
+| Proibido | Onde implementar |
+|----------|------------------|
+| Upload / otimização de imagem | `m2z-control` (`createImageUploadHandler`, `normalizeMediaUrl`) + `m2z-client-api` (`/api/media/upload`, Sanity, WebP) |
+| Formulário editável | `EditableForm` em `m2z-control` |
+| Botão editável | `EditableButton` em `m2z-control` |
+| Texto / rich text | `EditableText`, `M2ZEditor` |
+| Hero / section / imagem | `EditableHeroBanner`, `EditableSection`, `EditableImage` |
+| Validação de form, máscara tel | `m2z-control` (`form-utils`, `phone-br`) |
+| Painéis flutuantes (picker, ⚙) | `m2z-control` + `createPortal` + `M2Z_Z_CLASS` |
+
+## Antes de criar arquivo no cliente
+
+1. **Existe algo em `shared/m2z-control`?** → estender lá, exportar no `index.ts`.
+2. **É servidor (upload, persistência)?** → `shared/m2z-client-api`, não rota Next duplicada em `clientes/*/api/media`.
+3. **Só falta wiring?** → wrapper de 10–30 linhas no cliente (`Img.tsx`, `ContactForm.tsx`).
+
+## Checklist ao revisar PR
+
+- [ ] Nenhum `lib/media/*`, `optimize-image`, `upload-handler` custom no cliente.
+- [ ] Imports de edição vêm de `@agencia/m2z-control` / `@agencia/m2z-dashboard`.
+- [ ] Bug de edição corrigido no pacote, não com patch local no `online-sac`.
+
+## Pacotes relacionados
+
+| Pacote | Papel |
+|--------|--------|
+| `@agencia/m2z-control` | Componentes e utilitários de edição (browser) |
+| `@agencia/m2z-dashboard` | Toolbar, login, publish, preview |
+| `@agencia/m2z-client-api` | API Express — media, auth, Mongo (servidor) |
+
+Dashboard = chrome do editor. **Comportamento editável do conteúdo do site = m2z-control.**

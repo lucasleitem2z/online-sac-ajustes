@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.pexels.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "placehold.co" },
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
       { protocol: "http", hostname: "localhost", pathname: "/uploads/**" },
       { protocol: "https", hostname: "catalisti.com.br" },
       ...(process.env.NEXT_PUBLIC_UPLOAD_HOST

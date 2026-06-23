@@ -1,8 +1,8 @@
 "use client";
 
 import { EditSafeAnchor, EditSafeLink } from "@/components/editor/EditSafeLink";
-import Image from "next/image";
 import { Facebook, Instagram, Linkedin, MapPin, Mail, Phone } from "lucide-react";
+import { BrandLogo } from "@/components/editor/BrandLogo";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { usePageContext } from "@/context/PageContext";
@@ -27,13 +27,7 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
           <div className="space-y-6">
             <EditSafeLink href="/" className="inline-block">
-              <Image
-                width={120}
-                height={40}
-                src="/images/logo-online-sac.svg"
-                alt="Online Sac"
-                className="mx-auto transition-all duration-300 ease-in-out w-28 md:w-32 invert brightness-0"
-              />
+              <BrandLogo imageClassName="invert brightness-0" />
             </EditSafeLink>
 
             <Copy

@@ -10,8 +10,9 @@ Trate este repositório como **entrega isolada** do cliente.
 
 ## Escopo
 
-- Altere **apenas** arquivos deste projeto.
-- **Não modifique** pacotes `@agencia/m2z-*` no monorepo sem pedido explícito — impacta CDN e todos os clientes.
+- Altere **apenas** arquivos deste projeto para **layout, conteúdo e wiring** (wrappers finos).
+- **Não implemente lógica de edição no cliente** — upload, forms editáveis, painéis, validação → `@agencia/m2z-control` + `@agencia/m2z-client-api`. Ver `edition-in-m2z-control.mdc`.
+- **Não modifique** pacotes `@agencia/m2z-*` no monorepo sem pedido explícito — exceto quando o bug é do pacote (corrija na fonte, não com patch local).
 - LP: seguir `.cursor/rules/client-default-lp.mdc`, `m2z-control.mdc` e `m2z-dashboard.mdc`.
 
 ## Monolito

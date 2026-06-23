@@ -1,9 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
 import { EditSafeAnchor, EditSafeLink } from "@/components/editor/EditSafeLink";
-import Image from "next/image";
 import { Menu, X, Phone } from "lucide-react";
 import { Btn } from "@/components/editor/Btn";
+import { HeaderBrandLogo } from "@/components/editor/HeaderBrandLogo";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { usePageContext } from "@/context/PageContext";
@@ -28,8 +28,8 @@ export const Header = () => {
   return (
     <header
       className={cn(
-        "fixed left-0 right-0 z-50 transition-all duration-300 border-b",
-        editChromeActive ? "top-12" : "top-0",
+        "fixed left-0 right-0 transition-all duration-300 border-b",
+        editChromeActive ? "top-12 z-[1100]" : "top-0 z-50",
         isSolid
           ? "bg-white py-2 border-gray-100 shadow-sm"
           : "bg-transparent py-5 border-transparent",
@@ -41,20 +41,7 @@ export const Header = () => {
           className="relative flex items-center z-50 shrink-0"
           onClick={() => setIsMobileOpen(false)}
         >
-          <div className="relative">
-            <Image
-              width={140}
-              height={45}
-              src="/images/logo-online-sac.svg"
-              alt="Online Sac"
-              className={cn(
-                "mx-auto transition-all duration-300 ease-in-out object-contain",
-                isSolid
-                  ? "w-20 md:w-24 invert-0 opacity-100"
-                  : "w-28 md:w-32 invert brightness-0",
-              )}
-            />
-          </div>
+          <HeaderBrandLogo isCompact={isSolid} />
         </EditSafeLink>
 
         <nav className="hidden xl:flex items-center justify-center flex-1 gap-4 2xl:gap-8 mx-4">

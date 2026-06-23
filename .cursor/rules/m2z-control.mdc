@@ -6,6 +6,8 @@ alwaysApply: false
 
 # @agencia/m2z-control — sites de cliente
 
+> **Regra de ouro:** toda lógica de edição vive em `@agencia/m2z-control` (ver `edition-in-m2z-control.mdc`). No cliente só wrappers (`Btn`, `Copy`, `Img`) e layout — **nunca** reimplementar upload, form, painéis ou validação localmente.
+
 Ao construir páginas do cliente com **`@agencia/m2z-control`**, siga o design system Apple (WYSIWYG).
 
 ## Princípio #1 — WYSIWYG (prioridade máxima)
@@ -43,7 +45,7 @@ Ao construir páginas do cliente com **`@agencia/m2z-control`**, siga o design s
 ## Imagens editáveis
 
 - **Toda** imagem usa `EditableImage`.
-- Upload via `createImageUploadHandler` (API `/api/media`).
+- Upload via `createImageUploadHandler` + `normalizeMediaUrl` (API `/api/media`, WebP + Sanity opcional).
 - Hero: chrome da imagem via `editChromeHost` + `M2Z_HERO_LAYER_CLASS`.
 
 ## Section backgrounds (`EditableSection`)
