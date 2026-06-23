@@ -83,6 +83,14 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
+      # outputFileTracingRoot (monorepo) faz o Vercel CLI procurar
+      # clientes/<slug>/clientes/<slug>/.next — espelhamos .next nesse path.
+      - name: Workaround path doubling (outputFileTracingRoot)
+        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+        run: |
+          mkdir -p "clientes/${{ env.M2Z_CLIENT_SLUG }}"
+          ln -sfn "../../.next" "clientes/${{ env.M2Z_CLIENT_SLUG }}/.next"
+
       # vercel build a partir da raiz do monorepo (--cwd) evita path duplicado
       # clientes/<slug>/clientes/<slug>/.next com outputFileTracingRoot.
       - name: Pull Vercel environment (preview)
