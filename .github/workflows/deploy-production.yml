@@ -68,9 +68,7 @@ jobs:
 
       - name: Build pacotes @agencia
         working-directory: m2z-core
-        run: |
-          pnpm --filter @agencia/m2z-control build
-          pnpm --filter @agencia/m2z-dashboard build
+        run: pnpm --filter "@agencia/*" build
 
       - name: Build site (Next.js)
         working-directory: m2z-core
