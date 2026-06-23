@@ -1,0 +1,54 @@
+# Bloqueia PRs fora do fluxo homolog → produção.
+# feat/* → homolog | homolog → master/main
+name: PR gate
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate-target-branch:
+    name: validate-target-branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce M2Z branch flow
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+
+          homolog_targets="homolog"
+          production_targets="master main"
+
+          is_production=false
+          is_homolog=false
+
+          case "$BASE" in
+            homolog) is_homolog=true ;;
+            master|main) is_production=true ;;
+          esac
+
+          if [ "$is_homolog" = true ]; then
+            if [ "$HEAD" = "homolog" ] || [ "$HEAD" = "master" ] || [ "$HEAD" = "main" ]; then
+              echo "::error::PR para homolog deve vir de branch de feature (feat/*), não de $HEAD."
+              exit 1
+            fi
+            echo "OK: $HEAD → homolog"
+            exit 0
+          fi
+
+          if [ "$is_production" = true ]; then
+            if [ "$HEAD" != "homolog" ]; then
+              echo "::error::PR para produção ($BASE) só pode vir da branch homolog. Abra PR de homolog → $BASE após validação em homologação."
+              exit 1
+            fi
+            echo "OK: homolog → $BASE"
+            exit 0
+          fi
+
+          echo "::warning::Base $BASE fora do fluxo padrão (homolog/master). Revise manualmente."
