@@ -1,4 +1,13 @@
 {
+  "version": 2,
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "github": {
+    "enabled": true,
+    "silent": false
+  },
+  "ignoreCommand": "echo 'CI build only: skip Vercel Git build' && exit 0",
   "rewrites": [
     {
       "source": "/atendimento-ao-consumidor/:path*",

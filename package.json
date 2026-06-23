@@ -2,9 +2,10 @@
   "name": "@cliente/online-sac",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@9.15.9",
   "description": "On Line SAC — site + dashboard + API (monolito M2Z)",
   "scripts": {
-    "predev": "pnpm --filter @agencia/m2z-control build && pnpm --filter @agencia/m2z-dashboard build",
+    "predev": "node scripts/predev-agencia.mjs",
     "dev": "concurrently -n api,web -c blue,green \"pnpm dev:api\" \"pnpm dev:web\"",
     "dev:web": "next dev -p 3000",
     "dev:api": "tsx watch server/index.ts",
