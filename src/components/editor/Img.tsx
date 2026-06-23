@@ -1,7 +1,6 @@
 "use client";
 
-import { EditableImage, createImageUploadHandler } from "@agencia/m2z-control";
-import { getStoredToken, useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZControl, useM2ZDashboard, useM2ZEditMode } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getAtPathSimple } from "@/lib/snapshots/path";
 import { m2zConfig } from "@/lib/m2z-config";
@@ -30,6 +29,8 @@ export function Img({
   height,
   fallback = "",
 }: ImgProps) {
+  const { EditableImage, createImageUploadHandler } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
   const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();
   const raw = ctx ? getAtPathSimple(ctx.state, path) || fallback : fallback;

@@ -1,14 +1,14 @@
 "use client";
 
-import { isCdnEnabled } from "@agencia/m2z-runtime";
-import { M2ZProvider } from "@agencia/m2z-dashboard";
 import { m2zConfig } from "@/lib/m2z-config";
+import { M2ZModulesProvider, useM2ZDashboard } from "@/lib/m2z";
 import { Suspense, type ReactNode } from "react";
 import { TrackingProvider } from "ninetwo-user-tracking";
 import RDStationScript from "@/lib/RDStationScript";
 import { RDStationInterceptor } from "@/components/shared/RDStationInterceptor";
 
-export function AppProviders({ children }: { children: ReactNode }) {
+function M2ZProviderShell({ children }: { children: ReactNode }) {
+  const { M2ZProvider } = useM2ZDashboard();
   return (
     <M2ZProvider config={m2zConfig}>
       <Suspense fallback={null}>
@@ -19,5 +19,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
         </TrackingProvider>
       </Suspense>
     </M2ZProvider>
+  );
+}
+
+export function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <M2ZModulesProvider>
+      <M2ZProviderShell>{children}</M2ZProviderShell>
+    </M2ZModulesProvider>
   );
 }

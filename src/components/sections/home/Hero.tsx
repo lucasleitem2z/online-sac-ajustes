@@ -5,19 +5,19 @@ import { Btn } from "@/components/editor/Btn";
 import { EditSafeLink } from "@/components/editor/EditSafeLink";
 import { LucideIcon } from "@/components/editor/LucideIcon";
 import { ArrowRight, MessageSquare } from "lucide-react";
-import { EditableHeroBanner } from "@agencia/m2z-control";
 import { Copy } from "@/components/editor/Copy";
 import { useHeroBanner } from "@/components/editor/useHeroBanner";
 import { usePageContextOptional } from "@/context/PageContext";
 import { fromHtml } from "@/lib/html";
 import { cn } from "@/lib/utils";
-import { useEditMode } from "@agencia/m2z-dashboard";
+import { useEditMode, useM2ZControl } from "@/lib/m2z";
 import { DEFAULT_HOME_HERO_BANNER } from "@/lib/snapshots/hero-banner";
 
 const SERVICE_PILL_ICON_FALLBACKS = ["MessageSquare", "RotateCcw", "Truck"];
 const SERVICE_PILL_COUNT = 3;
 
 export const HeroSection = () => {
+  const { EditableHeroBanner } = useM2ZControl();
   const { bannerProps } = useHeroBanner(DEFAULT_HOME_HERO_BANNER);
   const { isEditUrlActive, isEditorSession } = useEditMode();
   const editChromeActive = isEditUrlActive && isEditorSession;

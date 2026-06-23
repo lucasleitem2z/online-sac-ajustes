@@ -1,13 +1,10 @@
 {
   "version": 2,
   "framework": "nextjs",
-  "installCommand": "echo \"deps já instalados no monorepo (CI)\"",
-  "buildCommand": "echo \"Next.js já buildado no CI (monorepo)\"",
   "github": {
     "enabled": true,
     "silent": false
   },
-  "ignoreCommand": "echo 'CI build only: skip Vercel Git build' && exit 0",
   "rewrites": [
     {
       "source": "/atendimento-ao-consumidor/:path*",

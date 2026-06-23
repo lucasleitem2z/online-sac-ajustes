@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZEditMode } from "@/lib/m2z";
 import { cn } from "@/lib/cn";
 
 type EditSafeLinkProps = ComponentProps<typeof Link>;

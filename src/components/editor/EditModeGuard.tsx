@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useEditMode, useM2ZAuth } from "@agencia/m2z-dashboard";
+import { useEditMode, useM2ZAuth } from "@/lib/m2z";
 
 /**
  * Redireciona para login quando ?mode=edit sem sessão autenticada.

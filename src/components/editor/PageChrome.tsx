@@ -2,15 +2,16 @@
 
 import { useEffect } from "react";
 import {
-  SiteEditorToolbar,
-  SiteSettingsPanel,
+  DEFAULT_PROJECT_COLOR_PALETTE,
   useEditMode,
-} from "@agencia/m2z-dashboard";
+  useM2ZDashboard,
+} from "@/lib/m2z";
 import { usePageContext } from "@/context/PageContext";
 import { PAGE_TITLES } from "@/lib/snapshots/defaults";
-import { DEFAULT_PROJECT_COLOR_PALETTE } from "@agencia/m2z-dashboard";
 
 export function PageChrome() {
+  const dash = useM2ZDashboard();
+  const { SiteEditorToolbar, SiteSettingsPanel } = dash;
   const { isEditUrlActive, isEditorSession, isEditEnabled } = useEditMode();
   const {
     slug,

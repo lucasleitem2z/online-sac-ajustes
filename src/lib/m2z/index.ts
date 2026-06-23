@@ -1,0 +1,16 @@
+"use client";
+
+export {
+  M2ZModulesProvider,
+  useM2ZControl,
+  useM2ZDashboard,
+  useM2ZEditMode,
+  useEditMode,
+  useM2ZAuth,
+  useSiteSnapshotHistory,
+} from "./modules";
+
+export { useM2ZDashboardApp } from "./dashboard-app";
+export type { M2ZDashboardAppModule } from "./dashboard-app";
+
+export { DEFAULT_PROJECT_COLOR_PALETTE } from "@agencia/m2z-dashboard";

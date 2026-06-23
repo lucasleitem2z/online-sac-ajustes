@@ -37,12 +37,30 @@ export default async function SiteLayout({
 }: {
   children: React.ReactNode;
 }) {
-  if (!process.env.NEXT_PUBLIC_M2Z_CDN_BASE?.trim()) {
+  const cdnBase = process.env.NEXT_PUBLIC_M2Z_CDN_BASE?.trim().replace(/\/$/, "");
+  const cdnVersion =
+    process.env.NEXT_PUBLIC_M2Z_CDN_VERSION?.trim() || "latest";
+
+  if (!cdnBase) {
     await import("../m2z-local-styles");
   }
 
   return (
     <html lang="pt-BR" className={outfit.variable}>
+      <head>
+        {cdnBase ? (
+          <>
+            <link
+              rel="stylesheet"
+              href={`${cdnBase}/m2z-control/${cdnVersion}/styles.css`}
+            />
+            <link
+              rel="stylesheet"
+              href={`${cdnBase}/m2z-dashboard/${cdnVersion}/styles.css`}
+            />
+          </>
+        ) : null}
+      </head>
       <body className={cn("min-h-screen bg-background font-sans antialiased")}>
         <AppProviders>
           <SiteLayoutShell>{children}</SiteLayoutShell>

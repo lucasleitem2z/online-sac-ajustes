@@ -4,8 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { LucideIcon as LucideIconType } from "lucide-react";
 import { Clock } from "lucide-react";
-import { ColorPickerField, M2Z_Z_CLASS } from "@agencia/m2z-control";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getAtPathSimple } from "@/lib/snapshots/path";
 import { LUCIDE_ICON_OPTIONS, resolveLucideIcon } from "@/lib/lucide-icon-options";
@@ -34,6 +33,7 @@ export function LucideIcon({
   iconClassName,
   defaultIcon = Clock,
 }: LucideIconProps) {
+  const { ColorPickerField, M2Z_Z_CLASS } = useM2ZControl();
   const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();
   const isEdit = mode === "edit";

@@ -23,9 +23,16 @@ O `fix` copia `.github/` do template, cria branch `homolog`, protege branches, c
 ## Arquivos obrigatórios neste repo
 
 - `.github/workflows/pr-gate.yml`
+- `.github/workflows/ci.yml` — build via monorepo `m2z-core` (não na Vercel)
+- `.github/workflows/deploy-homolog.yml` / `deploy-production.yml`
 - `.github/pull_request_template.md`
+- `vercel.json` com `ignoreCommand` (Vercel não executa `npm install`)
 
-**Não edite manualmente** — fonte em `m2z-core/shared/templates/client-default/.github/`.
+**Não edite manualmente** — fonte em `m2z-core/shared/templates/client-default/`.
+
+## Erro `workspace:*` na Vercel
+
+Normal se a Vercel buildar direto. O CI no GitHub monta o monorepo e faz o build; a Vercel só recebe `--prebuilt`. Verifique secrets `M2Z_CORE_CHECKOUT_TOKEN` + workflows acima.
 
 ## URLs de homologação
 

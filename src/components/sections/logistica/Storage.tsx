@@ -6,7 +6,7 @@ import { Copy } from "@/components/editor/Copy";
 import { LucideIcon } from "@/components/editor/LucideIcon";
 import { PageSection } from "@/components/editor/PageSection";
 import { Img } from "@/components/editor/Img";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZEditMode } from "@/lib/m2z";
 import { LOGISTICA_CONTENT } from "@/data/logistica-content";
 
 const { storage } = LOGISTICA_CONTENT;

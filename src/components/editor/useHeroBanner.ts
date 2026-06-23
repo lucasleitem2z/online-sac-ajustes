@@ -1,12 +1,8 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import {
-  createImageUploadHandler,
-  type HeroContentAlign,
-  type HeroOverlayVariant,
-} from "@agencia/m2z-control";
-import { getStoredToken, useM2ZEditMode } from "@agencia/m2z-dashboard";
+import type { HeroContentAlign, HeroOverlayVariant } from "@agencia/m2z-control";
+import { useM2ZControl, useM2ZDashboard, useM2ZEditMode } from "@/lib/m2z";
 import { usePageContext } from "@/context/PageContext";
 import {
   mergeHeroBanner,
@@ -16,6 +12,8 @@ import { m2zConfig } from "@/lib/m2z-config";
 import { unwrapUrl } from "@/lib/html";
 
 export function useHeroBanner(defaults: HeroBannerConfig) {
+  const { createImageUploadHandler } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
   const mode = useM2ZEditMode();
   const { state, update } = usePageContext();
 
@@ -32,11 +30,15 @@ export function useHeroBanner(defaults: HeroBannerConfig) {
     [state.hero, update],
   );
 
-  const uploadHandler = createImageUploadHandler({
-    apiBaseUrl: m2zConfig.baseUrl,
-    siteId: m2zConfig.siteId,
-    getToken: getStoredToken,
-  });
+  const uploadHandler = useMemo(
+    () =>
+      createImageUploadHandler({
+        apiBaseUrl: m2zConfig.baseUrl,
+        siteId: m2zConfig.siteId,
+        getToken: getStoredToken,
+      }),
+    [createImageUploadHandler, getStoredToken],
+  );
 
   const onBackgroundChange = useCallback(
     async (url: string) => {

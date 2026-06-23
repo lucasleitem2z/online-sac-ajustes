@@ -1,18 +1,15 @@
 import type { NextConfig } from "next";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const monorepoRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../..",
-);
+const cdnEnabled = Boolean(process.env.NEXT_PUBLIC_M2Z_CDN_BASE?.trim());
 
 const nextConfig: NextConfig = {
-  transpilePackages: [
-    "@agencia/m2z-control",
-    "@agencia/m2z-dashboard",
-    "@agencia/m2z-runtime",
-  ],
+  transpilePackages: cdnEnabled
+    ? ["@agencia/m2z-runtime"]
+    : [
+        "@agencia/m2z-control",
+        "@agencia/m2z-dashboard",
+        "@agencia/m2z-runtime",
+      ],
   async rewrites() {
     const apiOrigin =
       process.env.M2Z_API_ORIGIN ??
@@ -20,7 +17,6 @@ const nextConfig: NextConfig = {
       "http://localhost:5000";
     const origin = apiOrigin.replace(/\/$/, "");
     return {
-      // Rotas Next em app/api/content/* têm prioridade (filesystem)
       fallback: [
         {
           source: "/api/:path*",
@@ -33,9 +29,6 @@ const nextConfig: NextConfig = {
       ],
     };
   },
-  ...(process.env.NODE_ENV === "production"
-    ? { outputFileTracingRoot: monorepoRoot }
-    : {}),
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.pexels.com" },

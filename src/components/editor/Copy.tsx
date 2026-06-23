@@ -1,7 +1,6 @@
 "use client";
 
-import { EditableText } from "@agencia/m2z-control";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getAtPathSimple } from "@/lib/snapshots/path";
 import { cn } from "@/lib/cn";
@@ -16,6 +15,7 @@ interface CopyProps {
 
 /** Texto editável por path no snapshot da página. */
 export function Copy({ path, className, viewClassName, fallback = "" }: CopyProps) {
+  const { EditableText } = useM2ZControl();
   const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();
 

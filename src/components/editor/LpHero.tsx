@@ -4,13 +4,12 @@ import Image from "next/image";
 import { EditSafeLink } from "@/components/editor/EditSafeLink";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, type LucideIcon } from "lucide-react";
-import { EditableHeroBanner } from "@agencia/m2z-control";
 import { Btn } from "@/components/editor/Btn";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { useHeroBanner } from "@/components/editor/useHeroBanner";
 import { DEFAULT_LP_HERO_BANNER } from "@/lib/snapshots/hero-banner";
-import { useEditMode } from "@agencia/m2z-dashboard";
+import { useEditMode, useM2ZControl } from "@/lib/m2z";
 
 export interface LpHeroProps {
   badgeFallback: string;
@@ -34,6 +33,7 @@ export function LpHero({
   trackingEvent = "clique_hero_lp",
   trackingCategory = "LP",
 }: LpHeroProps) {
+  const { EditableHeroBanner } = useM2ZControl();
   const { bannerProps } = useHeroBanner(DEFAULT_LP_HERO_BANNER);
   const { isEditUrlActive, isEditorSession } = useEditMode();
   const editChromeActive = isEditUrlActive && isEditorSession;

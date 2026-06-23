@@ -7,7 +7,7 @@ import { HeaderBrandLogo } from "@/components/editor/HeaderBrandLogo";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { usePageContext } from "@/context/PageContext";
-import { useEditMode } from "@agencia/m2z-dashboard";
+import { useEditMode } from "@/lib/m2z";
 
 export const Header = () => {
   const { state } = usePageContext();

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZEditMode } from "@/lib/m2z";
 import { Copy } from "@/components/editor/Copy";
 import { Img } from "@/components/editor/Img";
 import { cn } from "@/lib/utils";

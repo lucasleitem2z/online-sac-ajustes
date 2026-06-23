@@ -1,7 +1,4 @@
-import {
-  createDefaultSectionBackground,
-  type SectionBackgroundConfig,
-} from "@agencia/m2z-control";
+import type { SectionBackgroundConfig } from "@agencia/m2z-control";
 import type { PageSlug } from "@/lib/snapshots/defaults";
 
 export const SECTION_BG = {
@@ -11,7 +8,20 @@ export const SECTION_BG = {
 } as const;
 
 function solid(color: string): SectionBackgroundConfig {
-  return createDefaultSectionBackground({ kind: "solid", color });
+  return {
+    kind: "solid",
+    color,
+    color2: "#e8e8ed",
+    gradientDirection: "to-bottom",
+    imageUrl: "",
+    imageParallax: false,
+    iconId: "diamond",
+    iconGlyph: "◆",
+    iconCount: 24,
+    iconOpacity: 0.12,
+    iconColor: "#1d1d1f",
+    iconEffect: "scroll",
+  };
 }
 
 export const HOME_SECTION_BACKGROUNDS: Record<string, SectionBackgroundConfig> = {

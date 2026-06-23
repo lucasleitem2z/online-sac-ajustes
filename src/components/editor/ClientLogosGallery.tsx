@@ -1,14 +1,8 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import {
-  EditableImageGallery,
-  DEFAULT_IMAGE_GALLERY_CONFIG,
-  createImageUploadHandler,
-  type ImageGalleryConfig,
-  type ImageGalleryItem,
-} from "@agencia/m2z-control";
-import { getStoredToken, useEditMode } from "@agencia/m2z-dashboard";
+import type { ImageGalleryConfig, ImageGalleryItem } from "@agencia/m2z-control";
+import { useEditMode, useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { CLIENT_LOGOS, CLIENT_LOGO_URLS } from "@/lib/constants/client-logos";
 import { unwrapUrl } from "@/lib/html";
@@ -37,13 +31,19 @@ function buildLogoItems(stored?: string[]): ImageGalleryItem[] {
 }
 
 export function ClientLogosGallery() {
+  const {
+    EditableImageGallery,
+    DEFAULT_IMAGE_GALLERY_CONFIG,
+    createImageUploadHandler,
+  } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
   const { mode } = useEditMode();
   const ctx = usePageContextOptional();
   const clients = (ctx?.state?.clients ?? {}) as ClientsSnapshot;
 
   const galleryConfig = useMemo(
     () => ({ ...DEFAULT_IMAGE_GALLERY_CONFIG, ...clients.gallery }),
-    [clients.gallery],
+    [DEFAULT_IMAGE_GALLERY_CONFIG, clients.gallery],
   );
 
   const items = useMemo(() => buildLogoItems(clients.logos), [clients.logos]);
@@ -80,7 +80,7 @@ export function ClientLogosGallery() {
         siteId: m2zConfig.siteId,
         getToken: getStoredToken,
       }),
-    [],
+    [createImageUploadHandler, getStoredToken],
   );
 
   const onRestoreDefaults = useCallback(() => {
@@ -93,7 +93,7 @@ export function ClientLogosGallery() {
         gallery: { ...DEFAULT_IMAGE_GALLERY_CONFIG },
       },
     });
-  }, [ctx]);
+  }, [DEFAULT_IMAGE_GALLERY_CONFIG, ctx]);
 
   return (
     <EditableImageGallery

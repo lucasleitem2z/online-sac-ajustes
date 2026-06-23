@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  EditableSection,
-  createDefaultSectionBackground,
-  createImageUploadHandler,
-  type SectionBackgroundConfig,
-} from "@agencia/m2z-control";
-import { getStoredToken, useM2ZEditMode } from "@agencia/m2z-dashboard";
+import type { SectionBackgroundConfig } from "@agencia/m2z-control";
+import { useM2ZControl, useM2ZDashboard, useM2ZEditMode } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getSectionBackgroundsForSlug } from "@/lib/section-backgrounds";
 import { m2zConfig } from "@/lib/m2z-config";
@@ -29,6 +24,12 @@ export function PageSection({
   contentClassName,
   minHeight,
 }: PageSectionProps) {
+  const {
+    EditableSection,
+    createDefaultSectionBackground,
+    createImageUploadHandler,
+  } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
   const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();
 

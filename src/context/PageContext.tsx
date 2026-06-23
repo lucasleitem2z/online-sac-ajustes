@@ -9,14 +9,13 @@ import {
   type ReactNode,
 } from "react";
 import {
-  applyProjectColorPalette,
   DEFAULT_PROJECT_COLOR_PALETTE,
-  getStoredToken,
+  useM2ZDashboard,
   useSiteSnapshotHistory,
-  type ProjectColorPalette,
-} from "@agencia/m2z-dashboard";
+} from "@/lib/m2z";
 import type { SectionBackgroundConfig, EditableButtonData } from "@agencia/m2z-control";
-import { createDefaultSectionBackground } from "@agencia/m2z-control";
+import type { ProjectColorPalette } from "@agencia/m2z-dashboard";
+import { useM2ZControl } from "@/lib/m2z";
 import { publishPage } from "@/lib/content/page-store";
 import {
   createDefaultSnapshot,
@@ -63,6 +62,10 @@ export function PageProvider({
   children: ReactNode;
   initialPublished?: PageSnapshot | null;
 }) {
+  const dashboard = useM2ZDashboard();
+  const control = useM2ZControl();
+  const { createDefaultSectionBackground } = control;
+
   const baseline = useMemo(() => {
     const defaults = {
       ...createDefaultSnapshot(slug),
@@ -108,10 +111,10 @@ export function PageProvider({
   const updatePalette = useCallback((patch: Partial<ProjectColorPalette>) => {
     setState((prev) => {
       const theme = { ...DEFAULT_THEME, ...prev.theme, ...patch };
-      applyProjectColorPalette(theme);
+      dashboard.applyProjectColorPalette(theme);
       return { ...prev, theme };
     });
-  }, []);
+  }, [dashboard]);
 
   const patchSectionBackground = useCallback(
     (sectionId: string, patch: Partial<SectionBackgroundConfig>) => {
@@ -133,7 +136,7 @@ export function PageProvider({
         };
       });
     },
-    [slug],
+    [slug, createDefaultSectionBackground],
   );
 
   const patchButton = useCallback((path: string, patch: Partial<EditableButtonData>) => {
@@ -144,7 +147,7 @@ export function PageProvider({
     setIsPublishing(true);
     setPublishError(null);
     try {
-      const token = getStoredToken();
+      const token = dashboard.getStoredToken();
       if (!token) throw new Error("Sessão expirada. Faça login novamente.");
 
       const result = await fetch(`/api/content/${slug}`, {
@@ -170,7 +173,7 @@ export function PageProvider({
     } finally {
       setIsPublishing(false);
     }
-  }, [slug, state]);
+  }, [slug, state, dashboard]);
 
   const value = useMemo(
     () => ({

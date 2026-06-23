@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { EditableHeroBanner } from "@agencia/m2z-control";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { useHeroBanner } from "@/components/editor/useHeroBanner";
 import { DEFAULT_INTERNAL_HERO_BANNER } from "@/lib/snapshots/hero-banner";
+import { useM2ZControl } from "@/lib/m2z";
 
 interface EditableInternalHeroProps {
   titlePath: string;
@@ -18,6 +18,7 @@ export function EditableInternalHero({
   subtitlePath,
   className,
 }: EditableInternalHeroProps) {
+  const { EditableHeroBanner } = useM2ZControl();
   const { bannerProps } = useHeroBanner(DEFAULT_INTERNAL_HERO_BANNER);
 
   return (

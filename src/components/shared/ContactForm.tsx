@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { EditableForm, type FormConfig, type FormField, type FormValues } from "@agencia/m2z-control";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import type { FormConfig, FormField, FormValues } from "@agencia/m2z-control";
+import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
 import { Btn } from "@/components/editor/Btn";
 import { usePageContextOptional } from "@/context/PageContext";
 import { Button } from "@/components/ui/Button";
@@ -49,6 +49,7 @@ export const ContactForm = ({
   btnTextPath,
   btnText = "SOLICITAR PROPOSTA",
 }: ContactFormProps) => {
+  const { EditableForm } = useM2ZControl();
   const router = useRouter();
   const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();

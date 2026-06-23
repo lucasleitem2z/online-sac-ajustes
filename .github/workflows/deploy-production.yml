@@ -10,8 +10,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  M2Z_CORE_REF: master
-  M2Z_CLIENT_SLUG: ${{ github.event.repository.name }}
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
@@ -26,11 +24,9 @@ jobs:
     steps:
       - name: Checar secrets obrigatórios
         env:
-          M2Z_CORE_CHECKOUT_TOKEN: ${{ secrets.M2Z_CORE_CHECKOUT_TOKEN }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           missing=""
-          [ -z "${M2Z_CORE_CHECKOUT_TOKEN}" ] && missing="${missing} M2Z_CORE_CHECKOUT_TOKEN"
           [ -z "${VERCEL_ORG_ID}" ] && missing="${missing} VERCEL_ORG_ID"
           [ -z "${VERCEL_PROJECT_ID}" ] && missing="${missing} VERCEL_PROJECT_ID"
           [ -z "${VERCEL_TOKEN}" ] && missing="${missing} VERCEL_TOKEN"
@@ -39,18 +35,7 @@ jobs:
             exit 1
           fi
 
-      - name: Checkout m2z-core (monorepo base)
-        uses: actions/checkout@v4
-        with:
-          repository: M2Z-Clientes/m2z-core
-          ref: ${{ env.M2Z_CORE_REF }}
-          path: m2z-core
-          token: ${{ secrets.M2Z_CORE_CHECKOUT_TOKEN }}
-
-      - name: Overlay repo do cliente (master)
-        uses: actions/checkout@v4
-        with:
-          path: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+      - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
         with:
@@ -60,59 +45,29 @@ jobs:
         with:
           node-version: "22"
           cache: pnpm
-          cache-dependency-path: m2z-core/pnpm-lock.yaml
 
-      - name: Install (monorepo)
-        working-directory: m2z-core
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Build pacotes @agencia (frontend)
-        working-directory: m2z-core
-        run: |
-          pnpm --filter @agencia/m2z-control build
-          pnpm --filter @agencia/m2z-dashboard build
-          pnpm --filter @agencia/m2z-runtime build
-
-      - name: Build site (Next.js)
-        working-directory: m2z-core
-        env:
-          NEXT_TELEMETRY_DISABLED: 1
-        run: pnpm --filter @cliente/${{ env.M2Z_CLIENT_SLUG }} build
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Workaround path doubling (outputFileTracingRoot)
-        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
-        run: |
-          mkdir -p "clientes/${{ env.M2Z_CLIENT_SLUG }}"
-          ln -sfn "../../.next" "clientes/${{ env.M2Z_CLIENT_SLUG }}/.next"
-
       - name: Pull Vercel environment (production)
-        working-directory: m2z-core
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          vercel pull --yes --environment=production \
-            --cwd "clientes/${{ env.M2Z_CLIENT_SLUG }}" \
-            --token="${VERCEL_TOKEN}"
+        run: vercel pull --yes --environment=production --token="${VERCEL_TOKEN}"
 
-      - name: Package Vercel prebuilt (sem reinstalar deps)
-        working-directory: m2z-core
+      - name: Build (Vercel prebuilt)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           NEXT_TELEMETRY_DISABLED: 1
-        run: |
-          vercel build --prod \
-            --cwd "clientes/${{ env.M2Z_CLIENT_SLUG }}" \
-            --token="${VERCEL_TOKEN}"
+          NEXT_PUBLIC_M2Z_CDN_BASE: ${{ vars.NEXT_PUBLIC_M2Z_CDN_BASE }}
+          NEXT_PUBLIC_M2Z_CDN_VERSION: ${{ vars.NEXT_PUBLIC_M2Z_CDN_VERSION || 'latest' }}
+        run: vercel build --prod --token="${VERCEL_TOKEN}"
 
       - name: Deploy prebuilt to Vercel (production)
-        working-directory: m2z-core
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          url=$(vercel deploy --prebuilt --prod \
-            --cwd "clientes/${{ env.M2Z_CLIENT_SLUG }}" \
-            --token="${VERCEL_TOKEN}")
+          url=$(vercel deploy --prebuilt --prod --token="${VERCEL_TOKEN}")
           echo "Production URL: $url"

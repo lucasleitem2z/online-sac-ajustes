@@ -1,12 +1,8 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import {
-  EditableBrandLogo,
-  createImageUploadHandler,
-  type BrandLogoConfig,
-} from "@agencia/m2z-control";
-import { getStoredToken, useEditMode } from "@agencia/m2z-dashboard";
+import type { BrandLogoConfig } from "@agencia/m2z-control";
+import { useEditMode, useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContext } from "@/context/PageContext";
 import { fromHtml, unwrapUrl } from "@/lib/html";
 import { m2zConfig } from "@/lib/m2z-config";
@@ -43,6 +39,8 @@ type BrandLogoProps = {
 };
 
 export function BrandLogo({ className, imageClassName }: BrandLogoProps) {
+  const { EditableBrandLogo, createImageUploadHandler } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
   const { mode } = useEditMode();
   const { state, update } = usePageContext();
   const dualLogo = parseBooleanFlag(state.logoDual);
@@ -76,7 +74,7 @@ export function BrandLogo({ className, imageClassName }: BrandLogoProps) {
         siteId: m2zConfig.siteId,
         getToken: getStoredToken,
       }),
-    [],
+    [createImageUploadHandler, getStoredToken],
   );
 
   return (

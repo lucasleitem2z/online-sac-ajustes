@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion, HTMLMotionProps } from "framer-motion";
-import { useM2ZEditMode } from "@agencia/m2z-dashboard";
+import { useM2ZEditMode } from "@/lib/m2z";
 import { cn } from "@/lib/utils";
 
 const MotionLink = motion.create(Link);
