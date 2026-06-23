@@ -59,8 +59,17 @@ export function M2ZModulesProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  if (error) throw error;
-  if (!mods) return null;
+  if (error) {
+    console.error("[M2Z] Falha ao carregar módulos:", error);
+    throw error;
+  }
+  if (!mods) {
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center text-muted-foreground">
+        Carregando…
+      </div>
+    );
+  }
 
   return (
     <M2ZModulesContext.Provider value={mods}>{children}</M2ZModulesContext.Provider>

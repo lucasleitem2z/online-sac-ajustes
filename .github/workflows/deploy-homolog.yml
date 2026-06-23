@@ -59,8 +59,9 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           NEXT_TELEMETRY_DISABLED: 1
-          NEXT_PUBLIC_M2Z_CDN_BASE: ${{ vars.NEXT_PUBLIC_M2Z_CDN_BASE }}
-          NEXT_PUBLIC_M2Z_CDN_VERSION: ${{ vars.NEXT_PUBLIC_M2Z_CDN_VERSION || 'latest' }}
+          # CDN desligado até shared React com Next (ver docs/cdn-architecture.md)
+          NEXT_PUBLIC_M2Z_CDN_BASE: ${{ vars.NEXT_PUBLIC_M2Z_CDN_BASE || '' }}
+          NEXT_PUBLIC_M2Z_CDN_VERSION: ${{ vars.NEXT_PUBLIC_M2Z_CDN_VERSION || '' }}
         run: vercel build --token="${VERCEL_TOKEN}"
 
       - name: Deploy prebuilt to Vercel (homolog)
