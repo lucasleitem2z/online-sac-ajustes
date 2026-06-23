@@ -8,6 +8,7 @@ on:
     branches: [homolog, master, main]
   push:
     branches: [homolog, master, main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -23,6 +24,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checar secrets obrigatórios
+        env:
+          M2Z_CORE_CHECKOUT_TOKEN: ${{ secrets.M2Z_CORE_CHECKOUT_TOKEN }}
+        run: |
+          if [ -z "${M2Z_CORE_CHECKOUT_TOKEN}" ]; then
+            echo "::error::Secret M2Z_CORE_CHECKOUT_TOKEN ausente."
+            echo "Repo → Settings → Secrets → Actions (PAT com leitura em M2Z-Clientes/m2z-core)."
+            exit 1
+          fi
+
       - name: Checkout m2z-core (monorepo base)
         uses: actions/checkout@v4
         with:
