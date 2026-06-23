@@ -15,3 +15,4 @@ pnpm sync:cursor-rules --target <caminho-deste-projeto>
 | `client-scope.mdc` | Escopo monolito |
 | `mode-edit.mdc` | Modo edição — WYSIWYG, botões, ícones, links |
 | `edition-in-m2z-control.mdc` | Edição = pacote m2z-control (não duplicar no cliente) |
+| `homolog-pipeline.mdc` | Deploy homolog → produção (GitHub + Vercel) |

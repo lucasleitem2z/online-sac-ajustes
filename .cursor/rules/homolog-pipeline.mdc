@@ -1,0 +1,37 @@
+---
+description: Pipeline homolog → produção — validar e corrigir GitHub + Vercel automaticamente
+globs: .github/**,vercel.json,next.config.ts
+alwaysApply: false
+---
+
+# Pipeline homolog (cliente)
+
+Este repo deve seguir **feat/* → homolog → master/main** com deploy em `hmg-*`.
+
+## Se o pipeline estiver ausente ou incompleto
+
+No monorepo **m2z-core** (não só neste repo), o agente deve **executar** (não só documentar):
+
+```bash
+cd <m2z-core>
+pnpm homolog:check -- --slug <slug-do-cliente> --vercel-project <nome-vercel> [--custom-domain dominio.com.br]
+pnpm homolog:fix  -- --slug <slug> --vercel-project <nome-vercel> [--custom-domain dominio.com.br]
+```
+
+O `fix` copia `.github/` do template, cria branch `homolog`, protege branches, configura domínios Vercel e commita `.github/` neste repo.
+
+## Arquivos obrigatórios neste repo
+
+- `.github/workflows/pr-gate.yml`
+- `.github/pull_request_template.md`
+
+**Não edite manualmente** — fonte em `m2z-core/shared/templates/client-default/.github/`.
+
+## URLs de homologação
+
+| Tipo | Padrão |
+|------|--------|
+| Vercel | `https://hmg-{projeto-vercel}.vercel.app` |
+| Domínio cliente | `https://hmg.{dominio-apex}` |
+
+Doc completa: `m2z-core/docs/vercel-homolog-pipeline.md`.
