@@ -39,6 +39,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# uploads locais (fallback quando MEDIA_STORAGE=disk ou sem Sanity)
+/public/uploads/
+
 # vercel
 .vercel
 

@@ -1,0 +1,202 @@
+---
+description: Modo edição (?mode=edit) — armadilhas WYSIWYG, navegação, botões, ícones e z-index (todos os clientes)
+globs: clientes/**/src/**,shared/templates/client-default/**
+alwaysApply: false
+---
+
+# Modo edição (`?mode=edit`) — guia para novos clientes
+
+> **Onde implementar:** toda lógica de edição em `@agencia/m2z-control` — ver `edition-in-m2z-control.mdc`. Este arquivo cobre armadilhas WYSIWYG no cliente.
+
+Lições consolidadas a partir do **online-sac** (rodada 3). Use este arquivo ao implementar ou revisar qualquer cliente M2Z.
+
+## Princípio
+
+**View mode e edit mode devem ser visualmente idênticos** (WYSIWYG). O editor só adiciona outline tracejado sutil e painéis de configuração — nunca muda layout, cor de fundo de botões ou fluxo de texto.
+
+---
+
+## 1. Texto inline em títulos compostos (hero, badges)
+
+### Sintoma
+Título em duas cores/partes **sobreposto** em view mode; ok em edit mode (ou o contrário).
+
+### Causa
+`M2ZEditor` em view mode renderiza `<span>` com classe `block` por padrão. Dois `<Copy>` dentro do mesmo `<h1>` viram blocos empilhados.
+
+### Correção
+- Dois trechos no mesmo `<h1>`: `viewClassName="inline ... [&_p]:inline"` em **cada** `<Copy>`.
+- Não envolver o highlight em `<span className="text-primary">` extra — a cor vai no `viewClassName` do segundo `<Copy>`.
+- Em `m2z-control`, `M2ZEditor` usa `<span>` wrapper quando `className` contém `inline` (edit **e** view).
+
+### Checklist
+- [ ] Comparar HTML de `/` vs `/?mode=edit` no `<h1>` — estrutura deve ser igual.
+- [ ] `<Copy>` standalone em parágrafo: `viewClassName="... block"`.
+- [ ] Trecho inline em heading: `viewClassName="... inline [&_p]:inline"`.
+
+---
+
+## 2. Botões editáveis (`EditableButton` / `Btn`)
+
+### Sintoma
+CTA primário vira texto solto em edit mode; outline secundário ainda parece botão.
+
+### Causa
+`m2z-editor-root--wysiwyg` no **wrapper do botão** aplica `background: transparent` e apaga `bg-primary`. Botões outline dependem de **borda**, então sobrevivem.
+
+### Regra
+- `m2z-editor-root--wysiwyg` **somente** no label (`EditableText` / `M2ZEditor`), **nunca** no elemento `<Button>` / `motion.div` do site.
+- Botões de conteúdo: wrapper `Btn` → `EditableButton` do `m2z-control`.
+- Em edit mode: `handleButtonNavigate` com `isEdit: true` bloqueia scroll e navegação.
+
+### Checklist
+- [ ] Todo CTA de conteúdo usa `Btn`, não `Button` + string estática.
+- [ ] Comparar par de botões (primary + outline) em view e edit.
+
+---
+
+## 3. Links e navegação em edit mode
+
+### Sintoma
+Clicar em menu, logo, pill ou link externo **sai da página** enquanto edita.
+
+### Correção no cliente
+- `EditSafeLink` / `EditSafeAnchor` (`components/editor/EditSafeLink.tsx`):
+  - Em `mode=edit` → renderiza `<span>` com `preventDefault`.
+  - Em view → `Link` / `<a>` normal.
+- Aplicar em: **Header**, **Footer**, **Hero** (pills), **LpHero**, redes sociais, `tel:` / `mailto:`.
+
+### Checklist
+- [ ] Grep: `from "next/link"` — cada uso deve ser `EditSafeLink` ou justificado.
+- [ ] `Button` com `href`: em edit não usa `MotionLink` (já tratado no componente base).
+
+---
+
+## 4. Ícones de conteúdo (`LucideIcon`)
+
+### Sintoma
+Picker de ícone **atrás** dos cards do grid.
+
+### Causa
+Popover `position: absolute` dentro do card; vizinhos com `z-index` cobrem o painel.
+
+### Correção
+- Picker via `createPortal(..., document.body)` + `M2Z_Z_CLASS.panel` (z-index 1200).
+- Posição `fixed` ancorada ao trigger (`getBoundingClientRect`), reposiciona em scroll/resize.
+- **Nunca** `z-10`/`z-20` solto no site para “resolver” picker — usar escala `M2Z_Z`.
+
+### Regra de implementação
+- Ícone que o cliente pode trocar → `LucideIcon` com paths `icon`, `iconColor`, `iconBgColor` no snapshot.
+- **Proibido** `const ICONS = [...]` hardcoded em sections de conteúdo.
+- Catálogo: `lib/lucide-icon-options.ts`; `resolveLucideIcon` aceita qualquer nome Lucide válido.
+
+### Checklist
+- [ ] `pnpm validate:m2z` sem aviso de ícones hardcoded.
+- [ ] Abrir picker no último card de um grid de 3 colunas — deve ficar por cima.
+
+---
+
+## 5. Formulários editáveis (`EditableForm`)
+
+### Onde vive
+- Pacote: `shared/m2z-control/src/components/EditableForm/`
+- Cliente: wrapper `ContactForm` + snapshot `contactForm` em `defaults.ts` e `PageContext`
+
+### Regras
+- **IDs estáveis** (`nome`, `email`, `tel`, `empresa`, `mensagem`, `curriculo`) — rotas `/api/piperun` e `/api/trabalhe` dependem deles.
+- Campos protegidos (`nome`, `email`, `tel`) não podem ser removidos no painel.
+- **Não** passar `contactForm.fields` pelo `deepToHtml` — labels viram `<p>…</p>` e quebram placeholders.
+- Aplicar `CONTACT_FORM_SNAPSHOT` **depois** de `deepToHtml({ … })` nos defaults da página.
+- Estilo do site: `inputClassName`, `hideFieldLabels`, `renderSubmit` com `Btn` (não usar classes `m2z-*` do painel no view mode).
+- Painéis ⚙ campo / ⚙ formulário: `createPortal` + `M2Z_Z_CLASS.panel` (mesmo padrão de `LucideIcon`).
+
+### Snapshot típico
+
+```ts
+contactForm: {
+  fields: FormField[],
+  trabalheFields: FormField[],
+  config: FormConfig,
+  trabalheConfig: FormConfig,
+  submit: { label: string },
+}
+```
+
+### Checklist
+- [ ] Submit em view mode → Piperun (JSON) ou trabalhe (FormData).
+- [ ] Em `?mode=edit`: toolbar adicionar campo, drag-reorder, painéis sem ficar atrás do card.
+- [ ] `pnpm --filter @agencia/m2z-control build` após alterar o componente.
+
+---
+
+## 6. Section backgrounds
+
+- Toda section com fundo visível → `PageSection` + `sectionBackgrounds` (não `className="bg-*"` fixo).
+- Ver `section-backgrounds.mdc`.
+
+---
+
+## 7. Hidratação e HTML inválido
+
+- **Nunca** `<Copy>` / `M2ZEditor` dentro de `<p>`, `<h*>`, `<button>`, `<a>`.
+- Exceção controlada: `<Copy inline>` em `<h1>` quando o editor gera `<span>` (não `<div>`).
+- `Button` editável: `motion.div` + `role="button"`, não `motion.button` com filhos editáveis.
+- Evitar `<style jsx>` — usar `globals.css`.
+
+---
+
+## 8. Hero (`EditableHeroBanner`)
+
+- `contentVerticalAlign="center"` na home.
+- Edit mode: `-mt-12` na hero para compensar spacer da `SiteEditorToolbar`.
+- `IntersectionObserver` `rootMargin`: só `px` ou `%` (nunca `rem`).
+- Overlay: painel com `position: absolute` na hero, não `fixed`.
+
+---
+
+## 9. Gate de entrega (obrigatório)
+
+```bash
+cd clientes/<slug> && pnpm validate:m2z
+```
+
+Após alterar `shared/m2z-control`:
+
+```bash
+pnpm --filter @agencia/m2z-control build
+```
+
+Sempre testar manualmente **duas URLs** quando mexeu em UI editável:
+- `/` (ou página afetada)
+- `/?mode=edit` (logado)
+
+---
+
+## 10. Onde documentar aprendizados novos
+
+| Escopo | Arquivo |
+|--------|---------|
+| Todos os clientes | `shared/cursor-rules/client/mode-edit.mdc` (este) |
+| Pacote m2z-control | `shared/m2z-control/.cursor/rules/m2z-control-client.mdc` |
+| Cliente específico | `clientes/<slug>/.cursor/rules/<slug>-learnings.mdc` |
+| Gate automático | `clientes/<slug>/.cursor/rules/delivery-gate.mdc` |
+
+Depois de editar rules compartilhadas: `pnpm sync:cursor-rules`.
+
+---
+
+## Referência rápida — arquivos típicos no cliente
+
+```
+src/components/editor/
+  Btn.tsx              # EditableButton + snapshot
+  Copy.tsx             # EditableText por path
+  EditSafeLink.tsx     # Link/anchor seguro em edit
+  LucideIcon.tsx       # Ícone + picker (portal)
+  PageSection.tsx      # EditableSection wrapper
+src/components/shared/
+  ContactForm.tsx      # EditableForm + Piperun/trabalhe
+src/lib/
+  form-fields.ts       # defaults, validação, mappers API
+scripts/validate-m2z-patterns.mjs
+```

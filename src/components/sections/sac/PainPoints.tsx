@@ -1,19 +1,34 @@
 "use client";
 import { motion } from "framer-motion";
-import { Frown, AlertTriangle } from "lucide-react";
+import { Frown } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { LucideIcon } from "@/components/editor/LucideIcon";
+import { PageSection } from "@/components/editor/PageSection";
+import { SAC_CONTENT } from "@/data/sac-content";
 
-export const SacPainPoints = ({ data }: { data: any }) => {
+const { painPoints } = SAC_CONTENT;
+const ITEM_COUNT = painPoints.items.length;
+
+export const SacPainPoints = () => {
   return (
-    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="painPoints" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
-          <p className="text-xl text-text-muted">{data.subtitle}</p>
+          <Copy
+            path="painPoints.title"
+            fallback={painPoints.title}
+            viewClassName="mb-4 block text-3xl font-bold text-text-main md:text-4xl"
+          />
+          <Copy
+            path="painPoints.subtitle"
+            fallback={painPoints.subtitle}
+            viewClassName="block text-xl text-text-muted"
+          />
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.items.map((item: any, idx: number) => (
+          {Array.from({ length: ITEM_COUNT }, (_, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
@@ -23,18 +38,32 @@ export const SacPainPoints = ({ data }: { data: any }) => {
               className="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-red-400 hover:shadow-lg transition-all"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="bg-red-50 p-2 rounded-full">
-                  <Frown className="w-6 h-6 text-red-500" />
-                </div>
-                <h3 className="font-bold text-lg text-text-main">{item.title}</h3>
+                <LucideIcon
+                  path={`painPoints.items[${idx}].icon`}
+                  colorPath={`painPoints.items[${idx}].iconColor`}
+                  bgColorPath={`painPoints.items[${idx}].iconBgColor`}
+                  fallback="Frown"
+                  defaultIcon={Frown}
+                  fallbackColor="#ef4444"
+                  fallbackBgColor="#fef2f2"
+                  wrapperClassName="rounded-full p-2"
+                  iconClassName="h-6 w-6"
+                />
+                <Copy
+                  path={`painPoints.items[${idx}].title`}
+                  fallback={painPoints.items[idx]?.title ?? ""}
+                  viewClassName="block text-lg font-bold text-text-main"
+                />
               </div>
-              <p className="text-text-muted leading-relaxed text-sm">
-                {item.desc}
-              </p>
+              <Copy
+                path={`painPoints.items[${idx}].desc`}
+                fallback={painPoints.items[idx]?.desc ?? ""}
+                viewClassName="block text-sm leading-relaxed text-text-muted"
+              />
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 };

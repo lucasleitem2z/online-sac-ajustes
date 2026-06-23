@@ -1,25 +1,15 @@
-import { InternalHero } from "@/components/shared/InternalHero";
-import { ContactSection } from "@/components/sections/home/Contact";
-import { SITE_CONTENT } from "@/data/site-content";
-import { HOME_CONTENT } from "@/data/home-content";
-
+import { loadPublishedPage } from "@/lib/content/page-store";
+import { PageRoot } from "@/components/editor/PageRoot";
+import { ContatoContent } from "@/components/pages/ContatoContent";
+import type { PageSnapshot } from "@/context/PageContext";
 
 export const metadata = { title: "Contato | On Line SAC" };
 
-export default function ContatoPage() {
-  const data = HOME_CONTENT;
-
+export default async function Page() {
+  const initialPublished = await loadPublishedPage<PageSnapshot>("contato");
   return (
-    <div className="flex flex-col w-full">
-      <InternalHero 
-        title="CONTATO" 
-        subtitle="Fale com a On Line SAC" 
-      />
-      
-      {/* Agora a prop 'contactInfo' corresponde à definição do componente */}
-      
-
-        <ContactSection contact={data.contact} />
-    </div>
+    <PageRoot slug="contato" initialPublished={initialPublished}>
+      <ContatoContent />
+    </PageRoot>
   );
 }
