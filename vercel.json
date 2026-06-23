@@ -2,7 +2,7 @@
   "version": 2,
   "framework": "nextjs",
   "installCommand": "echo \"deps já instalados no monorepo (CI)\"",
-  "buildCommand": "pnpm build",
+  "buildCommand": "echo \"Next.js já buildado no CI (monorepo)\"",
   "github": {
     "enabled": true,
     "silent": false

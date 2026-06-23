@@ -83,23 +83,33 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
+      # vercel build a partir da raiz do monorepo (--cwd) evita path duplicado
+      # clientes/<slug>/clientes/<slug>/.next com outputFileTracingRoot.
       - name: Pull Vercel environment (preview)
-        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel pull --yes --environment=preview --token="${VERCEL_TOKEN}"
-
-      - name: Package Vercel prebuilt (sem reinstalar deps)
-        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          NEXT_TELEMETRY_DISABLED: 1
-        run: vercel build --token="${VERCEL_TOKEN}"
-
-      - name: Deploy prebuilt to Vercel (homolog)
-        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+        working-directory: m2z-core
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          url=$(vercel deploy --prebuilt --token="${VERCEL_TOKEN}")
+          vercel pull --yes --environment=preview \
+            --cwd "clientes/${{ env.M2Z_CLIENT_SLUG }}" \
+            --token="${VERCEL_TOKEN}"
+
+      - name: Package Vercel prebuilt (sem reinstalar deps)
+        working-directory: m2z-core
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          NEXT_TELEMETRY_DISABLED: 1
+        run: |
+          vercel build \
+            --cwd "clientes/${{ env.M2Z_CLIENT_SLUG }}" \
+            --token="${VERCEL_TOKEN}"
+
+      - name: Deploy prebuilt to Vercel (homolog)
+        working-directory: m2z-core
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          url=$(vercel deploy --prebuilt \
+            --cwd "clientes/${{ env.M2Z_CLIENT_SLUG }}" \
+            --token="${VERCEL_TOKEN}")
           echo "Homolog URL: $url"
