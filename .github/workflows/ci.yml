@@ -35,8 +35,8 @@ jobs:
       - name: Build (Next.js)
         env:
           NEXT_TELEMETRY_DISABLED: 1
-          NEXT_PUBLIC_M2Z_CDN_BASE: ${{ vars.NEXT_PUBLIC_M2Z_CDN_BASE }}
-          NEXT_PUBLIC_M2Z_CDN_VERSION: ${{ vars.NEXT_PUBLIC_M2Z_CDN_VERSION || 'latest' }}
+          NEXT_PUBLIC_M2Z_CDN_BASE: ${{ vars.NEXT_PUBLIC_M2Z_CDN_BASE || '' }}
+          NEXT_PUBLIC_M2Z_CDN_VERSION: ${{ vars.NEXT_PUBLIC_M2Z_CDN_VERSION || '' }}
         run: pnpm build
 
       - name: Type check
