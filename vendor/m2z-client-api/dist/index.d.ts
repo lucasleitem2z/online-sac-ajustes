@@ -3,6 +3,8 @@ export interface StartServerOptions {
     port?: number;
     siteId?: string;
 }
+/** Bootstrap Mongo + seed + project config; retorna app Express (sem listen). */
+export declare function prepareApi(options?: StartServerOptions): Promise<import("express").Express>;
 export declare function startServer(options?: StartServerOptions): Promise<{
     port: number;
     app: ReturnType<typeof createApp>;

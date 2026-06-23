@@ -12,7 +12,7 @@ import { useSearchParams } from "next/navigation";
 export function ObrigadoContent() {
   const { state } = usePageContext();
   const searchParams = useSearchParams();
-  const isRh = searchParams.get("from") === "rh";
+  const isRh = searchParams?.get("from") === "rh";
   const steps = (state.steps as unknown[]) ?? [];
 
   const phone = fromHtml(

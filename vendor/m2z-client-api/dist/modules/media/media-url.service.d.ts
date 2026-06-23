@@ -1,6 +1,6 @@
 /** Origem pública da API (ex.: https://cliente.com ou http://localhost:5000). */
 export declare function getPublicOrigin(): string;
-/** Monta URL absoluta servida pelo monolito: `{origin}/uploads/{key}`. */
+/** Monta URL pública da mídia. Padrão: path relativo `/uploads/` (Next rewrite, sem IP privado no optimizer). */
 export declare function buildUploadUrl(key: string): string;
 /** Deriva chave do thumbnail a partir da imagem principal. */
 export declare function thumbnailKeyFromKey(key: string): string;

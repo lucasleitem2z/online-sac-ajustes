@@ -12,7 +12,7 @@ interface M2ZCdnUrls {
         css: string;
     };
 }
-/** Base pública do CDN (ex.: https://cdn.m2z.com.br). */
+/** Base pública do CDN (ex.: https://cdn.m2z.app.br). */
 declare function getCdnBase(): string | undefined;
 /** Pin de versão opcional — padrão `latest`. */
 declare function getCdnVersion(): string;

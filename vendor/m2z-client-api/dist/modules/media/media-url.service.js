@@ -1,12 +1,15 @@
-import { publicApiUrl } from "../../config/env.js";
+import { getOptionalEnv, publicApiUrl } from "../../config/env.js";
 const UPLOADS_PATH = "/uploads";
 /** Origem pública da API (ex.: https://cliente.com ou http://localhost:5000). */
 export function getPublicOrigin() {
     return publicApiUrl().replace(/\/$/, "");
 }
-/** Monta URL absoluta servida pelo monolito: `{origin}/uploads/{key}`. */
+/** Monta URL pública da mídia. Padrão: path relativo `/uploads/` (Next rewrite, sem IP privado no optimizer). */
 export function buildUploadUrl(key) {
-    return `${getPublicOrigin()}${UPLOADS_PATH}/${key}`;
+    const absolute = getOptionalEnv("UPLOAD_URL_ABSOLUTE") === "true";
+    if (absolute)
+        return `${getPublicOrigin()}${UPLOADS_PATH}/${key}`;
+    return `${UPLOADS_PATH}/${key}`;
 }
 /** Deriva chave do thumbnail a partir da imagem principal. */
 export function thumbnailKeyFromKey(key) {

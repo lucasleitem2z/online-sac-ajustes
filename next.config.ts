@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         "@agencia/m2z-runtime",
       ],
   async rewrites() {
+    // Na Vercel a API roda in-process (pages/api/[[...slug]]). Em dev, proxy para Express.
+    if (process.env.VERCEL) {
+      return { fallback: [] };
+    }
     const apiOrigin =
       process.env.M2Z_API_ORIGIN ??
       process.env.API_ORIGIN ??

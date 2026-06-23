@@ -1,6 +1,12 @@
 import { config } from "dotenv";
 import { resolve } from "node:path";
-config();
+/** Carrega .env.local e .env do monolito (cwd) — funciona antes dos imports ESM do pacote. */
+function loadEnvFiles() {
+    const cwd = process.cwd();
+    config({ path: resolve(cwd, ".env.local") });
+    config({ path: resolve(cwd, ".env") });
+}
+loadEnvFiles();
 export function getEnv(name, fallback) {
     const v = process.env[name]?.trim();
     if (v)
