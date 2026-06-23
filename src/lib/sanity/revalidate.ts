@@ -12,8 +12,8 @@ function pathForSlug(slug: string): string {
 /** Invalida cache Next.js após publicar no Sanity (tags + rotas). */
 export function revalidateSanityContent(slug: string): void {
   const { siteId } = getClientIntegrationsEnv();
-  revalidateTag(`sanity:${siteId}`);
-  revalidateTag(`sanity:${siteId}:${slug}`);
+  revalidateTag(`sanity:${siteId}`, "max");
+  revalidateTag(`sanity:${siteId}:${slug}`, "max");
 
   revalidatePath(pathForSlug(slug), "page");
 
