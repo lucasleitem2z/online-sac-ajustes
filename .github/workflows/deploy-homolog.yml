@@ -67,9 +67,12 @@ jobs:
         working-directory: m2z-core
         run: pnpm install --frozen-lockfile
 
-      - name: Build pacotes @agencia
+      - name: Build pacotes @agencia (frontend)
         working-directory: m2z-core
-        run: pnpm --filter "@agencia/*" build
+        run: |
+          pnpm --filter @agencia/m2z-control build
+          pnpm --filter @agencia/m2z-dashboard build
+          pnpm --filter @agencia/m2z-runtime build
 
       - name: Build site (Next.js)
         working-directory: m2z-core
