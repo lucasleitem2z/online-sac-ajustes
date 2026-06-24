@@ -8,7 +8,11 @@ export {
   useEditMode,
   useM2ZAuth,
   useSiteSnapshotHistory,
+  useM2ZModulesOptional,
 } from "./modules";
+
+export { useEditSessionActive } from "./edit-session";
+export { useEditAwareMode, useM2ZEditModeOptional } from "./edit-mode";
 
 export { useM2ZDashboardApp } from "./dashboard-app";
 export type { M2ZDashboardAppModule } from "./dashboard-app";

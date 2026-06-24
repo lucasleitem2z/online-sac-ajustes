@@ -76,8 +76,12 @@ export function M2ZModulesProvider({ children }: { children: ReactNode }) {
   );
 }
 
+export function useM2ZModulesOptional(): M2ZModulesValue | null {
+  return useContext(M2ZModulesContext);
+}
+
 function useModules(): M2ZModulesValue {
-  const ctx = useContext(M2ZModulesContext);
+  const ctx = useM2ZModulesOptional();
   if (!ctx) {
     throw new Error("M2ZModulesProvider ausente — envolva o app em AppProviders.");
   }

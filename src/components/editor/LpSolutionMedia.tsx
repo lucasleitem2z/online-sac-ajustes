@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useM2ZEditMode } from "@/lib/m2z";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
 import { Copy } from "@/components/editor/Copy";
 import { Img } from "@/components/editor/Img";
 import { cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ export function LpSolutionMedia({
   captionSubtitleFallback,
   captionTitleClass = "text-xl",
 }: LpSolutionMediaProps) {
-  const mode = useM2ZEditMode();
+  const mode = useEditAwareMode();
   const isEdit = mode === "edit";
 
   return (

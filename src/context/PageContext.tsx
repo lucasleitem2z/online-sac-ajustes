@@ -16,12 +16,10 @@ import {
 import type { SectionBackgroundConfig, EditableButtonData } from "@agencia/m2z-control";
 import type { ProjectColorPalette } from "@agencia/m2z-dashboard";
 import { useM2ZControl } from "@/lib/m2z";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { buildPageBaseline } from "@/lib/page-baseline";
 import { publishPage } from "@/lib/content/page-store";
-import {
-  createDefaultSnapshot,
-  mergeSnapshots,
-  type PageSlug,
-} from "@/lib/snapshots/defaults";
+import { type PageSlug } from "@/lib/snapshots/defaults";
 import { getSectionBackgroundsForSlug } from "@/lib/section-backgrounds";
 import { setAtPathSimple, patchObjectAtPath } from "@/lib/snapshots/path";
 
@@ -53,7 +51,46 @@ const PageContext = createContext<PageContextValue | null>(null);
 
 const DEFAULT_THEME = DEFAULT_PROJECT_COLOR_PALETTE;
 
-export function PageProvider({
+const noop = () => {};
+const noopAsync = async () => {};
+
+function PageProviderView({
+  slug,
+  children,
+  initialPublished,
+}: {
+  slug: PageSlug;
+  children: ReactNode;
+  initialPublished?: PageSnapshot | null;
+}) {
+  const state = useMemo(
+    () => buildPageBaseline(slug, initialPublished),
+    [slug, initialPublished],
+  );
+
+  const value = useMemo<PageContextValue>(
+    () => ({
+      slug,
+      state,
+      setField: noop,
+      update: noop,
+      updatePalette: noop,
+      patchSectionBackground: noop,
+      patchButton: noop,
+      settingsOpen: false,
+      setSettingsOpen: noop,
+      isDirty: false,
+      isPublishing: false,
+      publishError: null,
+      publish: noopAsync,
+    }),
+    [slug, state],
+  );
+
+  return <PageContext.Provider value={value}>{children}</PageContext.Provider>;
+}
+
+function PageProviderEdit({
   slug,
   children,
   initialPublished,
@@ -66,22 +103,10 @@ export function PageProvider({
   const control = useM2ZControl();
   const { createDefaultSectionBackground } = control;
 
-  const baseline = useMemo(() => {
-    const defaults = {
-      ...createDefaultSnapshot(slug),
-      theme: DEFAULT_THEME,
-    } as PageSnapshot;
-    if (!initialPublished) return defaults;
-    return {
-      ...mergeSnapshots(defaults, initialPublished),
-      theme: { ...DEFAULT_THEME, ...initialPublished.theme },
-      sectionBackgrounds: {
-        ...getSectionBackgroundsForSlug(slug),
-        ...defaults.sectionBackgrounds,
-        ...initialPublished.sectionBackgrounds,
-      },
-    } as PageSnapshot;
-  }, [slug, initialPublished]);
+  const baseline = useMemo(
+    () => buildPageBaseline(slug, initialPublished),
+    [slug, initialPublished],
+  );
 
   const [state, setState] = useState<PageSnapshot>(baseline);
   const [publishedSnapshot, setPublishedSnapshot] = useState<PageSnapshot>(baseline);
@@ -108,13 +133,16 @@ export function PageProvider({
     setState((prev) => ({ ...prev, ...patch }));
   }, []);
 
-  const updatePalette = useCallback((patch: Partial<ProjectColorPalette>) => {
-    setState((prev) => {
-      const theme = { ...DEFAULT_THEME, ...prev.theme, ...patch };
-      dashboard.applyProjectColorPalette(theme);
-      return { ...prev, theme };
-    });
-  }, [dashboard]);
+  const updatePalette = useCallback(
+    (patch: Partial<ProjectColorPalette>) => {
+      setState((prev) => {
+        const theme = { ...DEFAULT_THEME, ...prev.theme, ...patch };
+        dashboard.applyProjectColorPalette(theme);
+        return { ...prev, theme };
+      });
+    },
+    [dashboard],
+  );
 
   const patchSectionBackground = useCallback(
     (sectionId: string, patch: Partial<SectionBackgroundConfig>) => {
@@ -208,6 +236,32 @@ export function PageProvider({
   );
 
   return <PageContext.Provider value={value}>{children}</PageContext.Provider>;
+}
+
+export function PageProvider({
+  slug,
+  children,
+  initialPublished,
+}: {
+  slug: PageSlug;
+  children: ReactNode;
+  initialPublished?: PageSnapshot | null;
+}) {
+  const editSession = useEditSessionActive();
+
+  if (editSession) {
+    return (
+      <PageProviderEdit slug={slug} initialPublished={initialPublished}>
+        {children}
+      </PageProviderEdit>
+    );
+  }
+
+  return (
+    <PageProviderView slug={slug} initialPublished={initialPublished}>
+      {children}
+    </PageProviderView>
+  );
 }
 
 export function usePageContext(): PageContextValue {

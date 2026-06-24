@@ -1,46 +1,38 @@
 "use client";
 
+import { useMemo } from "react";
+import { EditableHeroBanner } from "@agencia/m2z-control";
 import { motion } from "framer-motion";
 import { Btn } from "@/components/editor/Btn";
 import { EditSafeLink } from "@/components/editor/EditSafeLink";
 import { LucideIcon } from "@/components/editor/LucideIcon";
+import { useHeroBanner } from "@/components/editor/useHeroBanner";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import { Copy } from "@/components/editor/Copy";
-import { useHeroBanner } from "@/components/editor/useHeroBanner";
 import { usePageContextOptional } from "@/context/PageContext";
-import { fromHtml } from "@/lib/html";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { useM2ZControl } from "@/lib/m2z";
+import { fromHtml, unwrapUrl } from "@/lib/html";
 import { cn } from "@/lib/utils";
-import { useEditMode, useM2ZControl } from "@/lib/m2z";
-import { DEFAULT_HOME_HERO_BANNER } from "@/lib/snapshots/hero-banner";
+import { DEFAULT_HOME_HERO_BANNER, mergeHeroBanner } from "@/lib/snapshots/hero-banner";
 
 const SERVICE_PILL_ICON_FALLBACKS = ["MessageSquare", "RotateCcw", "Truck"];
 const SERVICE_PILL_COUNT = 3;
 
-export const HeroSection = () => {
-  const { EditableHeroBanner } = useM2ZControl();
-  const { bannerProps } = useHeroBanner(DEFAULT_HOME_HERO_BANNER);
-  const { isEditUrlActive, isEditorSession } = useEditMode();
-  const editChromeActive = isEditUrlActive && isEditorSession;
+function HeroContent() {
   const ctx = usePageContextOptional();
   const hero = ctx?.state.hero as { servicePills?: Array<{ href?: string }> } | undefined;
   const servicePills = hero?.servicePills;
   const pillCount = servicePills?.length ?? SERVICE_PILL_COUNT;
 
   return (
-    <EditableHeroBanner
-      {...bannerProps}
-      contentClassName={cn(bannerProps.contentClassName, "flex h-full min-h-0 flex-col")}
-      minHeight="min(100svh, 900px)"
-      contentVerticalAlign="start"
-      className={cn("h-[min(100svh,900px)] bg-secondary", editChromeActive && "-mt-12")}
-    >
-      <div className="flex h-full min-h-0 w-full flex-col pt-20 pb-5 text-center text-white md:pt-24 md:pb-6">
-        <div className="flex flex-1 flex-col items-center justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-5 mx-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-medium tracking-wide text-white backdrop-blur-md md:mb-6"
-          >
+    <div className="flex h-full min-h-0 w-full flex-col pt-20 pb-5 text-center text-white md:pt-24 md:pb-6">
+      <div className="flex flex-1 flex-col items-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-5 mx-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-medium tracking-wide text-white backdrop-blur-md md:mb-6"
+        >
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
           <Copy
             path="hero.pill"
@@ -112,9 +104,9 @@ export const HeroSection = () => {
             className="w-full sm:w-auto"
           />
         </motion.div>
-        </div>
+      </div>
 
-        <div className="w-full shrink-0">
+      <div className="w-full shrink-0">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -160,8 +152,62 @@ export const HeroSection = () => {
           <span className="text-[10px] uppercase tracking-widest">SCROLL</span>
           <div className="h-6 w-px bg-gradient-to-b from-white/0 via-white/50 to-white/0" />
         </motion.div>
-        </div>
       </div>
+    </div>
+  );
+}
+
+function HeroSectionView() {
+  const ctx = usePageContextOptional();
+  const hero = useMemo(
+    () => mergeHeroBanner(ctx?.state.hero as Record<string, unknown> | undefined, DEFAULT_HOME_HERO_BANNER),
+    [ctx?.state.hero],
+  );
+
+  return (
+    <EditableHeroBanner
+      mode="view"
+      backgroundImage={unwrapUrl(hero.backgroundImage) || DEFAULT_HOME_HERO_BANNER.backgroundImage}
+      overlayVariant={hero.overlayVariant}
+      overlayColor={hero.overlayColor}
+      overlayColor2={hero.overlayColor2}
+      overlayOpacity={hero.overlayOpacity}
+      overlayColorsInverted={hero.overlayColorsInverted}
+      backgroundPositionX={hero.posX}
+      backgroundPositionY={hero.posY}
+      backgroundScale={hero.scale}
+      contentAlign={hero.contentAlign}
+      contentMaxWidthCh={hero.contentMaxWidthCh}
+      contentClassName={cn(hero.contentClassName, "flex h-full min-h-0 flex-col")}
+      contentVerticalAlign="start"
+      minHeight="min(100svh, 900px)"
+      className="h-[min(100svh,900px)] bg-secondary"
+    >
+      <HeroContent />
     </EditableHeroBanner>
   );
+}
+
+function HeroSectionEdit() {
+  const { EditableHeroBanner } = useM2ZControl();
+  const { bannerProps } = useHeroBanner(DEFAULT_HOME_HERO_BANNER);
+  const editSession = useEditSessionActive();
+
+  return (
+    <EditableHeroBanner
+      {...bannerProps}
+      contentClassName={cn(bannerProps.contentClassName, "flex h-full min-h-0 flex-col")}
+      minHeight="min(100svh, 900px)"
+      contentVerticalAlign="start"
+      className={cn("h-[min(100svh,900px)] bg-secondary", editSession && "-mt-12")}
+    >
+      <HeroContent />
+    </EditableHeroBanner>
+  );
+}
+
+export const HeroSection = () => {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <HeroSectionView />;
+  return <HeroSectionEdit />;
 };

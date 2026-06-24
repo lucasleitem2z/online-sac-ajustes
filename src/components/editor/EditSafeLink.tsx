@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { useM2ZEditMode } from "@/lib/m2z";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
 import { cn } from "@/lib/cn";
 
 type EditSafeLinkProps = ComponentProps<typeof Link>;
@@ -15,9 +16,10 @@ export function EditSafeLink({
   onClick,
   ...props
 }: EditSafeLinkProps) {
-  const mode = useM2ZEditMode();
+  const editSession = useEditSessionActive();
+  const mode = useEditAwareMode();
 
-  if (mode === "edit") {
+  if (editSession && mode === "edit") {
     return (
       <span
         className={cn(className, "cursor-text")}
@@ -41,9 +43,10 @@ export function EditSafeLink({
 type EditSafeAnchorProps = ComponentProps<"a">;
 
 export function EditSafeAnchor({ href, className, children, onClick, ...props }: EditSafeAnchorProps) {
-  const mode = useM2ZEditMode();
+  const editSession = useEditSessionActive();
+  const mode = useEditAwareMode();
 
-  if (mode === "edit") {
+  if (editSession && mode === "edit") {
     return (
       <span
         className={cn(className, "cursor-text")}

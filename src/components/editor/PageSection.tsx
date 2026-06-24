@@ -1,7 +1,10 @@
 "use client";
 
 import type { SectionBackgroundConfig } from "@agencia/m2z-control";
-import { useM2ZControl, useM2ZDashboard, useM2ZEditMode } from "@/lib/m2z";
+import { EditableSection, createDefaultSectionBackground } from "@agencia/m2z-control";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
+import { useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getSectionBackgroundsForSlug } from "@/lib/section-backgrounds";
 import { m2zConfig } from "@/lib/m2z-config";
@@ -15,8 +18,23 @@ interface PageSectionProps {
   minHeight?: string | number;
 }
 
-/** Section com fundo editável (`EditableSection` + snapshot `sectionBackgrounds`). */
-export function PageSection({
+function resolveBackground(
+  ctx: ReturnType<typeof usePageContextOptional>,
+  sectionId: string,
+): SectionBackgroundConfig {
+  const slugDefaults = ctx ? getSectionBackgroundsForSlug(ctx.slug) : {};
+  const backgrounds = (ctx?.state.sectionBackgrounds ?? {}) as Record<
+    string,
+    SectionBackgroundConfig
+  >;
+  return (
+    backgrounds[sectionId] ??
+    slugDefaults[sectionId] ??
+    createDefaultSectionBackground({ kind: "solid", color: "#ffffff" })
+  );
+}
+
+function PageSectionView({
   sectionId,
   children,
   id,
@@ -24,24 +42,38 @@ export function PageSection({
   contentClassName,
   minHeight,
 }: PageSectionProps) {
-  const {
-    EditableSection,
-    createDefaultSectionBackground,
-    createImageUploadHandler,
-  } = useM2ZControl();
-  const { getStoredToken } = useM2ZDashboard();
-  const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();
+  const background = resolveBackground(ctx, sectionId);
 
-  const slugDefaults = ctx ? getSectionBackgroundsForSlug(ctx.slug) : {};
-  const backgrounds = (ctx?.state.sectionBackgrounds ?? {}) as Record<
-    string,
-    SectionBackgroundConfig
-  >;
-  const background =
-    backgrounds[sectionId] ??
-    slugDefaults[sectionId] ??
-    createDefaultSectionBackground({ kind: "solid", color: "#ffffff" });
+  if (!ctx) {
+    return (
+      <section id={id} className={className}>
+        <div className={contentClassName}>{children}</div>
+      </section>
+    );
+  }
+
+  return (
+    <EditableSection
+      id={id}
+      mode="view"
+      background={background}
+      className={className}
+      contentClassName={contentClassName}
+      minHeight={minHeight}
+    >
+      {children}
+    </EditableSection>
+  );
+}
+
+function PageSectionEdit(props: PageSectionProps) {
+  const { sectionId, children, id, className, contentClassName, minHeight } = props;
+  const { EditableSection, createImageUploadHandler } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
+  const mode = useEditAwareMode();
+  const ctx = usePageContextOptional();
+  const background = resolveBackground(ctx, sectionId);
 
   const uploadHandler = createImageUploadHandler({
     apiBaseUrl: m2zConfig.baseUrl,
@@ -71,4 +103,11 @@ export function PageSection({
       {children}
     </EditableSection>
   );
+}
+
+/** Section com fundo editável (`EditableSection` + snapshot `sectionBackgrounds`). */
+export function PageSection(props: PageSectionProps) {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <PageSectionView {...props} />;
+  return <PageSectionEdit {...props} />;
 }

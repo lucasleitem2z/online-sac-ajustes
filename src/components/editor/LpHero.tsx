@@ -1,6 +1,8 @@
 "use client";
 
+import { useMemo } from "react";
 import Image from "next/image";
+import { EditableHeroBanner } from "@agencia/m2z-control";
 import { EditSafeLink } from "@/components/editor/EditSafeLink";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, type LucideIcon } from "lucide-react";
@@ -8,8 +10,11 @@ import { Btn } from "@/components/editor/Btn";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { useHeroBanner } from "@/components/editor/useHeroBanner";
-import { DEFAULT_LP_HERO_BANNER } from "@/lib/snapshots/hero-banner";
-import { useEditMode, useM2ZControl } from "@/lib/m2z";
+import { usePageContextOptional } from "@/context/PageContext";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { DEFAULT_LP_HERO_BANNER, mergeHeroBanner } from "@/lib/snapshots/hero-banner";
+import { unwrapUrl } from "@/lib/html";
+import { useM2ZControl } from "@/lib/m2z";
 
 export interface LpHeroProps {
   badgeFallback: string;
@@ -22,7 +27,13 @@ export interface LpHeroProps {
   trackingCategory?: string;
 }
 
-export function LpHero({
+export function LpHero(props: LpHeroProps) {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <LpHeroView {...props} />;
+  return <LpHeroEdit {...props} />;
+}
+
+function LpHeroContent({
   badgeFallback,
   trustIcon: TrustIcon = CheckCircle2,
   trustIconClassName,
@@ -32,12 +43,8 @@ export function LpHero({
     "https://docs.google.com/forms/d/e/1FAIpQLSczxvYC32YnZBai--TekswCofkn185blLCS7ussFj4E9ITYWg/viewform?usp=dialog",
   trackingEvent = "clique_hero_lp",
   trackingCategory = "LP",
-}: LpHeroProps) {
-  const { EditableHeroBanner } = useM2ZControl();
-  const { bannerProps } = useHeroBanner(DEFAULT_LP_HERO_BANNER);
-  const { isEditUrlActive, isEditorSession } = useEditMode();
-  const editChromeActive = isEditUrlActive && isEditorSession;
-  const contentAlign = bannerProps.contentAlign ?? "center";
+  contentAlign = "center",
+}: LpHeroProps & { contentAlign?: "left" | "center" | "right" }) {
   const badgeAlignClass =
     contentAlign === "center"
       ? "self-center"
@@ -46,14 +53,8 @@ export function LpHero({
         : "self-start";
 
   return (
-    <EditableHeroBanner
-      {...bannerProps}
-      minHeight="min(100vh, 920px)"
-      contentVerticalAlign="center"
-      className={cn("bg-secondary", editChromeActive && "-mt-12")}
-    >
-      <div className="flex min-h-[inherit] w-full flex-col text-white">
-        <div className={cn(LAYOUT.container, "flex flex-grow flex-col justify-center pb-12 pt-12")}>
+    <div className="flex min-h-[inherit] w-full flex-col text-white">
+      <div className={cn(LAYOUT.container, "flex flex-grow flex-col justify-center pb-12 pt-12")}>
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -129,7 +130,7 @@ export function LpHero({
             />
           ) : null}
         </motion.div>
-        </div>
+      </div>
 
       <div className="relative z-10 mt-auto border-t border-white/10 bg-white/5 py-6 backdrop-blur-md">
         <div className={LAYOUT.container}>
@@ -142,7 +143,53 @@ export function LpHero({
           </div>
         </div>
       </div>
-      </div>
+    </div>
+  );
+}
+
+function LpHeroView(props: LpHeroProps) {
+  const ctx = usePageContextOptional();
+  const hero = useMemo(
+    () => mergeHeroBanner(ctx?.state.hero as Record<string, unknown> | undefined, DEFAULT_LP_HERO_BANNER),
+    [ctx?.state.hero],
+  );
+
+  return (
+    <EditableHeroBanner
+      mode="view"
+      backgroundImage={unwrapUrl(hero.backgroundImage) || DEFAULT_LP_HERO_BANNER.backgroundImage}
+      overlayVariant={hero.overlayVariant}
+      overlayColor={hero.overlayColor}
+      overlayColor2={hero.overlayColor2}
+      overlayOpacity={hero.overlayOpacity}
+      overlayColorsInverted={hero.overlayColorsInverted}
+      backgroundPositionX={hero.posX}
+      backgroundPositionY={hero.posY}
+      backgroundScale={hero.scale}
+      contentAlign={hero.contentAlign}
+      contentMaxWidthCh={hero.contentMaxWidthCh}
+      contentClassName={hero.contentClassName}
+      minHeight="min(100vh, 920px)"
+      contentVerticalAlign="center"
+      className="bg-secondary"
+    >
+      <LpHeroContent {...props} contentAlign={hero.contentAlign} />
+    </EditableHeroBanner>
+  );
+}
+
+function LpHeroEdit(props: LpHeroProps) {
+  const { EditableHeroBanner } = useM2ZControl();
+  const { bannerProps } = useHeroBanner(DEFAULT_LP_HERO_BANNER);
+
+  return (
+    <EditableHeroBanner
+      {...bannerProps}
+      minHeight="min(100vh, 920px)"
+      contentVerticalAlign="center"
+      className={cn("bg-secondary", "-mt-12")}
+    >
+      <LpHeroContent {...props} contentAlign={bannerProps.contentAlign ?? "center"} />
     </EditableHeroBanner>
   );
 }

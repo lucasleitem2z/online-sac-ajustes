@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion, HTMLMotionProps } from "framer-motion";
-import { useM2ZEditMode } from "@/lib/m2z";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
 import { cn } from "@/lib/utils";
 
 const MotionLink = motion.create(Link);
@@ -39,7 +39,7 @@ export const Button = React.forwardRef<HTMLDivElement | HTMLAnchorElement, Butto
     },
     ref,
   ) => {
-    const mode = useM2ZEditMode();
+    const mode = useEditAwareMode();
     const isEdit = mode === "edit";
 
     const variants = {

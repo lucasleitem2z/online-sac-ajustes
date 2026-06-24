@@ -7,11 +7,11 @@ import { HeaderBrandLogo } from "@/components/editor/HeaderBrandLogo";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { usePageContext } from "@/context/PageContext";
-import { useEditMode } from "@/lib/m2z";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
 
 export const Header = () => {
   const { state } = usePageContext();
-  const { isEditUrlActive, isEditorSession } = useEditMode();
+  const editSession = useEditSessionActive();
   const nav = (state.nav as Array<{ name: string; href: string }>) ?? [];
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -23,7 +23,7 @@ export const Header = () => {
   }, []);
 
   const isSolid = isScrolled || isMobileOpen;
-  const editChromeActive = isEditUrlActive && isEditorSession;
+  const editChromeActive = editSession;
 
   return (
     <header

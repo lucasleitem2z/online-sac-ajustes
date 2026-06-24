@@ -6,7 +6,7 @@ import { Copy } from "@/components/editor/Copy";
 import { LucideIcon } from "@/components/editor/LucideIcon";
 import { PageSection } from "@/components/editor/PageSection";
 import { Img } from "@/components/editor/Img";
-import { useM2ZEditMode } from "@/lib/m2z";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
 import { LOGISTICA_CONTENT } from "@/data/logistica-content";
 
 const { storage } = LOGISTICA_CONTENT;
@@ -14,7 +14,7 @@ const ICON_FALLBACKS = ["Box", "Thermometer", "Shield", "Award", "Search", "Pack
 const ITEM_COUNT = storage.items.length;
 
 export const LogisticaStorage = () => {
-  const isEdit = useM2ZEditMode() === "edit";
+  const isEdit = useEditAwareMode() === "edit";
 
   return (
     <PageSection sectionId="storage" contentClassName={LAYOUT.sectionPadding}>

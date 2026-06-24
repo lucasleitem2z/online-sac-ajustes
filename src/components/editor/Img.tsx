@@ -1,6 +1,8 @@
 "use client";
 
-import { useM2ZControl, useM2ZDashboard, useM2ZEditMode } from "@/lib/m2z";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
+import { useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getAtPathSimple } from "@/lib/snapshots/path";
 import { m2zConfig } from "@/lib/m2z-config";
@@ -19,7 +21,37 @@ interface ImgProps {
   fallback?: string;
 }
 
-export function Img({
+function ImgView({
+  path,
+  alt,
+  className,
+  fill,
+  width,
+  height,
+  fallback = "",
+}: ImgProps) {
+  const ctx = usePageContextOptional();
+  const raw = ctx ? getAtPathSimple(ctx.state, path) || fallback : fallback;
+  const src = unwrapUrl(raw) || fallback;
+
+  if (fill) {
+    return (
+      <Image src={src} alt={alt} fill className={cn("object-cover", className)} />
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={width ?? 400}
+      height={height ?? 300}
+      className={className}
+    />
+  );
+}
+
+function ImgEdit({
   path,
   alt,
   className,
@@ -31,7 +63,7 @@ export function Img({
 }: ImgProps) {
   const { EditableImage, createImageUploadHandler } = useM2ZControl();
   const { getStoredToken } = useM2ZDashboard();
-  const mode = useM2ZEditMode();
+  const mode = useEditAwareMode();
   const ctx = usePageContextOptional();
   const raw = ctx ? getAtPathSimple(ctx.state, path) || fallback : fallback;
   const src = unwrapUrl(raw) || fallback;
@@ -65,19 +97,21 @@ export function Img({
     );
   }
 
-  if (fill) {
-    return (
-      <Image src={src} alt={alt} fill className={cn("object-cover", className)} />
-    );
-  }
-
   return (
-    <Image
-      src={src}
+    <ImgView
+      path={path}
       alt={alt}
-      width={width ?? 400}
-      height={height ?? 300}
       className={className}
+      fill={fill}
+      width={width}
+      height={height}
+      fallback={fallback}
     />
   );
+}
+
+export function Img(props: ImgProps) {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <ImgView {...props} />;
+  return <ImgEdit {...props} />;
 }

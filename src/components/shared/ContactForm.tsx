@@ -3,7 +3,10 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { FormConfig, FormField, FormValues } from "@agencia/m2z-control";
-import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
+import { EditableForm as EditableFormStatic } from "@agencia/m2z-control";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
+import { useM2ZControl } from "@/lib/m2z";
 import { Btn } from "@/components/editor/Btn";
 import { usePageContextOptional } from "@/context/PageContext";
 import { Button } from "@/components/ui/Button";
@@ -42,16 +45,19 @@ function readContactFormSnapshot(state: Record<string, unknown> | undefined): Co
   return contactForm as ContactFormSnapshot;
 }
 
-export const ContactForm = ({
+function ContactFormInner({
   className,
   variant = "default",
   tracking,
   btnTextPath,
   btnText = "SOLICITAR PROPOSTA",
-}: ContactFormProps) => {
-  const { EditableForm } = useM2ZControl();
+  mode,
+  editable,
+}: ContactFormProps & {
+  mode: "view" | "edit";
+  editable: boolean;
+}) {
   const router = useRouter();
-  const mode = useM2ZEditMode();
   const ctx = usePageContextOptional();
   const isTrabalhe = variant === "trabalhe";
   const snapshot = readContactFormSnapshot(ctx?.state);
@@ -78,7 +84,7 @@ export const ContactForm = ({
     "w-full bg-gray-50 border border-gray-200 rounded-lg p-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all text-text-main placeholder:text-gray-400";
 
   const patchContactForm = (patch: Partial<ContactFormSnapshot>) => {
-    if (!ctx) return;
+    if (!ctx || !editable) return;
     ctx.update({
       contactForm: {
         ...readContactFormSnapshot(ctx.state),
@@ -162,15 +168,23 @@ export const ContactForm = ({
           isError ? "opacity-20 pointer-events-none select-none filter blur-[1px]" : "opacity-100",
         )}
       >
-        <EditableForm
+        <EditableFormStatic
           mode={mode}
           fields={fields}
           formConfig={formConfig}
-          onFieldsChange={(nextFields) =>
-            patchContactForm(isTrabalhe ? { trabalheFields: nextFields } : { fields: nextFields })
+          onFieldsChange={
+            editable
+              ? (nextFields) =>
+                  patchContactForm(isTrabalhe ? { trabalheFields: nextFields } : { fields: nextFields })
+              : undefined
           }
-          onFormConfigChange={(nextConfig) =>
-            patchContactForm(isTrabalhe ? { trabalheConfig: nextConfig } : { config: nextConfig })
+          onFormConfigChange={
+            editable
+              ? (nextConfig) =>
+                  patchContactForm(
+                    isTrabalhe ? { trabalheConfig: nextConfig } : { config: nextConfig },
+                  )
+              : undefined
           }
           onSubmit={handleSubmit}
           isSubmitting={isLoading}
@@ -202,4 +216,18 @@ export const ContactForm = ({
       </div>
     </div>
   );
+}
+
+function ContactFormEdit(props: ContactFormProps) {
+  useM2ZControl();
+  const mode = useEditAwareMode();
+  return <ContactFormInner {...props} mode={mode} editable />;
+}
+
+export const ContactForm = (props: ContactFormProps) => {
+  const editSession = useEditSessionActive();
+  if (!editSession) {
+    return <ContactFormInner {...props} mode="view" editable={false} />;
+  }
+  return <ContactFormEdit {...props} />;
 };

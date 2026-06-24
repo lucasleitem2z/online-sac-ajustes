@@ -2,6 +2,11 @@
 
 import { useCallback, useMemo } from "react";
 import type { ImageGalleryConfig, ImageGalleryItem } from "@agencia/m2z-control";
+import {
+  EditableImageGallery,
+  DEFAULT_IMAGE_GALLERY_CONFIG,
+} from "@agencia/m2z-control";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
 import { useEditMode, useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { CLIENT_LOGOS, CLIENT_LOGO_URLS } from "@/lib/constants/client-logos";
@@ -30,23 +35,37 @@ function buildLogoItems(stored?: string[]): ImageGalleryItem[] {
   });
 }
 
-export function ClientLogosGallery() {
-  const {
-    EditableImageGallery,
-    DEFAULT_IMAGE_GALLERY_CONFIG,
-    createImageUploadHandler,
-  } = useM2ZControl();
-  const { getStoredToken } = useM2ZDashboard();
-  const { mode } = useEditMode();
+function useClientLogosData() {
   const ctx = usePageContextOptional();
   const clients = (ctx?.state?.clients ?? {}) as ClientsSnapshot;
 
   const galleryConfig = useMemo(
     () => ({ ...DEFAULT_IMAGE_GALLERY_CONFIG, ...clients.gallery }),
-    [DEFAULT_IMAGE_GALLERY_CONFIG, clients.gallery],
+    [clients.gallery],
   );
 
   const items = useMemo(() => buildLogoItems(clients.logos), [clients.logos]);
+
+  return { ctx, galleryConfig, items };
+}
+
+function ClientLogosGalleryView() {
+  const { galleryConfig, items } = useClientLogosData();
+
+  return (
+    <EditableImageGallery items={items} mode="view" config={galleryConfig} />
+  );
+}
+
+function ClientLogosGalleryEdit() {
+  const {
+    EditableImageGallery: EditableImageGalleryEdit,
+    DEFAULT_IMAGE_GALLERY_CONFIG: defaultConfig,
+    createImageUploadHandler,
+  } = useM2ZControl();
+  const { getStoredToken } = useM2ZDashboard();
+  const { mode } = useEditMode();
+  const { ctx, galleryConfig, items } = useClientLogosData();
 
   const onGalleryConfigChange = useCallback(
     (config: ImageGalleryConfig) => {
@@ -90,13 +109,13 @@ export function ClientLogosGallery() {
       clients: {
         ...current,
         logos: [...CLIENT_LOGO_URLS],
-        gallery: { ...DEFAULT_IMAGE_GALLERY_CONFIG },
+        gallery: { ...defaultConfig },
       },
     });
-  }, [DEFAULT_IMAGE_GALLERY_CONFIG, ctx]);
+  }, [ctx, defaultConfig]);
 
   return (
-    <EditableImageGallery
+    <EditableImageGalleryEdit
       items={items}
       mode={mode}
       config={galleryConfig}
@@ -108,4 +127,10 @@ export function ClientLogosGallery() {
       manageTitle="Logos de clientes"
     />
   );
+}
+
+export function ClientLogosGallery() {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <ClientLogosGalleryView />;
+  return <ClientLogosGalleryEdit />;
 }

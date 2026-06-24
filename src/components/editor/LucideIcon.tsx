@@ -4,7 +4,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { LucideIcon as LucideIconType } from "lucide-react";
 import { Clock } from "lucide-react";
-import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
+import { useEditAwareMode } from "@/lib/m2z/edit-mode";
+import { useM2ZControl } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getAtPathSimple } from "@/lib/snapshots/path";
 import { LUCIDE_ICON_OPTIONS, resolveLucideIcon } from "@/lib/lucide-icon-options";
@@ -22,7 +24,7 @@ interface LucideIconProps {
   defaultIcon?: LucideIconType;
 }
 
-export function LucideIcon({
+function LucideIconView({
   path,
   colorPath,
   bgColorPath,
@@ -33,8 +35,41 @@ export function LucideIcon({
   iconClassName,
   defaultIcon = Clock,
 }: LucideIconProps) {
+  const ctx = usePageContextOptional();
+  const iconName = ctx ? getAtPathSimple(ctx.state, path) || fallback : fallback;
+  const iconColor = ctx ? getAtPathSimple(ctx.state, colorPath) || fallbackColor : fallbackColor;
+  const iconBgColor = ctx
+    ? getAtPathSimple(ctx.state, bgColorPath) || fallbackBgColor
+    : fallbackBgColor;
+  const Icon = resolveLucideIcon(iconName, defaultIcon);
+
+  return (
+    <div
+      className={cn("rounded-xl p-3 transition-colors duration-300", wrapperClassName)}
+      style={{ backgroundColor: iconBgColor }}
+    >
+      <Icon
+        className={cn("h-6 w-6 transition-colors duration-300", iconClassName)}
+        style={{ color: iconColor }}
+      />
+    </div>
+  );
+}
+
+function LucideIconEdit(props: LucideIconProps) {
+  const {
+    path,
+    colorPath,
+    bgColorPath,
+    fallback,
+    fallbackColor = "#052dd1",
+    fallbackBgColor = "#eff6ff",
+    wrapperClassName,
+    iconClassName,
+    defaultIcon = Clock,
+  } = props;
   const { ColorPickerField, M2Z_Z_CLASS } = useM2ZControl();
-  const mode = useM2ZEditMode();
+  const mode = useEditAwareMode();
   const ctx = usePageContextOptional();
   const isEdit = mode === "edit";
   const [open, setOpen] = useState(false);
@@ -206,4 +241,10 @@ export function LucideIcon({
       {picker}
     </div>
   );
+}
+
+export function LucideIcon(props: LucideIconProps) {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <LucideIconView {...props} />;
+  return <LucideIconEdit {...props} />;
 }

@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
+import Image from "next/image";
 import type { BrandLogoConfig } from "@agencia/m2z-control";
+import { EditableBrandLogoSwitcher } from "@agencia/m2z-control";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
 import { useEditMode, useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContext } from "@/context/PageContext";
 import { fromHtml, unwrapUrl } from "@/lib/html";
@@ -29,7 +32,7 @@ function resolveLogo(
     ...fallback,
     ...raw,
     src: unwrapUrl(raw?.src ?? "") || fallback.src,
-    alt: raw?.alt ? fromHtml(String(raw.alt)) : fallback.alt,
+    alt: raw?.alt ? fromHtml(String(raw.alt)) : (fallback.alt ?? "Logo"),
     width: typeof raw?.width === "number" ? raw.width : fallback.width,
   };
 }
@@ -38,7 +41,36 @@ type HeaderBrandLogoProps = {
   isCompact: boolean;
 };
 
-export function HeaderBrandLogo({ isCompact }: HeaderBrandLogoProps) {
+function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
+  const { state } = usePageContext();
+  const dualLogo = parseBooleanFlag(state.logoDual);
+  const logo = useMemo(
+    () => resolveLogo(state.logo as Partial<BrandLogoConfig>, DEFAULT_LOGO),
+    [state.logo],
+  );
+  const logoScrolled = useMemo(
+    () => resolveLogo(state.logoScrolled as Partial<BrandLogoConfig>, DEFAULT_LOGO_SCROLLED),
+    [state.logoScrolled],
+  );
+  const active = dualLogo && isCompact ? logoScrolled : logo;
+
+  return (
+    <Image
+      src={active.src ?? DEFAULT_LOGO.src ?? "/images/logo-online-sac.svg"}
+      alt={active.alt ?? DEFAULT_LOGO.alt ?? "Online Sac"}
+      width={active.width ?? 128}
+      height={Math.round((active.width ?? 128) * 0.35)}
+      className={cn(
+        "h-auto w-auto transition-all duration-300",
+        !dualLogo && !isCompact && "invert brightness-0",
+        !dualLogo && isCompact && "invert-0 opacity-100",
+      )}
+      priority
+    />
+  );
+}
+
+function HeaderBrandLogoEdit({ isCompact }: HeaderBrandLogoProps) {
   const { EditableBrandLogoSwitcher, createImageUploadHandler } = useM2ZControl();
   const { getStoredToken } = useM2ZDashboard();
   const { mode } = useEditMode();
@@ -95,4 +127,10 @@ export function HeaderBrandLogo({ isCompact }: HeaderBrandLogoProps) {
       scrolledImageClassName={cn(!dualLogo && "invert-0 opacity-100")}
     />
   );
+}
+
+export function HeaderBrandLogo(props: HeaderBrandLogoProps) {
+  const editSession = useEditSessionActive();
+  if (!editSession) return <HeaderBrandLogoView {...props} />;
+  return <HeaderBrandLogoEdit {...props} />;
 }
