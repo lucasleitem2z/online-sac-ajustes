@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import type { Express } from "express";
 import { getM2ZApiApp } from "@/lib/m2z-api/server";
+
+type M2ZApiApp = Awaited<ReturnType<typeof getM2ZApiApp>>;
 
 export const config = {
   api: {
@@ -34,7 +35,7 @@ function normalizeUrl(req: NextApiRequest) {
 }
 
 function runExpress(
-  app: Express,
+  app: M2ZApiApp,
   req: NextApiRequest,
   res: NextApiResponse,
 ): Promise<void> {
