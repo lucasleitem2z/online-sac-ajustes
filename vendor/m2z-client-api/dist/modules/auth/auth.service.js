@@ -56,4 +56,21 @@ export async function getMe(userId) {
         user: formatAuthUser(user),
     };
 }
+/** Valida Bearer JWT in-process (App Router / serverless — sem HTTP loopback). */
+export async function verifyBearerToken(authorization) {
+    if (!authorization?.startsWith("Bearer "))
+        return null;
+    const token = authorization.slice(7).trim();
+    if (!token)
+        return null;
+    try {
+        const { connectDb } = await import("../../config/db.js");
+        await connectDb();
+        const decoded = jwt.verify(token, jwtSecret());
+        return UserModel.findById(decoded.id).select("-password");
+    }
+    catch {
+        return null;
+    }
+}
 //# sourceMappingURL=auth.service.js.map
