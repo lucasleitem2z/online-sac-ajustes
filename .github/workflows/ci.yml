@@ -1,0 +1,88 @@
+# Reutilizado pelos workflows de CI — build via monorepo m2z-core + overlay deste repo.
+# Slug = nome do repositório GitHub (ex.: online-sac → clientes/online-sac).
+
+name: CI
+
+on:
+  pull_request:
+    branches: [homolog, master, main]
+  push:
+    branches: [homolog, master, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  M2Z_CORE_REF: master
+  M2Z_CLIENT_SLUG: ${{ github.event.repository.name }}
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checar secrets obrigatórios
+        env:
+          M2Z_CORE_CHECKOUT_TOKEN: ${{ secrets.M2Z_CORE_CHECKOUT_TOKEN }}
+        run: |
+          if [ -z "${M2Z_CORE_CHECKOUT_TOKEN}" ]; then
+            echo "::error::Secret M2Z_CORE_CHECKOUT_TOKEN ausente."
+            echo "Repo → Settings → Secrets → Actions (PAT com leitura em M2Z-Clientes/m2z-core)."
+            exit 1
+          fi
+
+      - name: Checkout m2z-core (monorepo base)
+        uses: actions/checkout@v4
+        with:
+          repository: M2Z-Clientes/m2z-core
+          ref: ${{ env.M2Z_CORE_REF }}
+          path: m2z-core
+          token: ${{ secrets.M2Z_CORE_CHECKOUT_TOKEN }}
+
+      - name: Overlay repo do cliente
+        uses: actions/checkout@v4
+        with:
+          path: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: m2z-core/pnpm-lock.yaml
+
+      - name: Install (monorepo)
+        working-directory: m2z-core
+        run: pnpm install --frozen-lockfile
+
+      - name: Build pacotes @agencia
+        working-directory: m2z-core
+        run: |
+          pnpm --filter @agencia/m2z-control build
+          pnpm --filter @agencia/m2z-dashboard build
+
+      - name: Build site (Next.js)
+        working-directory: m2z-core
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: pnpm --filter @cliente/${{ env.M2Z_CLIENT_SLUG }} build
+
+      - name: Type check
+        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+        continue-on-error: true
+        run: pnpm run typecheck
+
+      - name: Validate M2Z patterns
+        working-directory: m2z-core/clientes/${{ env.M2Z_CLIENT_SLUG }}
+        run: |
+          if [ -f scripts/validate-m2z-patterns.mjs ]; then
+            pnpm run validate:m2z
+          else
+            echo "validate:m2z ausente — skip"
+          fi
