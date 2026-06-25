@@ -20,5 +20,6 @@ userSchema.pre("save", async function hashPassword() {
         return;
     this.password = await bcrypt.hash(this.password, 10);
 });
-export const UserModel = mongoose.model("User", userSchema);
+export const UserModel = mongoose.models.User ??
+    mongoose.model("User", userSchema);
 //# sourceMappingURL=user.model.js.map

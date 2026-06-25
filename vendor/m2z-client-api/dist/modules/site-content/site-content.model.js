@@ -6,5 +6,6 @@ const schema = new Schema({
     publishedAt: { type: Date, required: true },
 }, { timestamps: true });
 schema.index({ siteId: 1, slug: 1 }, { unique: true });
-export const SiteContentModel = mongoose.model("SiteContent", schema);
+export const SiteContentModel = mongoose.models.SiteContent ??
+    mongoose.model("SiteContent", schema);
 //# sourceMappingURL=site-content.model.js.map
