@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const cdnEnabled = Boolean(process.env.NEXT_PUBLIC_M2Z_CDN_BASE?.trim());
+const packageRoot = path.dirname(fileURLToPath(import.meta.url));
+const monorepoRoot = path.resolve(packageRoot, "../..");
+const inMonorepo = existsSync(path.join(monorepoRoot, "pnpm-workspace.yaml"));
 
 const nextConfig: NextConfig = {
   transpilePackages: cdnEnabled
@@ -55,6 +61,12 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   reactCompiler: true,
+  ...(inMonorepo && process.env.NODE_ENV === "production"
+    ? {
+        outputFileTracingRoot: monorepoRoot,
+        turbopack: { root: monorepoRoot },
+      }
+    : {}),
 };
 
 export default nextConfig;
