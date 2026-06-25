@@ -1745,6 +1745,24 @@ function AuthGuard({
   return /* @__PURE__ */ jsx(Fragment, { children });
 }
 
+// src/lib/session-expired.ts
+var DEFAULT_LOGIN_PATH = "/dashboard/login";
+function buildLoginRedirectUrl(options) {
+  if (typeof window === "undefined") return options?.loginPath ?? DEFAULT_LOGIN_PATH;
+  const loginPath = options?.loginPath ?? DEFAULT_LOGIN_PATH;
+  const url = new URL(loginPath, window.location.origin);
+  const returnTo = options?.returnTo ?? `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (returnTo && returnTo !== loginPath && !returnTo.startsWith(loginPath)) {
+    url.searchParams.set("returnTo", returnTo);
+  }
+  return url.toString();
+}
+function handleSessionExpired(options) {
+  if (typeof window === "undefined") return;
+  clearAuth();
+  window.location.assign(buildLoginRedirectUrl(options));
+}
+
 // src/lib/api/media.ts
 async function uploadOptimizedImage(options) {
   const { config, file, token, tags } = options;
@@ -1772,6 +1790,6 @@ async function uploadOptimizedImage(options) {
   return await response.json();
 }
 
-export { AuthGuard, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, EditModeProvider, IntegrationsForm, LeadCard, LeadsKanban, LoginPage, M2ZAuthProvider, M2ZLogo, M2ZProvider, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, PreviewViewportProvider, SiteEditHistoryProvider, SiteEditorToolbar, SitePreviewFrame, SiteSettingsPanel, applyProjectColorPalette, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
+export { AuthGuard, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, EditModeProvider, IntegrationsForm, LeadCard, LeadsKanban, LoginPage, M2ZAuthProvider, M2ZLogo, M2ZProvider, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, PreviewViewportProvider, SiteEditHistoryProvider, SiteEditorToolbar, SitePreviewFrame, SiteSettingsPanel, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

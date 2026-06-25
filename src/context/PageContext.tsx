@@ -100,8 +100,14 @@ function PageProviderEdit({
   initialPublished?: PageSnapshot | null;
 }) {
   const dashboard = useM2ZDashboard();
-  const control = useM2ZControl();
-  const { createDefaultSectionBackground } = control;
+  const {
+    createDefaultSectionBackground,
+    isSessionExpiredError,
+    SessionExpiredError,
+    useEditorToast,
+  } = useM2ZControl();
+  const toast = useEditorToast();
+  const { handleSessionExpired } = dashboard;
 
   const baseline = useMemo(
     () => buildPageBaseline(slug, initialPublished),
@@ -176,7 +182,9 @@ function PageProviderEdit({
     setPublishError(null);
     try {
       const token = dashboard.getStoredToken();
-      if (!token) throw new Error("Sessão expirada. Faça login novamente.");
+      if (!token) {
+        throw new SessionExpiredError();
+      }
 
       const result = await fetch(`/api/content/${slug}`, {
         method: "PUT",
@@ -190,18 +198,28 @@ function PageProviderEdit({
       if (!result.ok) {
         const body = (await result.json()) as { message?: string };
         if (result.status === 401) {
-          throw new Error("Sessão expirada. Faça login novamente.");
+          throw new SessionExpiredError();
         }
         throw new Error(body.message ?? "Falha ao publicar");
       }
 
       setPublishedSnapshot(state);
+      toast.success("Alterações publicadas");
     } catch (error) {
-      setPublishError(error instanceof Error ? error.message : "Erro ao publicar");
+      const message = error instanceof Error ? error.message : "Erro ao publicar";
+      if (isSessionExpiredError(error)) {
+        toast.error(message);
+        window.setTimeout(() => {
+          handleSessionExpired({ returnTo: window.location.href });
+        }, 400);
+        return;
+      }
+      setPublishError(message);
+      toast.error(message);
     } finally {
       setIsPublishing(false);
     }
-  }, [slug, state, dashboard]);
+  }, [slug, state, dashboard, toast, isSessionExpiredError, handleSessionExpired, SessionExpiredError]);
 
   const value = useMemo(
     () => ({

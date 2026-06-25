@@ -21,7 +21,6 @@ export function PageChrome() {
     setSettingsOpen,
     isDirty,
     isPublishing,
-    publishError,
     publish,
   } = usePageContext();
 
@@ -49,14 +48,6 @@ export function PageChrome() {
             void publish();
           }}
         />
-        {publishError ? (
-          <p
-            role="alert"
-            className="fixed bottom-4 left-1/2 z-[9999] max-w-md -translate-x-1/2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800 shadow-lg"
-          >
-            {publishError}
-          </p>
-        ) : null}
         <SiteSettingsPanel
           open={settingsOpen}
           palette={state.theme ?? DEFAULT_PROJECT_COLOR_PALETTE}

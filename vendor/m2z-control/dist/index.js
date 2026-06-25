@@ -1,6 +1,6 @@
 "use client";
 import { useEditor, EditorContent, BubbleMenu } from '@tiptap/react';
-import { useEffect, useId, useRef, useState, useCallback, useLayoutEffect, useMemo } from 'react';
+import { createContext, useEffect, useState, useRef, useCallback, useMemo, useContext, useId, useLayoutEffect } from 'react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import Link from '@tiptap/extension-link';
@@ -631,6 +631,110 @@ var M2Z_HERO_LAYER_CLASS = {
   imageChrome: "m2z-z-hero-image-chrome",
   settingsPanel: "m2z-z-hero-settings"
 };
+var EditorToastContext = createContext(null);
+var DEFAULT_DURATION = {
+  success: 3200,
+  error: 5600,
+  warning: 4800,
+  info: 4e3
+};
+function toastIcon(variant) {
+  switch (variant) {
+    case "success":
+      return "\u2713";
+    case "error":
+      return "!";
+    case "warning":
+      return "\u26A0";
+    default:
+      return "i";
+  }
+}
+function EditorToastCard({
+  item,
+  onDismiss
+}) {
+  useEffect(() => {
+    const timer = window.setTimeout(() => onDismiss(item.id), item.durationMs);
+    return () => window.clearTimeout(timer);
+  }, [item.durationMs, item.id, onDismiss]);
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      role: item.variant === "error" ? "alert" : "status",
+      className: cn(
+        "m2z-editor-toast",
+        `m2z-editor-toast--${item.variant}`,
+        M2Z_Z_CLASS.toast
+      ),
+      children: [
+        /* @__PURE__ */ jsx("span", { className: "m2z-editor-toast__icon", "aria-hidden": true, children: toastIcon(item.variant) }),
+        /* @__PURE__ */ jsx("p", { className: "m2z-editor-toast__message", children: item.message }),
+        /* @__PURE__ */ jsx(
+          "button",
+          {
+            type: "button",
+            className: "m2z-editor-toast__close",
+            "aria-label": "Fechar",
+            onClick: () => onDismiss(item.id),
+            children: "\xD7"
+          }
+        )
+      ]
+    }
+  );
+}
+function EditorToastProvider({ children }) {
+  const [items, setItems] = useState([]);
+  const [mounted, setMounted] = useState(false);
+  const seq = useRef(0);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const dismiss = useCallback((id) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  }, []);
+  const push = useCallback((input) => {
+    const variant = input.variant ?? "info";
+    const id = `m2z-toast-${Date.now()}-${seq.current++}`;
+    const item = {
+      id,
+      message: input.message,
+      variant,
+      durationMs: input.durationMs ?? DEFAULT_DURATION[variant]
+    };
+    setItems((prev) => [...prev.slice(-4), item]);
+    return id;
+  }, []);
+  const value = useMemo(
+    () => ({
+      push,
+      dismiss,
+      success: (message, durationMs) => push({ message, variant: "success", durationMs }),
+      error: (message, durationMs) => push({ message, variant: "error", durationMs }),
+      warning: (message, durationMs) => push({ message, variant: "warning", durationMs }),
+      info: (message, durationMs) => push({ message, variant: "info", durationMs })
+    }),
+    [push, dismiss]
+  );
+  return /* @__PURE__ */ jsxs(EditorToastContext.Provider, { value, children: [
+    children,
+    mounted ? createPortal(
+      /* @__PURE__ */ jsx("div", { className: "m2z-editor-toast-stack", "aria-live": "polite", children: items.map((item) => /* @__PURE__ */ jsx(EditorToastCard, { item, onDismiss: dismiss }, item.id)) }),
+      document.body
+    ) : null
+  ] });
+}
+function useEditorToast() {
+  const ctx = useContext(EditorToastContext);
+  if (!ctx) {
+    throw new Error("useEditorToast requer EditorToastProvider");
+  }
+  return ctx;
+}
+function useEditorToastOptional() {
+  return useContext(EditorToastContext);
+}
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -695,7 +799,12 @@ function EditableImage({
   const [internalScale, setInternalScale] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
   const [isFileDragOver, setIsFileDragOver] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [previewSrc, setPreviewSrc] = useState(null);
+  const previewBlobRef = useRef(null);
+  const uploadBaseSrcRef = useRef(src);
   const fileDragDepthRef = useRef(0);
+  const toast = useEditorToastOptional();
   const [containerSize, setContainerSize] = useState({ w: 0, h: 0 });
   const [naturalSize, setNaturalSize] = useState({ w: 0, h: 0 });
   const xPercent = controlledX ?? internalX;
@@ -817,20 +926,62 @@ function EditableImage({
     const img = event.currentTarget;
     setNaturalSize({ w: img.naturalWidth, h: img.naturalHeight });
   }, []);
+  const clearPreview = useCallback(() => {
+    if (previewBlobRef.current) {
+      URL.revokeObjectURL(previewBlobRef.current);
+      previewBlobRef.current = null;
+    }
+    setPreviewSrc(null);
+    setIsUploading(false);
+  }, []);
+  useEffect(() => {
+    if (!previewSrc) return;
+    if (src !== uploadBaseSrcRef.current) {
+      clearPreview();
+    }
+  }, [src, previewSrc, clearPreview]);
+  useEffect(
+    () => () => {
+      if (previewBlobRef.current) URL.revokeObjectURL(previewBlobRef.current);
+    },
+    []
+  );
+  const runUpload = useCallback(
+    async (file) => {
+      if (!onUpload) return;
+      uploadBaseSrcRef.current = src;
+      const blobUrl = URL.createObjectURL(file);
+      if (previewBlobRef.current) URL.revokeObjectURL(previewBlobRef.current);
+      previewBlobRef.current = blobUrl;
+      setPreviewSrc(blobUrl);
+      setIsUploading(true);
+      try {
+        await onUpload(file);
+      } catch (error) {
+        clearPreview();
+        const message = error instanceof Error ? error.message : "Falha ao enviar imagem";
+        toast?.error(message);
+        throw error;
+      } finally {
+        setIsUploading(false);
+      }
+    },
+    [onUpload, src, clearPreview, toast]
+  );
   const handleFile = useCallback(
     async (event) => {
       const file = event.target.files?.[0];
-      if (file) await onUpload?.(file);
+      if (file) await runUpload(file);
       event.target.value = "";
     },
-    [onUpload]
+    [runUpload]
   );
   const uploadFile = useCallback(
     async (file) => {
       if (!file.type.startsWith("image/")) return;
-      await onUpload?.(file);
+      await runUpload(file);
     },
-    [onUpload]
+    [runUpload]
   );
   const hasFileDrag = useCallback((event) => {
     return [...event.dataTransfer.types].includes("Files");
@@ -872,6 +1023,7 @@ function EditableImage({
     [isEdit, onUpload, uploadFile]
   );
   const useAbsoluteLayout = metrics && naturalSize.w > 0 && naturalSize.h > 0;
+  const displaySrc = previewSrc ?? src;
   const editChrome = isEdit ? /* @__PURE__ */ jsxs(Fragment, { children: [
     canReposition ? /* @__PURE__ */ jsx(
       "div",
@@ -921,9 +1073,10 @@ function EditableImage({
         htmlFor: inputId,
         className: cn(
           "m2z-image-upload m2z-image-upload--edit",
+          isUploading && "m2z-image-upload--busy",
           M2Z_Z_CLASS.control
         ),
-        children: "Alterar imagem"
+        children: isUploading ? "Enviando\u2026" : "Alterar imagem"
       }
     ) : null,
     extraEditChrome
@@ -956,7 +1109,7 @@ function EditableImage({
             children: /* @__PURE__ */ jsx(
               "img",
               {
-                src,
+                src: displaySrc,
                 alt,
                 draggable: false,
                 onLoad: handleImageLoad,
@@ -985,6 +1138,7 @@ function EditableImage({
           }
         ),
         isEdit && onUpload && isFileDragOver ? /* @__PURE__ */ jsx("div", { className: "m2z-image-drop-overlay", "aria-hidden": true, children: /* @__PURE__ */ jsx("span", { className: "m2z-image-drop-overlay__label", children: "Solte a imagem aqui" }) }) : null,
+        isUploading ? /* @__PURE__ */ jsx("div", { className: "m2z-image-uploading-overlay", "aria-live": "polite", children: /* @__PURE__ */ jsx("span", { className: "m2z-image-uploading-overlay__label", children: "Otimizando imagem\u2026" }) }) : null,
         onUpload ? /* @__PURE__ */ jsx(
           "input",
           {
@@ -2734,6 +2888,24 @@ function EditableForm({
   );
 }
 
+// src/lib/session-errors.ts
+var SESSION_EXPIRED_MESSAGE = "Sess\xE3o expirada. Fa\xE7a login novamente.";
+var SessionExpiredError = class extends Error {
+  constructor(message = SESSION_EXPIRED_MESSAGE) {
+    super(message);
+    this.name = "SessionExpiredError";
+  }
+};
+function isSessionExpiredMessage(message) {
+  const m = message.trim().toLowerCase();
+  return m.includes("sess\xE3o expirada") || m.includes("sessao expirada") || m.includes("session expired") || m.includes("token expirado") || m.includes("jwt expired") || m === "unauthorized" || m === "401";
+}
+function isSessionExpiredError(error) {
+  if (error instanceof SessionExpiredError) return true;
+  if (error instanceof Error) return isSessionExpiredMessage(error.message);
+  return isSessionExpiredMessage(String(error));
+}
+
 // src/lib/media-url.ts
 var UPLOADS_PREFIX = "/uploads/";
 function normalizeMediaUrl(value) {
@@ -2771,6 +2943,11 @@ async function uploadOptimizedImage(options) {
       const body = await response.json();
       if (body.message) message = body.message;
     } catch {
+    }
+    if (response.status === 401) {
+      throw new SessionExpiredError(
+        message.toLowerCase().includes("sess\xE3o") || message.toLowerCase().includes("sessao") ? message : void 0
+      );
     }
     throw new Error(message);
   }
@@ -4966,6 +5143,6 @@ function EditableBrandLogoSwitcher({
   );
 }
 
-export { BRAND_LOGO_ROLE_HINTS, BRAND_LOGO_ROLE_LABELS, BRAND_LOGO_WIDTH_MAX, BRAND_LOGO_WIDTH_MIN, BUTTON_ICON_PRESETS, ColorPickerField, DEFAULT_BRAND_LOGO_CONFIG, DEFAULT_IMAGE_GALLERY_CONFIG, DEFAULT_SECTION_ICON_ID, EditableBrandLogo, EditableBrandLogoSwitcher, EditableButton, EditableButtonConfigPanel, EditableForm, EditableHeroBanner, EditableImage, EditableImageGallery, EditableImageGalleryConfigPanel, EditableImageGalleryManageModal, EditableSection, EditableText, HERO_OVERLAY_LABELS, HERO_OVERLAY_VARIANTS, IMAGE_GALLERY_LAYOUT_LABELS, M2ZEditor, M2Z_HERO_LAYER, M2Z_HERO_LAYER_CLASS, M2Z_Z, M2Z_Z_CLASS, ResizableTextBlock, SECTION_BACKGROUND_LABELS, SECTION_ICON_PRESETS, SectionIconPicker, buildFormSubmission, canNavigateViaHref, createDefaultSectionBackground, createImageUploadHandler, createM2ZEditorExtensions, findSectionIconPreset, handleButtonNavigate, iconIdFromGlyph, normalizeMediaUrl, resolveButtonData, resolveSectionIconGlyph, uploadOptimizedImage, validateFormValues };
+export { BRAND_LOGO_ROLE_HINTS, BRAND_LOGO_ROLE_LABELS, BRAND_LOGO_WIDTH_MAX, BRAND_LOGO_WIDTH_MIN, BUTTON_ICON_PRESETS, ColorPickerField, DEFAULT_BRAND_LOGO_CONFIG, DEFAULT_IMAGE_GALLERY_CONFIG, DEFAULT_SECTION_ICON_ID, EditableBrandLogo, EditableBrandLogoSwitcher, EditableButton, EditableButtonConfigPanel, EditableForm, EditableHeroBanner, EditableImage, EditableImageGallery, EditableImageGalleryConfigPanel, EditableImageGalleryManageModal, EditableSection, EditableText, EditorToastProvider, HERO_OVERLAY_LABELS, HERO_OVERLAY_VARIANTS, IMAGE_GALLERY_LAYOUT_LABELS, M2ZEditor, M2Z_HERO_LAYER, M2Z_HERO_LAYER_CLASS, M2Z_Z, M2Z_Z_CLASS, ResizableTextBlock, SECTION_BACKGROUND_LABELS, SECTION_ICON_PRESETS, SESSION_EXPIRED_MESSAGE, SectionIconPicker, SessionExpiredError, buildFormSubmission, canNavigateViaHref, createDefaultSectionBackground, createImageUploadHandler, createM2ZEditorExtensions, findSectionIconPreset, handleButtonNavigate, iconIdFromGlyph, isSessionExpiredError, isSessionExpiredMessage, normalizeMediaUrl, resolveButtonData, resolveSectionIconGlyph, uploadOptimizedImage, useEditorToast, useEditorToastOptional, validateFormValues };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

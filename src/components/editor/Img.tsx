@@ -61,8 +61,14 @@ function ImgEdit({
   height,
   fallback = "",
 }: ImgProps) {
-  const { EditableImage, createImageUploadHandler } = useM2ZControl();
-  const { getStoredToken } = useM2ZDashboard();
+  const {
+    EditableImage,
+    createImageUploadHandler,
+    isSessionExpiredError,
+    useEditorToastOptional,
+  } = useM2ZControl();
+  const { getStoredToken, handleSessionExpired } = useM2ZDashboard();
+  const toast = useEditorToastOptional();
   const mode = useEditAwareMode();
   const ctx = usePageContextOptional();
   const raw = ctx ? getAtPathSimple(ctx.state, path) || fallback : fallback;
@@ -85,8 +91,18 @@ function ImgEdit({
         src={src}
         alt={alt}
         onUpload={async (file) => {
-          const url = await uploadHandler(file);
-          onChange(url);
+          try {
+            const url = await uploadHandler(file);
+            onChange(url);
+            toast?.success("Imagem atualizada");
+          } catch (error) {
+            if (isSessionExpiredError(error)) {
+              window.setTimeout(() => {
+                handleSessionExpired({ returnTo: window.location.href });
+              }, 400);
+            }
+            throw error;
+          }
         }}
         className={cn(fill && "object-cover", className)}
         containerClassName={cn(
