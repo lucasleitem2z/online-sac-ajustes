@@ -8,37 +8,37 @@ alwaysApply: false
 
 Este repo deve seguir **feat/* → homolog → master/main** com deploy em `hmg-*`.
 
-## Se o pipeline estiver ausente ou incompleto
+## Homolog pública (obrigatório)
 
-No monorepo **m2z-core** (não só neste repo), o agente deve **executar** (não só documentar):
+**Qualquer pessoa** deve acessar homologação sem login Vercel:
+
+- `https://hmg-online-sac.m2z.app.br`
+- `https://hmg-online-sac.vercel.app`
+- `https://hmg.onlinesac.com.br`
+
+Se a URL redirecionar para `vercel.com/login`, o projeto tem **Vercel Authentication** ativa — incorreto para homolog.
+
+No monorepo `m2z-core`:
+
+```bash
+pnpm homolog:fix -- --slug online-sac --vercel-project online-sac --custom-domain onlinesac.com.br
+```
+
+## Se o pipeline estiver ausente ou incompleto
 
 ```bash
 cd <m2z-core>
-pnpm homolog:check -- --slug <slug-do-cliente> --vercel-project <nome-vercel> [--custom-domain dominio.com.br]
-pnpm homolog:fix  -- --slug <slug> --vercel-project <nome-vercel> [--custom-domain dominio.com.br]
+pnpm homolog:check -- --slug online-sac --vercel-project online-sac --custom-domain onlinesac.com.br
+pnpm homolog:fix  -- --slug online-sac --vercel-project online-sac --custom-domain onlinesac.com.br
 ```
-
-O `fix` copia `.github/` do template, cria branch `homolog`, protege branches, configura domínios Vercel e commita `.github/` neste repo.
 
 ## Arquivos obrigatórios neste repo
 
 - `.github/workflows/pr-gate.yml`
-- `.github/workflows/ci.yml` — build via monorepo `m2z-core` (não na Vercel)
-- `.github/workflows/deploy-homolog.yml` / `deploy-production.yml`
+- `.github/workflows/deploy-homolog.yml`
+- `.github/workflows/deploy-production.yml`
 - `.github/pull_request_template.md`
-- `vercel.json` com `ignoreCommand` (Vercel não executa `npm install`)
 
-**Não edite manualmente** — fonte em `m2z-core/shared/templates/client-default/`.
+Fonte: `m2z-core/shared/templates/client-default/.github/`.
 
-## Erro `workspace:*` na Vercel
-
-Normal se a Vercel buildar direto. O CI no GitHub monta o monorepo e faz o build; a Vercel só recebe `--prebuilt`. Verifique secrets `M2Z_CORE_CHECKOUT_TOKEN` + workflows acima.
-
-## URLs de homologação
-
-| Tipo | Padrão |
-|------|--------|
-| Vercel | `https://hmg-{projeto-vercel}.vercel.app` |
-| Domínio cliente | `https://hmg.{dominio-apex}` |
-
-Doc completa: `m2z-core/docs/vercel-homolog-pipeline.md`.
+Doc completa: `m2z-core/docs/vercel-homolog-pipeline.md` (seção **Homolog pública**).
