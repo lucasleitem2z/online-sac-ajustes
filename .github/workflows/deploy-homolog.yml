@@ -70,3 +70,5 @@ jobs:
         run: |
           url=$(vercel deploy --prebuilt --token="${VERCEL_TOKEN}")
           echo "Homolog URL: $url"
+          vercel alias set "$url" "hmg-${{ github.event.repository.name }}.m2z.app.br" --token="${VERCEL_TOKEN}" || true
+          vercel alias set "$url" "hmg-${{ github.event.repository.name }}.vercel.app" --token="${VERCEL_TOKEN}" || true
