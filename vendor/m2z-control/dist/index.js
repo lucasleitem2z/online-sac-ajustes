@@ -4634,12 +4634,14 @@ function EditableImageGalleryConfigPanel({
 var BRAND_LOGO_ROLE_LABELS = {
   site: "Logo do site",
   "header-top": "Logo no topo",
-  "header-scrolled": "Logo ao rolar"
+  "header-scrolled": "Logo ao rolar",
+  footer: "Logo do rodap\xE9"
 };
 var BRAND_LOGO_ROLE_HINTS = {
   site: "Usada no menu superior e no rodap\xE9. Formatos: PNG, JPG, SVG ou WebP.",
   "header-top": "Exibida no topo da p\xE1gina, antes de rolar.",
-  "header-scrolled": "Exibida no menu ap\xF3s rolar a p\xE1gina."
+  "header-scrolled": "Exibida no menu ap\xF3s rolar a p\xE1gina.",
+  footer: "Exibida no rodap\xE9 do site. Recomendado PNG branco ou SVG claro sobre fundo escuro."
 };
 var DEFAULT_BRAND_LOGO_CONFIG = {
   src: "",

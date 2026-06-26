@@ -571,7 +571,7 @@ interface BrandLogoConfig {
     /** Largura base em px (menu e rodapé). */
     width?: number;
 }
-type BrandLogoRole = "site" | "header-top" | "header-scrolled";
+type BrandLogoRole = "site" | "header-top" | "header-scrolled" | "footer";
 declare const BRAND_LOGO_ROLE_LABELS: Record<BrandLogoRole, string>;
 declare const BRAND_LOGO_ROLE_HINTS: Record<BrandLogoRole, string>;
 declare const DEFAULT_BRAND_LOGO_CONFIG: BrandLogoConfig;
