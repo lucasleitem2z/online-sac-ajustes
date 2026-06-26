@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { EditModeGuard } from "@agencia/m2z-dashboard";
 import { useEditMode, useM2ZDashboard } from "@/lib/m2z";
-import { EditModeGuard } from "@/components/editor/EditModeGuard";
+import { LOGIN_PATH } from "@/lib/auth-routes";
 
 export function PageEditorShell({
   children,
@@ -31,7 +32,7 @@ export function PageEditorShell({
   }, [isPreviewSession, snapshot, history, writePreviewSnapshot]);
 
   return (
-    <EditModeGuard>
+    <EditModeGuard loginPath={LOGIN_PATH}>
       {useIframe && widthPx ? (
         <>
           <PreviewViewportBar />

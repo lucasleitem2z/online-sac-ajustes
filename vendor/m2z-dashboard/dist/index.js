@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useState, useCallback, useEffect, useMemo, useContext, useRef, useSyncExternalStore, useId } from 'react';
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
+import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useSensors, useSensor, PointerSensor, DndContext, DragOverlay } from '@dnd-kit/core';
@@ -426,6 +427,74 @@ function M2ZLogo({ className, title = "M2Z" }) {
       ]
     }
   );
+}
+function EditorSessionSplash({
+  message = "Carregando editor\u2026",
+  className
+}) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted || typeof document === "undefined") return null;
+  return createPortal(
+    /* @__PURE__ */ jsx(
+      "div",
+      {
+        className: cn("m2z-editor-splash", className),
+        role: "status",
+        "aria-live": "polite",
+        "aria-busy": "true",
+        children: /* @__PURE__ */ jsxs("div", { className: "m2z-editor-splash__content", children: [
+          /* @__PURE__ */ jsx("div", { className: "m2z-editor-splash__ring", "aria-hidden": "true", children: /* @__PURE__ */ jsx(M2ZLogo, { className: "m2z-editor-splash__logo", title: "M2Z" }) }),
+          /* @__PURE__ */ jsx("p", { className: "m2z-editor-splash__message", children: message })
+        ] })
+      }
+    ),
+    document.body
+  );
+}
+
+// src/lib/session-expired.ts
+var DEFAULT_LOGIN_PATH = "/dashboard/login";
+function buildLoginRedirectUrl(options) {
+  if (typeof window === "undefined") return options?.loginPath ?? DEFAULT_LOGIN_PATH;
+  const loginPath = options?.loginPath ?? DEFAULT_LOGIN_PATH;
+  const url = new URL(loginPath, window.location.origin);
+  const returnTo = options?.returnTo ?? `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (returnTo && returnTo !== loginPath && !returnTo.startsWith(loginPath)) {
+    url.searchParams.set("returnTo", returnTo);
+  }
+  return url.toString();
+}
+function handleSessionExpired(options) {
+  if (typeof window === "undefined") return;
+  clearAuth();
+  window.location.assign(buildLoginRedirectUrl(options));
+}
+function EditModeGuard({
+  children,
+  loginPath = DEFAULT_LOGIN_PATH,
+  loadingMessage = "Preparando o editor\u2026",
+  redirectMessage = "Redirecionando para login\u2026"
+}) {
+  const { isEditUrlActive } = useEditMode();
+  const { isAuthenticated, isLoading } = useM2ZAuth();
+  const awaitingSession = isEditUrlActive && (isLoading || !isAuthenticated);
+  useEffect(() => {
+    if (!isEditUrlActive || isLoading || isAuthenticated) return;
+    const returnTo = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    window.location.assign(buildLoginRedirectUrl({ loginPath, returnTo }));
+  }, [isEditUrlActive, isAuthenticated, isLoading, loginPath]);
+  if (awaitingSession) {
+    return /* @__PURE__ */ jsx(
+      EditorSessionSplash,
+      {
+        message: isLoading ? loadingMessage : redirectMessage
+      }
+    );
+  }
+  return /* @__PURE__ */ jsx(Fragment, { children });
 }
 function IconPage({ className }) {
   return /* @__PURE__ */ jsxs("svg", { className, viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, children: [
@@ -1827,28 +1896,10 @@ function AuthGuard({
     }
   }, [isLoading, isAuthenticated, onUnauthenticated]);
   if (isLoading) {
-    return /* @__PURE__ */ jsx("div", { className: "m2z-dash-root m2z-flex m2z-min-h-screen m2z-items-center m2z-justify-center", children: /* @__PURE__ */ jsx("p", { className: "m2z-text-sm m2z-text-m2z-muted", children: "Carregando\u2026" }) });
+    return /* @__PURE__ */ jsx(EditorSessionSplash, { message: "Carregando\u2026" });
   }
   if (!isAuthenticated) return /* @__PURE__ */ jsx(Fragment, { children: fallback });
   return /* @__PURE__ */ jsx(Fragment, { children });
-}
-
-// src/lib/session-expired.ts
-var DEFAULT_LOGIN_PATH = "/dashboard/login";
-function buildLoginRedirectUrl(options) {
-  if (typeof window === "undefined") return options?.loginPath ?? DEFAULT_LOGIN_PATH;
-  const loginPath = options?.loginPath ?? DEFAULT_LOGIN_PATH;
-  const url = new URL(loginPath, window.location.origin);
-  const returnTo = options?.returnTo ?? `${window.location.pathname}${window.location.search}${window.location.hash}`;
-  if (returnTo && returnTo !== loginPath && !returnTo.startsWith(loginPath)) {
-    url.searchParams.set("returnTo", returnTo);
-  }
-  return url.toString();
-}
-function handleSessionExpired(options) {
-  if (typeof window === "undefined") return;
-  clearAuth();
-  window.location.assign(buildLoginRedirectUrl(options));
 }
 
 // src/lib/api/media.ts
@@ -1878,6 +1929,6 @@ async function uploadOptimizedImage(options) {
   return await response.json();
 }
 
-export { AuthGuard, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, EditModeProvider, IntegrationsForm, LeadCard, LeadsKanban, LoginPage, M2ZAuthProvider, M2ZLogo, M2ZProvider, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, PreviewViewportProvider, SiteEditHistoryProvider, SiteEditorToolbar, SitePreviewFrame, SiteSettingsPanel, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
+export { AuthGuard, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, EditModeGuard, EditModeProvider, EditorSessionSplash, IntegrationsForm, LeadCard, LeadsKanban, LoginPage, M2ZAuthProvider, M2ZLogo, M2ZProvider, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, PreviewViewportProvider, SiteEditHistoryProvider, SiteEditorToolbar, SitePreviewFrame, SiteSettingsPanel, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

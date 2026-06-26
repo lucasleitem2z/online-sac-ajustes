@@ -149,6 +149,26 @@ declare function useEditMode(): EditModeContextValue;
 /** Atalho para passar em componentes @agencia/m2z-control. */
 declare function useM2ZEditMode(): EditMode;
 
+interface EditorSessionSplashProps {
+    message?: string;
+    className?: string;
+}
+/** Overlay fullscreen com símbolo M2Z — sessão do editor / redirect para login. */
+declare function EditorSessionSplash({ message, className, }: EditorSessionSplashProps): react.ReactPortal | null;
+
+interface EditModeGuardProps {
+    children: ReactNode;
+    /** Rota de login do cliente (ex.: `/login`). */
+    loginPath?: string;
+    loadingMessage?: string;
+    redirectMessage?: string;
+}
+/**
+ * Bloqueia o conteúdo editável até a sessão estar pronta.
+ * Com ?mode=edit sem login, exibe splash e redireciona para login.
+ */
+declare function EditModeGuard({ children, loginPath, loadingMessage, redirectMessage, }: EditModeGuardProps): react.JSX.Element;
+
 interface M2ZLogoProps {
     className?: string;
     title?: string;
@@ -401,4 +421,4 @@ declare const M2Z_MASTER_DEFAULT_PASSWORD = "00Catalisti@,,";
 /** Pré-preenche login em dev (Next.js `next dev`). Desative com NEXT_PUBLIC_M2Z_PREFILL_LOGIN=false */
 declare function shouldPrefillMasterLogin(): boolean;
 
-export { AuthGuard, type AuthGuardProps, type AuthResponse, type AuthUser, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, type DashboardLayoutProps, type DashboardNavItem, type EditMode, type EditModeContextValue, EditModeProvider, type EditModeProviderProps, IntegrationsForm, type IntegrationsFormProps, type IntegrationsStatus, type KanbanColumn, type Lead, LeadCard, type LeadCardProps, type LeadStage, LeadsKanban, type LeadsKanbanProps, LoginPage, type LoginPageProps, type M2ZApiConfig, type M2ZAuthContextValue, M2ZAuthProvider, type M2ZAuthProviderProps, M2ZLogo, type M2ZLogoProps, M2ZProvider, type M2ZProviderProps, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, type MasterRole, type MediaUploadResult, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, type PreviewViewportBarProps, type PreviewViewportContextValue, type PreviewViewportPreset, PreviewViewportProvider, type PreviewViewportProviderProps, type ProjectColorPalette, type ProjectConfig, type SiteEditHistoryContextValue, SiteEditHistoryProvider, type SiteEditHistoryProviderProps, type SiteEditorPageOption, SiteEditorToolbar, type SiteEditorToolbarProps, type SiteIntegrations, SitePreviewFrame, type SitePreviewFrameProps, SiteSettingsPanel, type SiteSettingsPanelProps, type SiteSnapshot, type UploadImageOptions, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
+export { AuthGuard, type AuthGuardProps, type AuthResponse, type AuthUser, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, type DashboardLayoutProps, type DashboardNavItem, type EditMode, type EditModeContextValue, EditModeGuard, type EditModeGuardProps, EditModeProvider, type EditModeProviderProps, EditorSessionSplash, type EditorSessionSplashProps, IntegrationsForm, type IntegrationsFormProps, type IntegrationsStatus, type KanbanColumn, type Lead, LeadCard, type LeadCardProps, type LeadStage, LeadsKanban, type LeadsKanbanProps, LoginPage, type LoginPageProps, type M2ZApiConfig, type M2ZAuthContextValue, M2ZAuthProvider, type M2ZAuthProviderProps, M2ZLogo, type M2ZLogoProps, M2ZProvider, type M2ZProviderProps, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, type MasterRole, type MediaUploadResult, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, type PreviewViewportBarProps, type PreviewViewportContextValue, type PreviewViewportPreset, PreviewViewportProvider, type PreviewViewportProviderProps, type ProjectColorPalette, type ProjectConfig, type SiteEditHistoryContextValue, SiteEditHistoryProvider, type SiteEditHistoryProviderProps, type SiteEditorPageOption, SiteEditorToolbar, type SiteEditorToolbarProps, type SiteIntegrations, SitePreviewFrame, type SitePreviewFrameProps, SiteSettingsPanel, type SiteSettingsPanelProps, type SiteSnapshot, type UploadImageOptions, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
