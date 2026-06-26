@@ -1,4 +1,5 @@
 import * as LucideIcons from "lucide-react";
+import { BrazilMap } from "@/components/icons/BrazilMap";
 import {
   AlertOctagon,
   AlertTriangle,
@@ -87,6 +88,7 @@ export const LUCIDE_ICON_OPTIONS: LucideIconOption[] = [
   { name: "ShieldCheck", label: "Segurança", Icon: ShieldCheck },
   { name: "Pin", label: "Pin", Icon: Pin },
   { name: "Globe", label: "Global", Icon: Globe },
+  { name: "BrazilMap", label: "Brasil", Icon: BrazilMap },
   { name: "Smartphone", label: "Mobile", Icon: Smartphone },
   { name: "RefreshCcw", label: "Atualizar", Icon: RefreshCcw },
   { name: "PenTool", label: "Personalizar", Icon: PenTool },
@@ -115,7 +117,12 @@ export const LUCIDE_ICON_OPTIONS: LucideIconOption[] = [
   { name: "AlertOctagon", label: "Alerta", Icon: AlertOctagon },
 ];
 
+const CUSTOM_LUCIDE_ICONS: Record<string, LucideIcon> = {
+  BrazilMap,
+};
+
 export function resolveLucideIcon(name: string, fallback: LucideIcon): LucideIcon {
+  if (CUSTOM_LUCIDE_ICONS[name]) return CUSTOM_LUCIDE_ICONS[name]!;
   const Icon = (LucideIcons as unknown as Record<string, LucideIcon>)[name];
   return Icon ?? fallback;
 }

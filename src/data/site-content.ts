@@ -82,7 +82,6 @@ export const SITE_CONTENT = {
         "Monitoramento de indicadores (SLA, NPS)",
         "Relatórios gerenciais (B.I)",
         "Representação da marca com empatia",
-        "Ação com influenciadores",
       ],
     },
     {
@@ -105,6 +104,7 @@ export const SITE_CONTENT = {
         "Montagem de kits personalizados",
         "Transporte e entrega em PDVs",
         "Gestão de prêmios e ativações",
+        "Ação com influenciadores",
       ],
     },
   ],

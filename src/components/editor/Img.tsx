@@ -6,6 +6,7 @@ import { useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getAtPathSimple } from "@/lib/snapshots/path";
 import { m2zConfig } from "@/lib/m2z-config";
+import { LOGIN_PATH } from "@/lib/auth-routes";
 import { unwrapUrl } from "@/lib/html";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
@@ -98,7 +99,7 @@ function ImgEdit({
           } catch (error) {
             if (isSessionExpiredError(error)) {
               window.setTimeout(() => {
-                handleSessionExpired({ returnTo: window.location.href });
+                handleSessionExpired({ returnTo: window.location.href, loginPath: LOGIN_PATH });
               }, 400);
             }
             throw error;

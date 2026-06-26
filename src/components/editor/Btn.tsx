@@ -69,7 +69,7 @@ function resolveBtnData(
     labelFromLegacy ||
     (fallback.label ? toHtml(fallback.label) : "");
 
-  return resolveButtonData(
+  const resolved = resolveButtonData(
     {
       ...stored,
       label,
@@ -89,6 +89,14 @@ function resolveBtnData(
     },
     fallback,
   );
+
+  const href = resolved.href?.trim();
+  if (href?.match(/^\/[^#]/)) {
+    resolved.action = undefined;
+    resolved.anchor = undefined;
+  }
+
+  return resolved;
 }
 
 function BtnView({

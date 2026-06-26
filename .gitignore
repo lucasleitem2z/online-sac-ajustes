@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# pasta clientes/ dentro do repo do cliente é inválida (m2z-core já tem clientes/<slug>/)
+/clientes/
+
 package-lock.json
 
 #

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { buildLoginUrl, LOGIN_PATH } from "@/lib/auth-routes";
 import { useEditMode, useM2ZAuth } from "@/lib/m2z";
 
 /**
@@ -15,7 +16,8 @@ export function EditModeGuard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isLoading) return;
     if (isEditUrlActive && !isAuthenticated) {
-      router.replace("/dashboard/login");
+      const returnTo = `${window.location.pathname}${window.location.search}`;
+      router.replace(buildLoginUrl(returnTo));
     }
   }, [isEditUrlActive, isAuthenticated, isLoading, router]);
 

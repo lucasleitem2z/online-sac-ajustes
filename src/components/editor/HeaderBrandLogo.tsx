@@ -10,10 +10,9 @@ import { usePageContext } from "@/context/PageContext";
 import { fromHtml, unwrapUrl } from "@/lib/html";
 import { m2zConfig } from "@/lib/m2z-config";
 import { parseBooleanFlag } from "@/lib/parse-boolean-flag";
-import { cn } from "@/lib/utils";
 
 const DEFAULT_LOGO: BrandLogoConfig = {
-  src: "/images/logo-online-sac.svg",
+  src: "/images/logo-online-sac-white.png",
   alt: "Online Sac",
   width: 128,
 };
@@ -43,7 +42,6 @@ type HeaderBrandLogoProps = {
 
 function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
   const { state } = usePageContext();
-  const dualLogo = parseBooleanFlag(state.logoDual);
   const logo = useMemo(
     () => resolveLogo(state.logo as Partial<BrandLogoConfig>, DEFAULT_LOGO),
     [state.logo],
@@ -52,19 +50,16 @@ function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
     () => resolveLogo(state.logoScrolled as Partial<BrandLogoConfig>, DEFAULT_LOGO_SCROLLED),
     [state.logoScrolled],
   );
-  const active = dualLogo && isCompact ? logoScrolled : logo;
+  const active = isCompact ? logoScrolled : logo;
+  const width = isCompact ? (logoScrolled.width ?? 96) : (logo.width ?? 128);
 
   return (
     <Image
-      src={active.src ?? DEFAULT_LOGO.src ?? "/images/logo-online-sac.svg"}
+      src={active.src ?? (isCompact ? DEFAULT_LOGO_SCROLLED.src : DEFAULT_LOGO.src) ?? "/images/logo-online-sac.svg"}
       alt={active.alt ?? DEFAULT_LOGO.alt ?? "Online Sac"}
-      width={active.width ?? 128}
-      height={Math.round((active.width ?? 128) * 0.35)}
-      className={cn(
-        "h-auto w-auto transition-all duration-300",
-        !dualLogo && !isCompact && "invert brightness-0",
-        !dualLogo && isCompact && "invert-0 opacity-100",
-      )}
+      width={width}
+      height={Math.round(width * 0.35)}
+      className="h-auto w-auto transition-all duration-300"
       priority
     />
   );
@@ -123,8 +118,8 @@ function HeaderBrandLogoEdit({ isCompact }: HeaderBrandLogoProps) {
       onDualLogoChange={patchDualLogo}
       onLogoPatch={patchLogo}
       onLogoScrolledPatch={patchLogoScrolled}
-      initialImageClassName={cn(!dualLogo && !isCompact && "invert brightness-0")}
-      scrolledImageClassName={cn(!dualLogo && "invert-0 opacity-100")}
+      initialImageClassName="h-auto w-auto transition-all duration-300"
+      scrolledImageClassName="h-auto w-auto transition-all duration-300"
     />
   );
 }

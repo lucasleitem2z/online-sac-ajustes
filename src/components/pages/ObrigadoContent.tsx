@@ -21,7 +21,14 @@ export function ObrigadoContent() {
   const email = fromHtml(
     getAtPathSimple(state, isRh ? "rhEmail" : "email") || getAtPathSimple(state, "email"),
   );
-  const servicesHref = fromHtml(getAtPathSimple(state, "ctaServicesHref")) || "/solucoes";
+  const ctaLabel =
+    fromHtml(getAtPathSimple(state, "ctaServices.label")) ||
+    fromHtml(getAtPathSimple(state, "ctaServices")) ||
+    "Conheça nossas soluções";
+  const servicesHref =
+    fromHtml(getAtPathSimple(state, "ctaServices.href")) ||
+    fromHtml(getAtPathSimple(state, "ctaServicesHref")) ||
+    "/solucoes";
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary/5 to-white flex flex-col items-center justify-center p-6 text-center">
@@ -105,9 +112,9 @@ export function ObrigadoContent() {
           </Btn>
           <Btn
             path="ctaServices"
-            legacy={{ labelPath: "ctaServices", hrefPath: "ctaServicesHref" }}
+            legacy={{ labelPath: "ctaServices.label", hrefPath: "ctaServices.href" }}
             fallback={{
-              label: "Conhecer mais sobre nossos serviços",
+              label: ctaLabel,
               href: servicesHref,
               variant: "outline",
               size: "lg",

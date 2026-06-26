@@ -72,9 +72,9 @@ const CONTACT_FORM_SNAPSHOT = {
 };
 
 const SITE_LAYOUT_DEFAULTS = deepToHtml({
-  logoDual: false,
+  logoDual: true,
   logo: {
-    src: "/images/logo-online-sac.svg",
+    src: "/images/logo-online-sac-white.png",
     alt: "Online Sac",
     width: 128,
   },
@@ -83,10 +83,23 @@ const SITE_LAYOUT_DEFAULTS = deepToHtml({
     alt: "Online Sac",
     width: 96,
   },
+  footerLogo: {
+    src: "/images/logo-online-sac-white.png",
+    alt: "Online Sac",
+    width: 140,
+  },
   nav: [
     { name: "Quem Somos", href: "/quem-somos" },
     { name: "Diferenciais", href: "/diferenciais" },
-    { name: "Soluções", href: "/solucoes" },
+    {
+      name: "Soluções",
+      href: "/solucoes",
+      children: [
+        { name: "SAC Multicanal", href: "/sac" },
+        { name: "Logística Reversa", href: "/logistica-reversa" },
+        { name: "Logística Promocional", href: "/logistica-promocional" },
+      ],
+    },
     { name: "Trabalhe Conosco", href: "/trabalhe-conosco" },
     { name: "Contato", href: "/contato" },
   ],
@@ -97,7 +110,7 @@ const SITE_LAYOUT_DEFAULTS = deepToHtml({
   ctaLogistica: "Sistema Logística",
   ctaLogisticaHref: "http://sistema.onlinesac.com.br",
   footerAbout:
-    "Desde 1987 conectando marcas e consumidores com excelência, qualidade e amor no atendimento.",
+    "Desde 1987, conectando marcas e consumidores com excelência, qualidade e amor no atendimento.",
   footerQuickLinksTitle: "Links Rápidos",
   footerServicesTitle: "Serviços",
   footerContactTitle: "Contato",
@@ -202,8 +215,12 @@ const OBRIGADO_DEFAULTS = deepToHtml({
   ],
   ctaHome: "Voltar para o Início",
   ctaPhone: "Ligar Agora",
-  ctaServices: "Conhecer mais sobre nossos serviços",
-  ctaServicesHref: "/solucoes",
+  ctaServices: {
+    label: "Conheça nossas soluções",
+    href: "/solucoes",
+    variant: "outline",
+    size: "lg",
+  },
   phone: "(11) 4196-7777",
   email: "comercial01@onlinesac.com.br",
   rhPhone: "(11) 91692-2689",

@@ -1,13 +1,20 @@
 "use client";
 import { motion } from "framer-motion";
-import { Monitor } from "lucide-react";
+import { MonitorSmartphone } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { LucideIcon } from "@/components/editor/LucideIcon";
 import { PageSection } from "@/components/editor/PageSection";
 import { usePageContextOptional } from "@/context/PageContext";
 
-const ICON_FALLBACKS = ["Monitor", "BarChart3", "Warehouse", "HeartHandshake", "MapPin", "Map"];
+const ICON_FALLBACKS = [
+  "MonitorSmartphone",
+  "BarChart",
+  "Package",
+  "ShieldCheck",
+  "Pin",
+  "BrazilMap",
+];
 const FEATURE_COUNT = 6;
 
 const FEATURE_FALLBACKS = [
@@ -24,8 +31,8 @@ const FEATURE_FALLBACKS = [
     desc: "Estrutura de armazenamento setorizada, informatizada e preparada para diferentes tipos de produtos, garantindo organização, rastreabilidade e segurança.",
   },
   {
-    title: "Atendimento humanizado",
-    desc: "Equipe treinada para representar sua marca com empatia, respeito e agilidade, oferecendo um atendimento personalizado que fortalece o relacionamento com o consumidor.",
+    title: "Controle total",
+    desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
   },
   {
     title: "Localização estratégica",
@@ -75,8 +82,8 @@ export const FeaturesSection = () => {
                       path={`features[${idx}].icon`}
                       colorPath={`features[${idx}].iconColor`}
                       bgColorPath={`features[${idx}].iconBgColor`}
-                      fallback={ICON_FALLBACKS[idx] ?? "Monitor"}
-                      defaultIcon={Monitor}
+                      fallback={ICON_FALLBACKS[idx] ?? "MonitorSmartphone"}
+                      defaultIcon={MonitorSmartphone}
                       fallbackColor="#ffffff"
                       fallbackBgColor="rgba(255,255,255,0.1)"
                       wrapperClassName="flex h-14 w-14 items-center justify-center rounded-2xl p-0 shadow-lg shadow-black/20 group-hover:bg-primary"

@@ -93,26 +93,32 @@ export const HOME_CONTENT = {
     {
       title: "Sistema digital",
       desc: "Plataforma 100% online que permite acompanhar em tempo real o status dos atendimentos, devoluções, ressarcimentos e operações logísticas.",
+      icon: "MonitorSmartphone",
     },
     {
       title: "Tomada de decisão rápida e estratégica",
       desc: "Tecnologia que permite tomadas de decisão rápidas e estratégicas, com indicadores, relatórios e acompanhamento conjunto com nossa equipe.",
+      icon: "BarChart",
     },
     {
       title: "Armazenamento inteligente",
       desc: "Estrutura de armazenamento setorizada, informatizada e preparada para diferentes tipos de produtos, garantindo organização, rastreabilidade e segurança.",
+      icon: "Package",
     },
     {
-      title: "Atendimento humanizado",
-      desc: "Equipe treinada para representar sua marca com empatia, respeito e agilidade, oferecendo um atendimento personalizado que fortalece o relacionamento com o consumidor.",
+      title: "Controle total",
+      desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
+      icon: "ShieldCheck",
     },
     {
       title: "Localização estratégica",
       desc: "Centro operacional em Alphaville (SP), com fácil acesso logístico e distribuição nacional ágil e eficiente.",
+      icon: "Pin",
     },
     {
       title: "Cobertura nacional",
       desc: "Estrutura e suporte para atender demandas em todo o Brasil, com frota própria, parceiros homologados e operação escalável.",
+      icon: "BrazilMap",
     },
   ],
   infrastructure: {

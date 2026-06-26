@@ -1,16 +1,15 @@
-"use client";
+import { redirect } from "next/navigation";
+import { LOGIN_PATH } from "@/lib/auth-routes";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useM2ZDashboardApp } from "@/lib/m2z";
+type Props = {
+  searchParams: Promise<{ returnTo?: string }>;
+};
 
-export default function DashboardLoginPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const dash = useM2ZDashboardApp();
-  if (!dash) return null;
-
-  const { LoginPage } = dash;
-  const returnTo = searchParams?.get("returnTo")?.trim() || "/?mode=edit";
-
-  return <LoginPage onSuccess={() => router.replace(returnTo)} />;
+export default async function LegacyDashboardLoginPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const returnTo = params.returnTo?.trim();
+  const target = returnTo
+    ? `${LOGIN_PATH}?returnTo=${encodeURIComponent(returnTo)}`
+    : LOGIN_PATH;
+  redirect(target);
 }

@@ -22,7 +22,7 @@ export const DEFAULT_LP_HERO_BANNER: HeroBannerConfig = {
   overlayVariant: "gradient-left",
   overlayColor: "#003366",
   overlayColor2: "#001a33",
-  overlayOpacity: 0.55,
+  overlayOpacity: 0.78,
   overlayColorsInverted: false,
   posX: 50,
   posY: 50,

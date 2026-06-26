@@ -2,7 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useM2ZDashboardApp } from "@/lib/m2z";
+import { buildLoginUrl } from "@/lib/auth-routes";
 import { m2zConfig } from "@/lib/m2z-config";
+
+function loginRedirect(router: ReturnType<typeof useRouter>) {
+  const returnTo = `${window.location.pathname}${window.location.search}`;
+  router.replace(buildLoginUrl(returnTo));
+}
 
 export default function DashboardLeadsPage() {
   const router = useRouter();
@@ -13,7 +19,7 @@ export default function DashboardLeadsPage() {
 
   return (
     <AuthGuard
-      onUnauthenticated={() => router.replace("/dashboard/login")}
+      onUnauthenticated={() => loginRedirect(router)}
       fallback={null}
     >
       <DashboardLayout

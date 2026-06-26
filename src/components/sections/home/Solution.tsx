@@ -27,8 +27,7 @@ export const SolutionSection = () => {
               fill
               className="object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-secondary/80 via-secondary/20 to-transparent" />
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-8 text-center text-white">
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-8 text-center text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
               <Copy
                 path="solution.mediaTitle"
                 fallback={solution.mediaTitle}

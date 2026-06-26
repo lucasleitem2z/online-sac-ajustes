@@ -2,7 +2,7 @@
 
 import { EditSafeAnchor, EditSafeLink } from "@/components/editor/EditSafeLink";
 import { Facebook, Instagram, Linkedin, MapPin, Mail, Phone } from "lucide-react";
-import { BrandLogo } from "@/components/editor/BrandLogo";
+import { FooterBrandLogo } from "@/components/editor/FooterBrandLogo";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { usePageContext } from "@/context/PageContext";
@@ -27,12 +27,12 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
           <div className="space-y-6">
             <EditSafeLink href="/" className="inline-block">
-              <BrandLogo imageClassName="invert brightness-0" />
+              <FooterBrandLogo />
             </EditSafeLink>
 
             <Copy
               path="footerAbout"
-              fallback="Desde 1987 conectando marcas e consumidores com excelência, qualidade e amor no atendimento."
+              fallback="Desde 1987, conectando marcas e consumidores com excelência, qualidade e amor no atendimento."
               viewClassName="text-blue-100 text-sm leading-relaxed max-w-xs block"
             />
 

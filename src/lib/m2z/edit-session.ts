@@ -8,5 +8,6 @@ export function useEditSessionActive(): boolean {
   const searchParams = useSearchParams();
 
   if (pathname?.startsWith("/dashboard")) return true;
+  if (pathname === "/login") return true;
   return searchParams?.get("mode") === "edit";
 }

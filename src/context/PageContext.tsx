@@ -19,6 +19,7 @@ import { useM2ZControl } from "@/lib/m2z";
 import { useEditSessionActive } from "@/lib/m2z/edit-session";
 import { buildPageBaseline } from "@/lib/page-baseline";
 import { publishPage } from "@/lib/content/page-store";
+import { LOGIN_PATH } from "@/lib/auth-routes";
 import { type PageSlug } from "@/lib/snapshots/defaults";
 import { getSectionBackgroundsForSlug } from "@/lib/section-backgrounds";
 import { setAtPathSimple, patchObjectAtPath } from "@/lib/snapshots/path";
@@ -210,7 +211,7 @@ function PageProviderEdit({
       if (isSessionExpiredError(error)) {
         toast.error(message);
         window.setTimeout(() => {
-          handleSessionExpired({ returnTo: window.location.href });
+          handleSessionExpired({ returnTo: window.location.href, loginPath: LOGIN_PATH });
         }, 400);
         return;
       }

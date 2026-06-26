@@ -1,44 +1,43 @@
 ---
-description: Pipeline homolog → produção — validar e corrigir GitHub + Vercel automaticamente
-globs: .github/**,vercel.json,next.config.ts
-alwaysApply: false
+description: Gate .github — verificar e rodar homolog:fix automaticamente se a pasta não existir
+alwaysApply: true
 ---
 
-# Pipeline homolog (cliente)
+# Gate `.github` — pipeline homolog (cliente)
 
-Este repo deve seguir **feat/* → homolog → master/main** com deploy em `hmg-*`.
+Este repo **deve** ter `.github/` com workflows de PR, CI e deploy. O `pnpm setup:client` **não** cria essa pasta — o agente corrige automaticamente.
 
-## Homolog pública (obrigatório)
+## Ao iniciar qualquer tarefa neste projeto
 
-**Qualquer pessoa** deve acessar homologação sem login Vercel:
-
-- `https://hmg-online-sac.m2z.app.br`
-- `https://hmg-online-sac.vercel.app`
-- `https://hmg.onlinesac.com.br`
-
-Se a URL redirecionar para `vercel.com/login`, o projeto tem **Vercel Authentication** ativa — incorreto para homolog.
-
-No monorepo `m2z-core`:
+**1. Verificar** (rodar no terminal, na raiz deste repo):
 
 ```bash
-pnpm homolog:fix -- --slug online-sac --vercel-project online-sac --custom-domain onlinesac.com.br
+test -f .github/workflows/pr-gate.yml && echo GITHUB_OK || echo GITHUB_MISSING
 ```
 
-## Se o pipeline estiver ausente ou incompleto
+**2. Se `GITHUB_MISSING`** — executar no monorepo **m2z-core** (não só documentar):
 
 ```bash
-cd <m2z-core>
-pnpm homolog:check -- --slug online-sac --vercel-project online-sac --custom-domain onlinesac.com.br
-pnpm homolog:fix  -- --slug online-sac --vercel-project online-sac --custom-domain onlinesac.com.br
+cd <caminho-m2z-core>
+pnpm homolog:check -- --slug <slug> --vercel-project <slug> [--custom-domain dominio.com.br]
+pnpm homolog:fix  -- --slug <slug> --vercel-project <slug> [--custom-domain dominio.com.br]
+pnpm homolog:check -- --slug <slug> --vercel-project <slug>
 ```
 
-## Arquivos obrigatórios neste repo
+`<slug>` = nome deste repositório (ex.: pasta `clientes/online-sac` → slug `online-sac`).
+
+**3. Só continuar** a implementação quando existir:
 
 - `.github/workflows/pr-gate.yml`
-- `.github/workflows/deploy-homolog.yml`
-- `.github/workflows/deploy-production.yml`
 - `.github/pull_request_template.md`
 
-Fonte: `m2z-core/shared/templates/client-default/.github/`.
+Fonte canônica: `m2z-core/shared/templates/client-default/.github/`.
 
-Doc completa: `m2z-core/docs/vercel-homolog-pipeline.md` (seção **Homolog pública**).
+## Homolog pública
+
+URLs `hmg-*` devem abrir **sem login Vercel**. Se redirecionar para `vercel.com/login`, rodar `homolog:fix` no m2z-core.
+
+## Referência
+
+- `m2z-core/docs/vercel-homolog-pipeline.md`
+- `m2z-core/.cursor/rules/client-github-gate.mdc`

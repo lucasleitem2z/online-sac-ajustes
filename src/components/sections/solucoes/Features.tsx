@@ -9,7 +9,7 @@ import { PageSection } from "@/components/editor/PageSection";
 import { SOLUCOES_CONTENT } from "@/data/solucoes-content";
 
 const { features } = SOLUCOES_CONTENT;
-const ICON_FALLBACKS = ["MonitorSmartphone", "BarChart", "Package", "ShieldCheck", "Pin", "Globe"];
+const ICON_FALLBACKS = ["MonitorSmartphone", "BarChart", "Package", "ShieldCheck", "Pin", "BrazilMap"];
 const ITEM_COUNT = features.items.length;
 
 export const SolucoesFeatures = () => {
