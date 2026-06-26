@@ -205,6 +205,12 @@ function setEditModeInUrl(enabled) {
   window.history.replaceState({}, "", url.toString());
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
+function buildEditorPageHref(path) {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  const url = new URL(normalized, "http://local");
+  url.searchParams.set(EDIT_MODE_PARAM, EDIT_MODE_VALUE);
+  return `${url.pathname}${url.search}`;
+}
 function subscribeEditModeUrl(onStoreChange) {
   window.addEventListener("popstate", onStoreChange);
   const { pushState, replaceState } = history;
@@ -421,6 +427,100 @@ function M2ZLogo({ className, title = "M2Z" }) {
     }
   );
 }
+function IconPage({ className }) {
+  return /* @__PURE__ */ jsxs("svg", { className, viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, children: [
+    /* @__PURE__ */ jsx(
+      "path",
+      {
+        d: "M6 3.5h5l3.5 3.5V16a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 16V5A1.5 1.5 0 0 1 6 3.5Z",
+        stroke: "currentColor",
+        strokeWidth: "1.5",
+        strokeLinejoin: "round"
+      }
+    ),
+    /* @__PURE__ */ jsx("path", { d: "M11 3.5V7h3.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinejoin: "round" })
+  ] });
+}
+function normalizePath(path) {
+  if (!path || path === "/") return "/";
+  return path.replace(/\/+$/, "") || "/";
+}
+function pathsMatch(a, b) {
+  return normalizePath(a) === normalizePath(b);
+}
+function EditorToolbarPagePicker({
+  pages,
+  currentPagePath = "/",
+  pageTitle
+}) {
+  const listId = useId();
+  const rootRef = useRef(null);
+  const [open, setOpen] = useState(false);
+  const current = pages.find((page) => pathsMatch(page.path, currentPagePath)) ?? pages.find((page) => page.label === pageTitle);
+  const currentLabel = current?.label ?? pageTitle ?? "P\xE1gina";
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event) {
+      if (!rootRef.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    function onKeyDown(event) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+  if (pages.length === 0) {
+    return /* @__PURE__ */ jsxs("div", { className: "m2z-editor-toolbar__page-btn m2z-pointer-events-none m2z-opacity-80", children: [
+      /* @__PURE__ */ jsx(IconPage, { className: "m2z-editor-toolbar__icon-sm" }),
+      /* @__PURE__ */ jsx("span", { children: currentLabel })
+    ] });
+  }
+  function navigate(path) {
+    setOpen(false);
+    const href = buildEditorPageHref(path);
+    if (pathsMatch(path, currentPagePath)) return;
+    window.location.assign(href);
+  }
+  return /* @__PURE__ */ jsxs("div", { ref: rootRef, className: "m2z-editor-toolbar__page-picker", children: [
+    /* @__PURE__ */ jsxs(
+      "button",
+      {
+        type: "button",
+        className: "m2z-editor-toolbar__page-btn",
+        "aria-haspopup": "listbox",
+        "aria-expanded": open,
+        "aria-controls": listId,
+        onClick: () => setOpen((value) => !value),
+        children: [
+          /* @__PURE__ */ jsx(IconPage, { className: "m2z-editor-toolbar__icon-sm" }),
+          /* @__PURE__ */ jsx("span", { className: "m2z-max-w-[9rem] m2z-truncate sm:m2z-max-w-[12rem]", children: currentLabel }),
+          /* @__PURE__ */ jsx("svg", { viewBox: "0 0 12 12", className: "m2z-editor-toolbar__chevron", "aria-hidden": true, children: /* @__PURE__ */ jsx("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.25", fill: "none" }) })
+        ]
+      }
+    ),
+    open ? /* @__PURE__ */ jsx("ul", { id: listId, className: "m2z-editor-toolbar__page-dropdown", role: "listbox", children: pages.map((page) => {
+      const active = pathsMatch(page.path, currentPagePath);
+      return /* @__PURE__ */ jsx("li", { role: "option", "aria-selected": active, children: /* @__PURE__ */ jsx(
+        "button",
+        {
+          type: "button",
+          className: cn(
+            "m2z-editor-toolbar__page-option",
+            active && "m2z-editor-toolbar__page-option--active"
+          ),
+          onClick: () => navigate(page.path),
+          children: page.label
+        }
+      ) }, page.slug ?? page.path);
+    }) }) : null
+  ] });
+}
 function IconUndo({ className }) {
   return /* @__PURE__ */ jsxs("svg", { className, viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, children: [
     /* @__PURE__ */ jsx(
@@ -549,22 +649,10 @@ function IconCheck({ className }) {
     }
   ) });
 }
-function IconPage({ className }) {
-  return /* @__PURE__ */ jsxs("svg", { className, viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, children: [
-    /* @__PURE__ */ jsx(
-      "path",
-      {
-        d: "M6 3.5h5l3.5 3.5V16a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 16V5A1.5 1.5 0 0 1 6 3.5Z",
-        stroke: "currentColor",
-        strokeWidth: "1.5",
-        strokeLinejoin: "round"
-      }
-    ),
-    /* @__PURE__ */ jsx("path", { d: "M11 3.5V7h3.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinejoin: "round" })
-  ] });
-}
 function SiteEditorToolbar({
   pageTitle = "Home",
+  pages = [],
+  currentPagePath = "/",
   logoAlt = "M2Z",
   settingsHref = "/dashboard",
   dashboardHref = "/dashboard/leads",
@@ -623,14 +711,14 @@ function SiteEditorToolbar({
           }
         ) }),
         /* @__PURE__ */ jsx("div", { className: "m2z-editor-toolbar__divider", "aria-hidden": true }),
-        /* @__PURE__ */ jsxs("button", { type: "button", className: "m2z-editor-toolbar__page-btn", "aria-haspopup": "listbox", children: [
-          /* @__PURE__ */ jsx(IconPage, { className: "m2z-editor-toolbar__icon-sm" }),
-          /* @__PURE__ */ jsx("span", { children: pageTitle })
-        ] }),
-        /* @__PURE__ */ jsxs("button", { type: "button", className: "m2z-editor-toolbar__page-menu", children: [
-          "Page",
-          /* @__PURE__ */ jsx("svg", { viewBox: "0 0 12 12", className: "m2z-editor-toolbar__chevron", "aria-hidden": true, children: /* @__PURE__ */ jsx("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.25", fill: "none" }) })
-        ] })
+        /* @__PURE__ */ jsx(
+          EditorToolbarPagePicker,
+          {
+            pages,
+            currentPagePath,
+            pageTitle
+          }
+        )
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "m2z-editor-toolbar__center", children: [
         /* @__PURE__ */ jsxs("div", { className: "m2z-editor-toolbar__history", children: [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   DEFAULT_PROJECT_COLOR_PALETTE,
   useEditMode,
@@ -8,11 +9,13 @@ import {
 } from "@/lib/m2z";
 import { usePageContext } from "@/context/PageContext";
 import { PAGE_TITLES } from "@/lib/snapshots/defaults";
+import { EDITOR_PAGES } from "@/lib/site-pages";
 
 export function PageChrome() {
   const dash = useM2ZDashboard();
   const { SiteEditorToolbar, SiteSettingsPanel } = dash;
   const { isEditUrlActive, isEditorSession, isEditEnabled } = useEditMode();
+  const pathname = usePathname();
   const {
     slug,
     state,
@@ -41,6 +44,8 @@ export function PageChrome() {
       <>
         <SiteEditorToolbar
           pageTitle={PAGE_TITLES[slug]}
+          pages={EDITOR_PAGES}
+          currentPagePath={pathname ?? "/"}
           onSettingsClick={() => setSettingsOpen(true)}
           publishLabel={publishLabel}
           publishDisabled={!isDirty || isPublishing}
