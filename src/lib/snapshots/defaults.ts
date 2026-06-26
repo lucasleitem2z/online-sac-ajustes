@@ -79,7 +79,7 @@ const SITE_LAYOUT_DEFAULTS = deepToHtml({
     width: 128,
   },
   logoScrolled: {
-    src: "/images/logo-online-sac.svg",
+    src: "/images/logo-online-sac.png",
     alt: "Online Sac",
     width: 96,
   },

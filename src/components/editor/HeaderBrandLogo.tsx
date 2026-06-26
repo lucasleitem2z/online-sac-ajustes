@@ -18,10 +18,20 @@ const DEFAULT_LOGO: BrandLogoConfig = {
 };
 
 const DEFAULT_LOGO_SCROLLED: BrandLogoConfig = {
-  src: "/images/logo-online-sac.svg",
+  src: "/images/logo-online-sac.png",
   alt: "Online Sac",
   width: 96,
 };
+
+const LOGO_ASPECT = 114.52136 / 379.55556;
+
+function logoHeight(width: number): number {
+  return Math.max(1, Math.round(width * LOGO_ASPECT));
+}
+
+function isWhiteLogoSrc(src: string): boolean {
+  return src.includes("logo-online-sac-white");
+}
 
 function resolveLogo(
   raw: Partial<BrandLogoConfig> | undefined,
@@ -36,6 +46,17 @@ function resolveLogo(
   };
 }
 
+function resolveScrolledLogo(
+  raw: Partial<BrandLogoConfig> | undefined,
+  heroLogo: BrandLogoConfig,
+): BrandLogoConfig {
+  const resolved = resolveLogo(raw, DEFAULT_LOGO_SCROLLED);
+  if (isWhiteLogoSrc(resolved.src) || resolved.src === heroLogo.src) {
+    return { ...resolved, src: DEFAULT_LOGO_SCROLLED.src };
+  }
+  return resolved;
+}
+
 type HeaderBrandLogoProps = {
   isCompact: boolean;
 };
@@ -47,18 +68,23 @@ function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
     [state.logo],
   );
   const logoScrolled = useMemo(
-    () => resolveLogo(state.logoScrolled as Partial<BrandLogoConfig>, DEFAULT_LOGO_SCROLLED),
-    [state.logoScrolled],
+    () => resolveScrolledLogo(state.logoScrolled as Partial<BrandLogoConfig>, logo),
+    [state.logoScrolled, logo],
   );
   const active = isCompact ? logoScrolled : logo;
   const width = isCompact ? (logoScrolled.width ?? 96) : (logo.width ?? 128);
+  const src =
+    active.src ??
+    (isCompact ? DEFAULT_LOGO_SCROLLED.src : DEFAULT_LOGO.src) ??
+    "/images/logo-online-sac.png";
 
   return (
     <Image
-      src={active.src ?? (isCompact ? DEFAULT_LOGO_SCROLLED.src : DEFAULT_LOGO.src) ?? "/images/logo-online-sac.svg"}
+      src={src}
       alt={active.alt ?? DEFAULT_LOGO.alt ?? "Online Sac"}
       width={width}
-      height={Math.round(width * 0.35)}
+      height={logoHeight(width)}
+      unoptimized
       className="h-auto w-auto transition-all duration-300"
       priority
     />
@@ -77,8 +103,8 @@ function HeaderBrandLogoEdit({ isCompact }: HeaderBrandLogoProps) {
     [state.logo],
   );
   const logoScrolled = useMemo(
-    () => resolveLogo(state.logoScrolled as Partial<BrandLogoConfig>, DEFAULT_LOGO_SCROLLED),
-    [state.logoScrolled],
+    () => resolveScrolledLogo(state.logoScrolled as Partial<BrandLogoConfig>, logo),
+    [state.logoScrolled, logo],
   );
 
   const patchLogo = useCallback(
