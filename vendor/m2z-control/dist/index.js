@@ -631,6 +631,98 @@ var M2Z_HERO_LAYER_CLASS = {
   imageChrome: "m2z-z-hero-image-chrome",
   settingsPanel: "m2z-z-hero-settings"
 };
+
+// src/components/EditableItemList/editable-item-list-utils.ts
+var EMPTY_EDITABLE_LIST_ITEM = "<p></p>";
+function patchEditableListItem(items, index, html) {
+  return items.map((item, i) => i === index ? html : item);
+}
+function removeEditableListItem(items, index, minItems = 1) {
+  if (items.length <= minItems) return items;
+  return items.filter((_, i) => i !== index);
+}
+function addEditableListItem(items, options) {
+  const max = options?.maxItems ?? 24;
+  if (items.length >= max) return items;
+  return [...items, options?.html ?? EMPTY_EDITABLE_LIST_ITEM];
+}
+function EditableItemList({
+  items,
+  mode = "view",
+  onItemsChange,
+  columns = 1,
+  className,
+  listClassName,
+  itemClassName,
+  itemViewClassName,
+  renderMarker,
+  addLabel = "Adicionar item",
+  newItemHtml = EMPTY_EDITABLE_LIST_ITEM,
+  minItems = 1,
+  maxItems = 24,
+  placeholder
+}) {
+  const isEdit = mode === "edit" && Boolean(onItemsChange);
+  const canAdd = isEdit && items.length < maxItems;
+  const defaultMarker = /* @__PURE__ */ jsx("span", { className: "m2z-item-list__bullet", "aria-hidden": true });
+  const patchItem = (index, html) => {
+    onItemsChange?.(patchEditableListItem(items, index, html));
+  };
+  const removeItem = (index) => {
+    onItemsChange?.(removeEditableListItem(items, index, minItems));
+  };
+  const appendItem = () => {
+    onItemsChange?.(addEditableListItem(items, { html: newItemHtml, maxItems }));
+  };
+  return /* @__PURE__ */ jsxs("div", { className: cn("m2z-item-list", isEdit && "m2z-item-list--edit", className), children: [
+    /* @__PURE__ */ jsx(
+      "ul",
+      {
+        className: cn(
+          "m2z-item-list__ul",
+          columns === 2 && "m2z-item-list__ul--cols-2",
+          listClassName
+        ),
+        children: items.map((item, index) => /* @__PURE__ */ jsxs("li", { className: cn("m2z-item-list__row", itemClassName), children: [
+          renderMarker ? renderMarker(index) : defaultMarker,
+          /* @__PURE__ */ jsx(
+            EditableText,
+            {
+              mode,
+              content: item,
+              onChange: (html) => patchItem(index, html),
+              className: cn("m2z-item-list__text", itemViewClassName),
+              placeholder
+            }
+          ),
+          isEdit && items.length > minItems ? /* @__PURE__ */ jsx(
+            "button",
+            {
+              type: "button",
+              className: cn("m2z-item-list__remove", M2Z_Z_CLASS.control),
+              onClick: () => removeItem(index),
+              "aria-label": "Remover item",
+              title: "Remover item",
+              children: "\u2715"
+            }
+          ) : null
+        ] }, `item-${index}`))
+      }
+    ),
+    canAdd ? /* @__PURE__ */ jsxs(
+      "button",
+      {
+        type: "button",
+        className: cn("m2z-item-list__add", M2Z_Z_CLASS.control),
+        onClick: appendItem,
+        children: [
+          "+ ",
+          addLabel
+        ]
+      }
+    ) : null
+  ] });
+}
 var EditorToastContext = createContext(null);
 var DEFAULT_DURATION = {
   success: 3200,
@@ -5145,6 +5237,6 @@ function EditableBrandLogoSwitcher({
   );
 }
 
-export { BRAND_LOGO_ROLE_HINTS, BRAND_LOGO_ROLE_LABELS, BRAND_LOGO_WIDTH_MAX, BRAND_LOGO_WIDTH_MIN, BUTTON_ICON_PRESETS, ColorPickerField, DEFAULT_BRAND_LOGO_CONFIG, DEFAULT_IMAGE_GALLERY_CONFIG, DEFAULT_SECTION_ICON_ID, EditableBrandLogo, EditableBrandLogoSwitcher, EditableButton, EditableButtonConfigPanel, EditableForm, EditableHeroBanner, EditableImage, EditableImageGallery, EditableImageGalleryConfigPanel, EditableImageGalleryManageModal, EditableSection, EditableText, EditorToastProvider, HERO_OVERLAY_LABELS, HERO_OVERLAY_VARIANTS, IMAGE_GALLERY_LAYOUT_LABELS, M2ZEditor, M2Z_HERO_LAYER, M2Z_HERO_LAYER_CLASS, M2Z_Z, M2Z_Z_CLASS, ResizableTextBlock, SECTION_BACKGROUND_LABELS, SECTION_ICON_PRESETS, SESSION_EXPIRED_MESSAGE, SectionIconPicker, SessionExpiredError, buildFormSubmission, canNavigateViaHref, createDefaultSectionBackground, createImageUploadHandler, createM2ZEditorExtensions, findSectionIconPreset, handleButtonNavigate, iconIdFromGlyph, isSessionExpiredError, isSessionExpiredMessage, normalizeMediaUrl, resolveButtonData, resolveSectionIconGlyph, uploadOptimizedImage, useEditorToast, useEditorToastOptional, validateFormValues };
+export { BRAND_LOGO_ROLE_HINTS, BRAND_LOGO_ROLE_LABELS, BRAND_LOGO_WIDTH_MAX, BRAND_LOGO_WIDTH_MIN, BUTTON_ICON_PRESETS, ColorPickerField, DEFAULT_BRAND_LOGO_CONFIG, DEFAULT_IMAGE_GALLERY_CONFIG, DEFAULT_SECTION_ICON_ID, EMPTY_EDITABLE_LIST_ITEM, EditableBrandLogo, EditableBrandLogoSwitcher, EditableButton, EditableButtonConfigPanel, EditableForm, EditableHeroBanner, EditableImage, EditableImageGallery, EditableImageGalleryConfigPanel, EditableImageGalleryManageModal, EditableItemList, EditableSection, EditableText, EditorToastProvider, HERO_OVERLAY_LABELS, HERO_OVERLAY_VARIANTS, IMAGE_GALLERY_LAYOUT_LABELS, M2ZEditor, M2Z_HERO_LAYER, M2Z_HERO_LAYER_CLASS, M2Z_Z, M2Z_Z_CLASS, ResizableTextBlock, SECTION_BACKGROUND_LABELS, SECTION_ICON_PRESETS, SESSION_EXPIRED_MESSAGE, SectionIconPicker, SessionExpiredError, addEditableListItem, buildFormSubmission, canNavigateViaHref, createDefaultSectionBackground, createImageUploadHandler, createM2ZEditorExtensions, findSectionIconPreset, handleButtonNavigate, iconIdFromGlyph, isSessionExpiredError, isSessionExpiredMessage, normalizeMediaUrl, patchEditableListItem, removeEditableListItem, resolveButtonData, resolveSectionIconGlyph, uploadOptimizedImage, useEditorToast, useEditorToastOptional, validateFormValues };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

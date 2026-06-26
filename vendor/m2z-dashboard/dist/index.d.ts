@@ -214,6 +214,31 @@ interface SiteEditorToolbarProps {
  */
 declare function SiteEditorToolbar({ pageTitle, pages, currentPagePath, logoAlt, settingsHref, dashboardHref, className, onLogout, onSettingsClick, publishLabel, publishDisabled, onPublish, }: SiteEditorToolbarProps): react.JSX.Element | null;
 
+interface EditorPublishNoticeProps {
+    message: string | null;
+    tone?: "info" | "success" | "error";
+    className?: string;
+}
+/**
+ * Aviso abaixo da toolbar — publicando / sincronizando após Sanity.
+ */
+declare function EditorPublishNotice({ message, tone, className, }: EditorPublishNoticeProps): react.JSX.Element | null;
+
+/** SSR: não usar cache Next/Sanity em modo edição ou iframe de preview. */
+declare function shouldBypassPublishedContentCache(searchParams: {
+    mode?: string | string[];
+    preview_frame?: string | string[];
+}): boolean;
+type SyncPublishedContentOptions = {
+    maxAttempts?: number;
+    delayMs?: number;
+};
+/**
+ * Após publicar, busca snapshot fresco na API (sem cache do browser).
+ * Repete algumas vezes para cobrir propagação do revalidate na Vercel.
+ */
+declare function syncPublishedContentAfterPublish<T>(contentApiPath: string, options?: SyncPublishedContentOptions): Promise<T | null>;
+
 interface ProjectColorPalette {
     ink: string;
     body: string;
@@ -421,4 +446,4 @@ declare const M2Z_MASTER_DEFAULT_PASSWORD = "00Catalisti@,,";
 /** Pré-preenche login em dev (Next.js `next dev`). Desative com NEXT_PUBLIC_M2Z_PREFILL_LOGIN=false */
 declare function shouldPrefillMasterLogin(): boolean;
 
-export { AuthGuard, type AuthGuardProps, type AuthResponse, type AuthUser, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, type DashboardLayoutProps, type DashboardNavItem, type EditMode, type EditModeContextValue, EditModeGuard, type EditModeGuardProps, EditModeProvider, type EditModeProviderProps, EditorSessionSplash, type EditorSessionSplashProps, IntegrationsForm, type IntegrationsFormProps, type IntegrationsStatus, type KanbanColumn, type Lead, LeadCard, type LeadCardProps, type LeadStage, LeadsKanban, type LeadsKanbanProps, LoginPage, type LoginPageProps, type M2ZApiConfig, type M2ZAuthContextValue, M2ZAuthProvider, type M2ZAuthProviderProps, M2ZLogo, type M2ZLogoProps, M2ZProvider, type M2ZProviderProps, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, type MasterRole, type MediaUploadResult, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, type PreviewViewportBarProps, type PreviewViewportContextValue, type PreviewViewportPreset, PreviewViewportProvider, type PreviewViewportProviderProps, type ProjectColorPalette, type ProjectConfig, type SiteEditHistoryContextValue, SiteEditHistoryProvider, type SiteEditHistoryProviderProps, type SiteEditorPageOption, SiteEditorToolbar, type SiteEditorToolbarProps, type SiteIntegrations, SitePreviewFrame, type SitePreviewFrameProps, SiteSettingsPanel, type SiteSettingsPanelProps, type SiteSnapshot, type UploadImageOptions, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
+export { AuthGuard, type AuthGuardProps, type AuthResponse, type AuthUser, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, type DashboardLayoutProps, type DashboardNavItem, type EditMode, type EditModeContextValue, EditModeGuard, type EditModeGuardProps, EditModeProvider, type EditModeProviderProps, EditorPublishNotice, type EditorPublishNoticeProps, EditorSessionSplash, type EditorSessionSplashProps, IntegrationsForm, type IntegrationsFormProps, type IntegrationsStatus, type KanbanColumn, type Lead, LeadCard, type LeadCardProps, type LeadStage, LeadsKanban, type LeadsKanbanProps, LoginPage, type LoginPageProps, type M2ZApiConfig, type M2ZAuthContextValue, M2ZAuthProvider, type M2ZAuthProviderProps, M2ZLogo, type M2ZLogoProps, M2ZProvider, type M2ZProviderProps, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, type MasterRole, type MediaUploadResult, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, type PreviewViewportBarProps, type PreviewViewportContextValue, type PreviewViewportPreset, PreviewViewportProvider, type PreviewViewportProviderProps, type ProjectColorPalette, type ProjectConfig, type SiteEditHistoryContextValue, SiteEditHistoryProvider, type SiteEditHistoryProviderProps, type SiteEditorPageOption, SiteEditorToolbar, type SiteEditorToolbarProps, type SiteIntegrations, SitePreviewFrame, type SitePreviewFrameProps, SiteSettingsPanel, type SiteSettingsPanelProps, type SiteSnapshot, type SyncPublishedContentOptions, type UploadImageOptions, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldBypassPublishedContentCache, shouldPrefillMasterLogin, suggestsMasterLogin, syncPublishedContentAfterPublish, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };

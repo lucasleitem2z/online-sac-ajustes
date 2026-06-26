@@ -1,6 +1,6 @@
 {
   "name": "@agencia/m2z-dashboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dashboard M2Z — login, kanban de leads e integrações",
   "type": "module",
   "sideEffects": ["**/*.css"],

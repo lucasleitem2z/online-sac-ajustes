@@ -933,6 +933,51 @@ function SiteEditorToolbar({
     /* @__PURE__ */ jsx("div", { className: "m2z-editor-toolbar-spacer", "aria-hidden": true })
   ] });
 }
+function EditorPublishNotice({
+  message,
+  tone = "info",
+  className
+}) {
+  if (!message) return null;
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      className: cn("m2z-editor-publish-notice", `m2z-editor-publish-notice--${tone}`, className),
+      role: "status",
+      "aria-live": "polite",
+      children: [
+        tone === "info" ? /* @__PURE__ */ jsx("span", { className: "m2z-editor-publish-notice__dot", "aria-hidden": true }) : null,
+        /* @__PURE__ */ jsx("span", { children: message })
+      ]
+    }
+  );
+}
+
+// src/lib/published-content-cache.ts
+function shouldBypassPublishedContentCache(searchParams) {
+  const mode = Array.isArray(searchParams.mode) ? searchParams.mode[0] : searchParams.mode;
+  const preview = Array.isArray(searchParams.preview_frame) ? searchParams.preview_frame[0] : searchParams.preview_frame;
+  return mode === "edit" || preview === "1";
+}
+async function syncPublishedContentAfterPublish(contentApiPath, options) {
+  const maxAttempts = options?.maxAttempts ?? 6;
+  const delayMs = options?.delayMs ?? 1200;
+  const base = contentApiPath.replace(/\?.*$/, "");
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const res = await fetch(`${base}?_t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.snapshot) return data.snapshot;
+      }
+    } catch {
+    }
+    if (attempt < maxAttempts - 1) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+  return null;
+}
 
 // src/lib/project-theme.ts
 var DEFAULT_PROJECT_COLOR_PALETTE = {
@@ -1929,6 +1974,6 @@ async function uploadOptimizedImage(options) {
   return await response.json();
 }
 
-export { AuthGuard, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, EditModeGuard, EditModeProvider, EditorSessionSplash, IntegrationsForm, LeadCard, LeadsKanban, LoginPage, M2ZAuthProvider, M2ZLogo, M2ZProvider, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, PreviewViewportProvider, SiteEditHistoryProvider, SiteEditorToolbar, SitePreviewFrame, SiteSettingsPanel, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldPrefillMasterLogin, suggestsMasterLogin, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
+export { AuthGuard, DEFAULT_LOGIN_PATH, DEFAULT_PROJECT_COLOR_PALETTE, DashboardLayout, EditModeGuard, EditModeProvider, EditorPublishNotice, EditorSessionSplash, IntegrationsForm, LeadCard, LeadsKanban, LoginPage, M2ZAuthProvider, M2ZLogo, M2ZProvider, M2Z_DASH_Z, M2Z_DASH_Z_CLASS, M2Z_LOGO_OFFICIAL_URL, M2Z_LOGO_SRC, M2Z_MASTER_DEFAULT_EMAIL, M2Z_MASTER_DEFAULT_PASSWORD, M2Z_PREVIEW_SNAPSHOT_KEY, MASTER_ROLES, PREVIEW_VIEWPORT_WIDTH, PROJECT_PALETTE_LABELS, PreviewViewportBar, PreviewViewportProvider, SiteEditHistoryProvider, SiteEditorToolbar, SitePreviewFrame, SiteSettingsPanel, applyProjectColorPalette, buildLoginRedirectUrl, clearAuth, clearPreviewSnapshot, getDefaultLoginEmail, getDefaultLoginPassword, getStoredToken, getStoredUser, handleSessionExpired, isMasterAdmin, isMasterRole, persistAuth, readPreviewSnapshot, shouldBypassPublishedContentCache, shouldPrefillMasterLogin, suggestsMasterLogin, syncPublishedContentAfterPublish, uploadOptimizedImage, useEditMode, useM2ZAuth, useM2ZEditMode, usePreviewViewport, usePreviewViewportOptional, useSiteEditHistory, useSiteEditHistoryOptional, useSiteSnapshotHistory, writePreviewSnapshot };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

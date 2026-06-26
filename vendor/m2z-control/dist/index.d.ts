@@ -20,6 +20,35 @@ type EditableTextProps = M2ZEditorProps;
 /** Texto editável via M2Z Editor (Tiptap customizado). */
 declare function EditableText(props: EditableTextProps): react.JSX.Element;
 
+/** HTML vazio para novo item de lista editável. */
+declare const EMPTY_EDITABLE_LIST_ITEM = "<p></p>";
+declare function patchEditableListItem(items: string[], index: number, html: string): string[];
+declare function removeEditableListItem(items: string[], index: number, minItems?: number): string[];
+declare function addEditableListItem(items: string[], options?: {
+    html?: string;
+    maxItems?: number;
+}): string[];
+
+type EditableItemListProps = {
+    items: string[];
+    mode?: EditMode;
+    onItemsChange?: (items: string[]) => void;
+    /** 1 ou 2 colunas no layout da lista */
+    columns?: 1 | 2;
+    className?: string;
+    listClassName?: string;
+    itemClassName?: string;
+    itemViewClassName?: string;
+    /** Marcador à esquerda (check, bullet, número…) */
+    renderMarker?: (index: number) => ReactNode;
+    addLabel?: string;
+    newItemHtml?: string;
+    minItems?: number;
+    maxItems?: number;
+    placeholder?: string;
+};
+declare function EditableItemList({ items, mode, onItemsChange, columns, className, listClassName, itemClassName, itemViewClassName, renderMarker, addLabel, newItemHtml, minItems, maxItems, placeholder, }: EditableItemListProps): react.JSX.Element;
+
 interface CreateM2ZEditorExtensionsOptions {
     placeholder?: string;
     openLinksOnClick?: boolean;
@@ -616,4 +645,4 @@ interface EditableBrandLogoSwitcherProps {
 }
 declare function EditableBrandLogoSwitcher({ dualLogo, isCompact, mode, logo, logoScrolled, className, initialImageClassName, scrolledImageClassName, onUpload, onDualLogoChange, onLogoPatch, onLogoScrolledPatch, }: EditableBrandLogoSwitcherProps): react.JSX.Element;
 
-export { BRAND_LOGO_ROLE_HINTS, BRAND_LOGO_ROLE_LABELS, BRAND_LOGO_WIDTH_MAX, BRAND_LOGO_WIDTH_MIN, BUTTON_ICON_PRESETS, type BooleanFormField, type BrandLogoConfig, type BrandLogoRole, ColorPickerField, type ColorPickerFieldProps, DEFAULT_BRAND_LOGO_CONFIG, DEFAULT_IMAGE_GALLERY_CONFIG, DEFAULT_SECTION_ICON_ID, type EditMode, EditableBrandLogo, type EditableBrandLogoProps, EditableBrandLogoSwitcher, type EditableBrandLogoSwitcherProps, EditableButton, type EditableButtonAction, type EditableButtonAnchorOption, EditableButtonConfigPanel, type EditableButtonConfigPanelProps, type EditableButtonData, type EditableButtonPageOption, type EditableButtonProps, type EditableButtonRadius, type EditableButtonRenderProps, type EditableButtonSize, type EditableButtonVariant, EditableForm, type EditableFormProps, type EditableFormRenderSubmitProps, EditableHeroBanner, type EditableHeroBannerProps, EditableImage, EditableImageGallery, EditableImageGalleryConfigPanel, type EditableImageGalleryConfigPanelProps, EditableImageGalleryManageModal, type EditableImageGalleryManageModalProps, type EditableImageGalleryProps, type EditableImageProps, EditableSection, type EditableSectionProps, EditableText, type EditableTextProps, type EditorToastInput, type EditorToastItem, EditorToastProvider, type EditorToastVariant, type FormConfig, type FormField, type FormFieldType, type FormSelectOption, type FormSubmissionItem, type FormType, type FormValues, HERO_OVERLAY_LABELS, HERO_OVERLAY_VARIANTS, type HeroContentAlign, type HeroOverlayVariant, IMAGE_GALLERY_LAYOUT_LABELS, type IconPatternEffect, type ImageGalleryConfig, type ImageGalleryItem, type ImageGalleryLayout, M2ZEditor, type M2ZEditorProps, type M2ZEditorZIndex, M2Z_HERO_LAYER, M2Z_HERO_LAYER_CLASS, M2Z_Z, M2Z_Z_CLASS, type MediaFormField, ResizableTextBlock, type ResizableTextBlockProps, SECTION_BACKGROUND_LABELS, SECTION_ICON_PRESETS, SESSION_EXPIRED_MESSAGE, type SectionBackgroundConfig, type SectionBackgroundKind, type SectionGradientDirection, SectionIconPicker, type SectionIconPickerProps, type SectionIconPreset, type SelectFormField, SessionExpiredError, type TextFormField, type UploadImageOptions, type UploadImageResult, type WhatsAppRedirectConfig, buildFormSubmission, canNavigateViaHref, createDefaultSectionBackground, createImageUploadHandler, createM2ZEditorExtensions, findSectionIconPreset, handleButtonNavigate, iconIdFromGlyph, isSessionExpiredError, isSessionExpiredMessage, normalizeMediaUrl, resolveButtonData, resolveSectionIconGlyph, uploadOptimizedImage, useEditorToast, useEditorToastOptional, validateFormValues };
+export { BRAND_LOGO_ROLE_HINTS, BRAND_LOGO_ROLE_LABELS, BRAND_LOGO_WIDTH_MAX, BRAND_LOGO_WIDTH_MIN, BUTTON_ICON_PRESETS, type BooleanFormField, type BrandLogoConfig, type BrandLogoRole, ColorPickerField, type ColorPickerFieldProps, DEFAULT_BRAND_LOGO_CONFIG, DEFAULT_IMAGE_GALLERY_CONFIG, DEFAULT_SECTION_ICON_ID, EMPTY_EDITABLE_LIST_ITEM, type EditMode, EditableBrandLogo, type EditableBrandLogoProps, EditableBrandLogoSwitcher, type EditableBrandLogoSwitcherProps, EditableButton, type EditableButtonAction, type EditableButtonAnchorOption, EditableButtonConfigPanel, type EditableButtonConfigPanelProps, type EditableButtonData, type EditableButtonPageOption, type EditableButtonProps, type EditableButtonRadius, type EditableButtonRenderProps, type EditableButtonSize, type EditableButtonVariant, EditableForm, type EditableFormProps, type EditableFormRenderSubmitProps, EditableHeroBanner, type EditableHeroBannerProps, EditableImage, EditableImageGallery, EditableImageGalleryConfigPanel, type EditableImageGalleryConfigPanelProps, EditableImageGalleryManageModal, type EditableImageGalleryManageModalProps, type EditableImageGalleryProps, type EditableImageProps, EditableItemList, type EditableItemListProps, EditableSection, type EditableSectionProps, EditableText, type EditableTextProps, type EditorToastInput, type EditorToastItem, EditorToastProvider, type EditorToastVariant, type FormConfig, type FormField, type FormFieldType, type FormSelectOption, type FormSubmissionItem, type FormType, type FormValues, HERO_OVERLAY_LABELS, HERO_OVERLAY_VARIANTS, type HeroContentAlign, type HeroOverlayVariant, IMAGE_GALLERY_LAYOUT_LABELS, type IconPatternEffect, type ImageGalleryConfig, type ImageGalleryItem, type ImageGalleryLayout, M2ZEditor, type M2ZEditorProps, type M2ZEditorZIndex, M2Z_HERO_LAYER, M2Z_HERO_LAYER_CLASS, M2Z_Z, M2Z_Z_CLASS, type MediaFormField, ResizableTextBlock, type ResizableTextBlockProps, SECTION_BACKGROUND_LABELS, SECTION_ICON_PRESETS, SESSION_EXPIRED_MESSAGE, type SectionBackgroundConfig, type SectionBackgroundKind, type SectionGradientDirection, SectionIconPicker, type SectionIconPickerProps, type SectionIconPreset, type SelectFormField, SessionExpiredError, type TextFormField, type UploadImageOptions, type UploadImageResult, type WhatsAppRedirectConfig, addEditableListItem, buildFormSubmission, canNavigateViaHref, createDefaultSectionBackground, createImageUploadHandler, createM2ZEditorExtensions, findSectionIconPreset, handleButtonNavigate, iconIdFromGlyph, isSessionExpiredError, isSessionExpiredMessage, normalizeMediaUrl, patchEditableListItem, removeEditableListItem, resolveButtonData, resolveSectionIconGlyph, uploadOptimizedImage, useEditorToast, useEditorToastOptional, validateFormValues };
