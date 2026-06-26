@@ -5,6 +5,7 @@ import { useEditSessionActive } from "@/lib/m2z/edit-session";
 import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
 import { usePageContextOptional } from "@/context/PageContext";
 import { getStringArrayAtPath } from "@/lib/snapshots/path";
+import { ViewHtml } from "@/components/editor/ViewHtml";
 import { toHtml } from "@/lib/html";
 import { cn } from "@/lib/cn";
 
@@ -46,56 +47,74 @@ function normalizeItems(value: unknown, fallback: string[]): string[] {
   return fallback.map((item) => toHtml(item));
 }
 
-/** Lista editável com adicionar/remover itens — snapshot via path no PageContext. */
-export function ItemList({
+function ItemListView({
+  items,
+  columns = 1,
+  listClassName,
+  itemClassName,
+  itemViewClassName,
+  renderMarker,
+}: Pick<
+  ItemListProps,
+  "columns" | "listClassName" | "itemClassName" | "itemViewClassName" | "renderMarker"
+> & { items: string[] }) {
+  return (
+    <ul
+      className={cn(
+        "list-none p-0 m-0",
+        columns === 2 && "grid grid-cols-1 gap-y-4 gap-x-8 sm:grid-cols-2",
+        listClassName,
+      )}
+    >
+      {items.map((item, index) => (
+        <li key={index} className={cn("flex items-start gap-3", itemClassName)}>
+          {renderMarker?.(index)}
+          <ViewHtml content={item} className={cn("block", itemViewClassName)} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ItemListEdit({
   path,
+  items,
   columns = 1,
   className,
   listClassName,
   itemClassName,
   itemViewClassName,
   renderMarker,
-  fallbackItems = [],
   minItems = 1,
   maxItems = 24,
   placeholder,
   addLabel,
-}: ItemListProps) {
+}: ItemListProps & { items: string[] }) {
   const control = useM2ZControl() as { EditableItemList?: EditableItemListComponent };
   const EditableItemList = control.EditableItemList;
   const mode = useM2ZEditMode();
-  const editSession = useEditSessionActive();
   const ctx = usePageContextOptional();
 
-  const items = normalizeItems(
-    ctx ? getStringArrayAtPath(ctx.state, path) : undefined,
-    fallbackItems,
-  );
-
-  const onItemsChange =
-    editSession && ctx
-      ? (next: string[]) => ctx.setPathValue(path, next)
-      : undefined;
+  const onItemsChange = ctx
+    ? (next: string[]) => ctx.setPathValue(path, next)
+    : undefined;
 
   if (!EditableItemList) {
     return (
-      <ul className={cn("list-none p-0 m-0", listClassName)}>
-        {items.map((item, index) => (
-          <li key={index} className={cn("flex items-start gap-3", itemClassName)}>
-            {renderMarker?.(index)}
-            <span
-              className={cn("block", itemViewClassName)}
-              dangerouslySetInnerHTML={{ __html: item }}
-            />
-          </li>
-        ))}
-      </ul>
+      <ItemListView
+        items={items}
+        columns={columns}
+        listClassName={listClassName}
+        itemClassName={itemClassName}
+        itemViewClassName={itemViewClassName}
+        renderMarker={renderMarker}
+      />
     );
   }
 
   return (
     <EditableItemList
-      mode={editSession ? mode : "view"}
+      mode={mode}
       items={items}
       onItemsChange={onItemsChange}
       columns={columns}
@@ -110,4 +129,30 @@ export function ItemList({
       addLabel={addLabel}
     />
   );
+}
+
+/** Lista editável com adicionar/remover itens — snapshot via path no PageContext. */
+export function ItemList(props: ItemListProps) {
+  const editSession = useEditSessionActive();
+  const ctx = usePageContextOptional();
+
+  const items = normalizeItems(
+    ctx ? getStringArrayAtPath(ctx.state, props.path) : undefined,
+    props.fallbackItems ?? [],
+  );
+
+  if (!editSession) {
+    return (
+      <ItemListView
+        items={items}
+        columns={props.columns}
+        listClassName={props.listClassName}
+        itemClassName={props.itemClassName}
+        itemViewClassName={props.itemViewClassName}
+        renderMarker={props.renderMarker}
+      />
+    );
+  }
+
+  return <ItemListEdit {...props} items={items} />;
 }
