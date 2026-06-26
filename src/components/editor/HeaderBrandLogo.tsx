@@ -78,14 +78,17 @@ function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
     (isCompact ? DEFAULT_LOGO_SCROLLED.src : DEFAULT_LOGO.src) ??
     "/images/logo-online-sac.png";
 
+  const height = logoHeight(width);
+
   return (
     <Image
       src={src}
       alt={active.alt ?? DEFAULT_LOGO.alt ?? "Online Sac"}
       width={width}
-      height={logoHeight(width)}
+      height={height}
       unoptimized
-      className="h-auto w-auto transition-all duration-300"
+      style={{ width: `${width}px`, height: "auto", maxWidth: "100%" }}
+      className="block max-w-full object-contain transition-all duration-300"
       priority
     />
   );
@@ -144,8 +147,8 @@ function HeaderBrandLogoEdit({ isCompact }: HeaderBrandLogoProps) {
       onDualLogoChange={patchDualLogo}
       onLogoPatch={patchLogo}
       onLogoScrolledPatch={patchLogoScrolled}
-      initialImageClassName="h-auto w-auto transition-all duration-300"
-      scrolledImageClassName="h-auto w-auto transition-all duration-300"
+      initialImageClassName="block h-auto max-w-full object-contain transition-all duration-300"
+      scrolledImageClassName="block h-auto max-w-full object-contain transition-all duration-300"
     />
   );
 }
