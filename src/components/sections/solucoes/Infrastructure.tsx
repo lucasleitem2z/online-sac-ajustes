@@ -3,12 +3,12 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { cn, LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
+import { ItemList } from "@/components/editor/ItemList";
 import { PageSection } from "@/components/editor/PageSection";
 import { Img } from "@/components/editor/Img";
 import { SOLUCOES_CONTENT } from "@/data/solucoes-content";
 
 const { infrastructure } = SOLUCOES_CONTENT;
-const ITEM_COUNT = infrastructure.items.length;
 const IMAGE_COUNT = infrastructure.images.length;
 
 export const SolucoesInfrastructure = () => {
@@ -27,25 +27,16 @@ export const SolucoesInfrastructure = () => {
               fallback={infrastructure.subtitle}
               viewClassName="mb-8 block text-xl text-text-muted"
             />
-            <ul className="space-y-4">
-              {Array.from({ length: ITEM_COUNT }, (_, idx) => (
-                <motion.li
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="flex items-center gap-3"
-                >
-                  <Check className="h-6 w-6 rounded-full bg-primary/10 p-1 text-primary" />
-                  <Copy
-                    path={`infrastructure.items[${idx}]`}
-                    fallback={infrastructure.items[idx] ?? ""}
-                    viewClassName="block text-lg text-text-muted"
-                  />
-                </motion.li>
-              ))}
-            </ul>
+            <ItemList
+              path="infrastructure.items"
+              listClassName="space-y-4"
+              itemClassName="flex items-center gap-3"
+              itemViewClassName="text-lg text-text-muted"
+              fallbackItems={infrastructure.items}
+              renderMarker={() => (
+                <Check className="h-6 w-6 rounded-full bg-primary/10 p-1 text-primary shrink-0" />
+              )}
+            />
           </div>
 
           <div className="grid h-[500px] grid-cols-2 grid-rows-2 gap-4">

@@ -22,7 +22,7 @@ import { publishPage } from "@/lib/content/page-store";
 import { LOGIN_PATH } from "@/lib/auth-routes";
 import { type PageSlug } from "@/lib/snapshots/defaults";
 import { getSectionBackgroundsForSlug } from "@/lib/section-backgrounds";
-import { setAtPathSimple, patchObjectAtPath } from "@/lib/snapshots/path";
+import { setAtPathSimple, setValueAtPathSimple, patchObjectAtPath } from "@/lib/snapshots/path";
 
 export type PageSnapshot = Record<string, unknown> & {
   theme?: ProjectColorPalette;
@@ -33,6 +33,7 @@ interface PageContextValue {
   slug: PageSlug;
   state: PageSnapshot;
   setField: (path: string, value: string) => void;
+  setPathValue: (path: string, value: unknown) => void;
   update: (patch: Partial<PageSnapshot>) => void;
   updatePalette: (patch: Partial<ProjectColorPalette>) => void;
   patchSectionBackground: (
@@ -74,6 +75,7 @@ function PageProviderView({
       slug,
       state,
       setField: noop,
+      setPathValue: noop,
       update: noop,
       updatePalette: noop,
       patchSectionBackground: noop,
@@ -134,6 +136,10 @@ function PageProviderEdit({
 
   const setField = useCallback((path: string, value: string) => {
     setState((prev) => setAtPathSimple(prev, path, value));
+  }, []);
+
+  const setPathValue = useCallback((path: string, value: unknown) => {
+    setState((prev) => setValueAtPathSimple(prev, path, value));
   }, []);
 
   const update = useCallback((patch: Partial<PageSnapshot>) => {
@@ -227,6 +233,7 @@ function PageProviderEdit({
       slug,
       state,
       setField,
+      setPathValue,
       update,
       updatePalette,
       patchSectionBackground,
@@ -242,6 +249,7 @@ function PageProviderEdit({
       slug,
       state,
       setField,
+      setPathValue,
       update,
       updatePalette,
       patchSectionBackground,

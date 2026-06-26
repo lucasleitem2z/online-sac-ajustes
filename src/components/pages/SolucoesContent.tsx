@@ -2,9 +2,11 @@
 
 import { EditableInternalHero } from "@/components/shared/EditableInternalHero";
 import { Copy } from "@/components/editor/Copy";
+import { ItemList } from "@/components/editor/ItemList";
 import { Btn } from "@/components/editor/Btn";
 import { PageSection } from "@/components/editor/PageSection";
 import { usePageContext } from "@/context/PageContext";
+import { SITE_CONTENT } from "@/data/site-content";
 import { LAYOUT } from "@/lib/utils";
 import { Check } from "lucide-react";
 
@@ -19,8 +21,8 @@ export function SolucoesContent() {
       <EditableInternalHero titlePath="hero.title" subtitlePath="hero.subtitle" />
 
       <div className="flex flex-col gap-0">
-        {items.map((item, idx) => {
-          const bulletItems = item.items ?? [];
+        {items.map((_, idx) => {
+          const fallbackItems = SITE_CONTENT.solutions[idx]?.items ?? [];
 
           return (
             <PageSection
@@ -42,19 +44,18 @@ export function SolucoesContent() {
                   </div>
 
                   <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-                    <div className="grid md:grid-cols-2 gap-y-4 gap-x-8">
-                      {bulletItems.map((_, i) => (
-                        <div key={i} className="flex items-start gap-3">
-                          <div className="mt-1 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                            <Check size={12} strokeWidth={3} />
-                          </div>
-                          <Copy
-                            path={`items[${idx}].items[${i}]`}
-                            viewClassName="text-text-muted font-medium block"
-                          />
+                    <ItemList
+                      path={`items[${idx}].items`}
+                      columns={2}
+                      listClassName="gap-y-4 gap-x-8"
+                      itemViewClassName="text-text-muted font-medium"
+                      fallbackItems={fallbackItems}
+                      renderMarker={() => (
+                        <div className="mt-1 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                          <Check size={12} strokeWidth={3} />
                         </div>
-                      ))}
-                    </div>
+                      )}
+                    />
                     <div className="mt-8 text-center pt-8 border-t border-gray-100">
                       <Btn
                         path={`items[${idx}].button`}

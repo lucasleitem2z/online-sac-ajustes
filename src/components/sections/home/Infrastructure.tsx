@@ -1,13 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
+import { LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
+import { ItemList } from "@/components/editor/ItemList";
 import { PageSection } from "@/components/editor/PageSection";
 import { Img } from "@/components/editor/Img";
-import { usePageContextOptional } from "@/context/PageContext";
-
-const INFRA_ITEM_COUNT = 6;
 const INFRA_IMAGE_FALLBACKS = [
   "/images/home/img_01.jpg",
   "/images/home/img_02.jpeg",
@@ -24,12 +22,6 @@ const ITEM_FALLBACKS = [
 ];
 
 export const InfrastructureSection = () => {
-  const ctx = usePageContextOptional();
-  const infrastructure = ctx?.state.infrastructure as
-    | { items?: unknown[]; images?: unknown[] }
-    | undefined;
-  const itemCount = infrastructure?.items?.length ?? INFRA_ITEM_COUNT;
-
   return (
     <PageSection sectionId="infrastructure" id="estrutura" className="overflow-hidden" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
@@ -52,27 +44,18 @@ export const InfrastructureSection = () => {
               className="text-lg text-text-muted mb-8 leading-relaxed"
             />
 
-            <div className="grid gap-4">
-              {Array.from({ length: itemCount }).map((_, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 group"
-                >
-                  <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-                    <CheckCircle2 className="w-5 h-5 text-secondary group-hover:text-white transition-colors" />
-                  </div>
-
-                  <Copy
-                    path={`infrastructure.items[${idx}]`}
-                    fallback={ITEM_FALLBACKS[idx] ?? ""}
-                    className="font-medium text-gray-700 group-hover:text-gray-900 flex-1"
-                  />
-                </motion.div>
-              ))}
-            </div>
+            <ItemList
+              path="infrastructure.items"
+              listClassName="grid gap-4"
+              itemClassName="flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 group"
+              itemViewClassName="font-medium text-gray-700 group-hover:text-gray-900"
+              fallbackItems={ITEM_FALLBACKS}
+              renderMarker={() => (
+                <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                  <CheckCircle2 className="w-5 h-5 text-secondary group-hover:text-white transition-colors" />
+                </div>
+              )}
+            />
           </motion.div>
 
           <motion.div

@@ -146,6 +146,66 @@ export function getAtPathSimple(obj: unknown, path: string): string {
   return typeof current === "string" ? current : "";
 }
 
+export function getStringArrayAtPath(obj: unknown, path: string): string[] {
+  const current = getValueAtPath(obj, path);
+  if (!Array.isArray(current)) return [];
+  return current.map((item) => (typeof item === "string" ? item : ""));
+}
+
+/** Path como `items[0].items` — aceita string, array ou objeto no destino. */
+export function setValueAtPathSimple<T extends object>(
+  obj: T,
+  path: string,
+  value: unknown,
+): T {
+  const segments: Array<string | number> = [];
+  for (const segment of path.split(".")) {
+    const re = /(\w+)|\[(\d+)\]/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(segment)) !== null) {
+      if (m[1]) segments.push(m[1]);
+      if (m[2]) segments.push(Number(m[2]));
+    }
+  }
+
+  if (segments.length === 0) return obj;
+
+  const clone = structuredClone(obj) as Record<string, unknown>;
+  let current: Record<string, unknown> | unknown[] = clone;
+
+  for (let i = 0; i < segments.length - 1; i++) {
+    const seg = segments[i]!;
+    const next = segments[i + 1];
+
+    if (typeof seg === "number") {
+      const arr = current as unknown[];
+      if (arr[seg] == null || typeof arr[seg] !== "object") {
+        arr[seg] = typeof next === "number" ? [] : {};
+      }
+      current = arr[seg] as Record<string, unknown> | unknown[];
+      continue;
+    }
+
+    const record = current as Record<string, unknown>;
+    if (record[seg] == null || typeof record[seg] !== "object") {
+      record[seg] = typeof next === "number" ? [] : {};
+    }
+    current = record[seg] as Record<string, unknown> | unknown[];
+  }
+
+  const last = segments[segments.length - 1]!;
+  if (typeof last === "number") {
+    if (!Array.isArray(current)) return clone as T;
+    const arr = current as unknown[];
+    while (arr.length <= last) arr.push("");
+    arr[last] = value;
+  } else if (current != null && typeof current === "object" && !Array.isArray(current)) {
+    (current as Record<string, unknown>)[last] = value;
+  }
+
+  return clone as T;
+}
+
 function parsePathSegments(path: string): Array<string | number> {
   const segments: Array<string | number> = [];
   for (const segment of path.split(".")) {
@@ -159,7 +219,7 @@ function parsePathSegments(path: string): Array<string | number> {
   return segments;
 }
 
-function getValueAtPath(obj: unknown, path: string): unknown {
+export function getValueAtPath(obj: unknown, path: string): unknown {
   let current: unknown = obj;
   for (const seg of parsePathSegments(path)) {
     if (current == null) return undefined;
