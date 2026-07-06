@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 export const LogisticaSolution = ({ data }: { data: any }) => {
   return (
@@ -20,9 +20,9 @@ export const LogisticaSolution = ({ data }: { data: any }) => {
              <ShieldCheck className="w-5 h-5" />
              Proteção e Eficiência
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{data.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{ensurePeriod(data.title)}</h2>
           
-          <div className="space-y-4 text-gray-700 text-lg leading-relaxed">
+          <div className="space-y-4 text-text-muted text-lg leading-relaxed">
             {data.description.map((text: string, i: number) => (
               <p key={i}>{text}</p>
             ))}
@@ -56,7 +56,7 @@ export const LogisticaSolution = ({ data }: { data: any }) => {
            <div className="absolute bottom-8 left-8 right-8">
               <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
                  <p className="text-white font-bold text-xl mb-1">Rastreabilidade Total</p>
-                 <p className="text-blue-100 text-sm">Acompanhamento da coleta ao ressarcimento em tempo real.</p>
+                 <p className="text-text-on-dark-muted text-sm">Acompanhamento da coleta ao ressarcimento em tempo real.</p>
               </div>
            </div>
         </motion.div>

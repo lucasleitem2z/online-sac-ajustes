@@ -20,7 +20,7 @@ export default function PoliticaPrivacidadePage() {
           <div className="max-w-4xl mx-auto">
             
             {/* Cabeçalho do Documento */}
-            <div className="mb-12 border-b border-gray-100 pb-8">
+            <div className="mb-12 border-b border-border pb-8">
               <h2 className="text-3xl font-bold text-text-main mb-2">Política de Privacidade – On Line SAC</h2>
               <p className="text-primary font-medium flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
@@ -34,7 +34,7 @@ export default function PoliticaPrivacidadePage() {
               {/* 1. Quem somos */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold text-text-main flex items-center gap-3">
-                  <span className="bg-blue-50 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">1</span>
+                  <span className="bg-secondary/8 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">1</span>
                   Quem somos
                 </h3>
                 <p>
@@ -45,13 +45,13 @@ export default function PoliticaPrivacidadePage() {
               {/* 2. Quais dados coletamos */}
               <div className="space-y-6">
                 <h3 className="text-2xl font-bold text-text-main flex items-center gap-3">
-                  <span className="bg-blue-50 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">2</span>
+                  <span className="bg-secondary/8 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">2</span>
                   Quais dados coletamos e por quê
                 </h3>
                 <p>Podemos coletar seus dados quando você usa nosso site ou app, preenche formulários ou entra em contato conosco.</p>
                 
                 <div className="grid md:grid-cols-2 gap-6 mt-4">
-                  <div className="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                  <div className="bg-surface p-6 rounded-2xl border border-border">
                     <h4 className="font-bold text-secondary mb-3 flex items-center gap-2">
                       <UserCheck className="w-5 h-5"/> Dados coletados:
                     </h4>
@@ -63,7 +63,7 @@ export default function PoliticaPrivacidadePage() {
                     </ul>
                   </div>
                   
-                  <div className="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                  <div className="bg-surface p-6 rounded-2xl border border-border">
                     <h4 className="font-bold text-secondary mb-3 flex items-center gap-2">
                       <Shield className="w-5 h-5"/> Finalidade do uso:
                     </h4>
@@ -81,7 +81,7 @@ export default function PoliticaPrivacidadePage() {
               {/* 3. Como usamos */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold text-text-main flex items-center gap-3">
-                  <span className="bg-blue-50 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">3</span>
+                  <span className="bg-secondary/8 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">3</span>
                   Como usamos e compartilhamos os dados
                 </h3>
                 <p>Seus dados são utilizados apenas para as finalidades descritas acima. Podemos compartilhar com:</p>
@@ -96,7 +96,7 @@ export default function PoliticaPrivacidadePage() {
               {/* 4. Bases legais */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold text-text-main flex items-center gap-3">
-                  <span className="bg-blue-50 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">4</span>
+                  <span className="bg-secondary/8 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">4</span>
                   Bases legais para tratamento
                 </h3>
                 <p>O tratamento dos seus dados é feito com base:</p>
@@ -111,7 +111,7 @@ export default function PoliticaPrivacidadePage() {
               {/* 5. Seus direitos */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold text-text-main flex items-center gap-3">
-                  <span className="bg-blue-50 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">5</span>
+                  <span className="bg-secondary/8 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">5</span>
                   Seus direitos como titular de dados
                 </h3>
                 <p>Você tem direito a:</p>
@@ -133,13 +133,13 @@ export default function PoliticaPrivacidadePage() {
               {/* 6. Segurança */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-bold text-text-main flex items-center gap-3">
-                  <span className="bg-blue-50 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">6</span>
+                  <span className="bg-secondary/8 text-secondary w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">6</span>
                   Segurança da informação
                 </h3>
                 <p>Adotamos medidas técnicas e administrativas para proteger seus dados, incluindo:</p>
                 <div className="flex flex-wrap gap-3 mt-2">
                   {["Criptografia", "Controle de acesso", "Monitoramento de sistemas", "Treinamento de equipe"].map(item => (
-                    <span key={item} className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm font-medium text-secondary flex items-center gap-2">
+                    <span key={item} className="px-4 py-2 bg-surface border border-border rounded-full text-sm font-medium text-secondary flex items-center gap-2">
                       <Lock className="w-3 h-3" /> {item}
                     </span>
                   ))}
@@ -200,14 +200,14 @@ export default function PoliticaPrivacidadePage() {
               </div>
 
               {/* 11. Atualizações */}
-              <div className="pt-8 border-t border-gray-100">
+              <div className="pt-8 border-t border-border">
                 <h3 className="text-xl font-bold text-text-main mb-2">11. Atualizações desta política</h3>
                 <p className="mb-6">
                   Esta Política pode ser atualizada para refletir mudanças na lei ou nos serviços. Quando isso acontecer, você verá um aviso no site/app. A versão mais atual estará sempre disponível aqui.
                 </p>
                 
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400 bg-gray-50 p-4 rounded-xl">
-                  <span className="font-bold text-gray-500">On Line SAC</span>
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-text-muted bg-surface p-4 rounded-xl">
+                  <span className="font-bold text-text-muted">On Line SAC</span>
                   <a href="https://www.onlinesac.com.br" className="flex items-center gap-2 hover:text-primary transition-colors">
                     <Globe className="w-4 h-4" /> www.onlinesac.com.br
                   </a>

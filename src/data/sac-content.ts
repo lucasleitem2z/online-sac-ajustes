@@ -1,132 +1,66 @@
 // src/data/sac-content.ts
 
+import { TESTIMONIALS } from "./testimonials";
+
 export const SAC_CONTENT = {
   hero: {
     title:
-      "Seu SAC está prejudicando a experiência do seu cliente e a reputação da sua marca?",
+      "Seu SAC está prejudicando a experiência do cliente e a reputação da sua marca?",
     subtitle:
-      "Terceirize seu SAC e Call Center com a On Line SAC e tenha uma operação multicanal focada na resolução rápida de problemas e na satisfação total do seu cliente.",
+      "Terceirize seu SAC e Call Center com a On Line SAC: operação multicanal focada em resolução rápida e satisfação do cliente.",
     cta: "VAMOS FALAR SOBRE SUA OPERAÇÃO?",
     trustBar:
-      "mais de 39 anos ajudando grandes marcas a transformar seu atendimento em diferencial competitivo.",
+      "Mais de 39 anos ajudando grandes marcas a transformar atendimento em diferencial competitivo.",
   },
   painPoints: {
     title: "Quando o atendimento falha, o cliente não volta.",
     subtitle: "Sua empresa se identifica com alguma destas situações?",
     items: [
-      {
-        title: "Atendimento fragmentado?",
-        desc: "Canais desconectados, informações espalhadas e falta de histórico unificado, gerando retrabalho e insatisfação do consumidor.",
-      },
-      {
-        title: "Equipe sobrecarregada?",
-        desc: "Times internos acumulando funções, com dificuldade para manter qualidade, empatia e velocidade no atendimento.",
-      },
-      {
-        title: "Baixa resolução?",
-        desc: "Atendimentos que não resolvem o problema do cliente, aumentando reclamações, retrabalho e desgaste da marca.",
-      },
-      {
-        title: "Falta de controle?",
-        desc: "Ausência de indicadores, relatórios e visibilidade sobre a performance da operação.",
-      },
-      {
-        title: "Risco reputacional?",
-        desc: "Reclamações públicas, avaliações negativas e perda de credibilidade em canais como Reclame AQUI  e redes sociais.",
-      },
-      {
-        title: "Custos elevados?",
-        desc: "Alto investimento em estrutura, tecnologia e pessoas sem ganho real de eficiência.",
-      },
+      { title: "Atendimento fragmentado?", desc: "Canais desconectados, informações espalhadas e falta de histórico unificado." },
+      { title: "Equipe sobrecarregada?", desc: "Times internos acumulando funções, com dificuldade para manter qualidade e velocidade." },
+      { title: "Baixa resolução?", desc: "Atendimentos que não resolvem o problema, aumentando reclamações e desgaste da marca." },
+      { title: "Falta de controle?", desc: "Ausência de indicadores, relatórios e visibilidade sobre a performance da operação." },
+      { title: "Risco reputacional?", desc: "Reclamações públicas e perda de credibilidade em canais como Reclame AQUI e redes sociais." },
+      { title: "Custos elevados?", desc: "Alto investimento em estrutura e tecnologia sem ganho real de eficiência." },
     ],
   },
   solution: {
-    title: "O SAC que representa sua marca com excelência",
+    title: "O SAC que representa sua marca com excelência.",
     description: [
-      "É exatamente para resolver esses desafios que existe a solução de SAC e Call Center Terceirizado da On Line SAC.",
-      "Há mais de 39 anos, ajudamos grandes marcas a transformar um SAC fragmentado, lento e sem controle em uma operação eficiente, organizada e estratégica. Assumimos toda a gestão do atendimento ao consumidor, integrando todos os canais em uma única plataforma, com processos claros, equipe especializada e monitoramento em tempo real.",
-      "Atuamos como uma extensão da sua marca, com atendimento humanizado, empático e focado em resolução. Sua empresa ganha agilidade, controle, indicadores e tranquilidade para focar no crescimento do negócio.",
+      "A On Line SAC transforma um SAC fragmentado em uma operação eficiente, organizada e estratégica.",
+      "Integramos todos os canais em uma única plataforma, com equipe especializada e monitoramento em tempo real.",
+      "Atuamos como extensão da sua marca, com atendimento humanizado e foco em resolução.",
     ],
-    cta: "TERCEIRIZE SEU SAC AGORA MESMO!",
+    cta: "TERCEIRIZE SEU SAC AGORA",
   },
   features: {
-    title: "Muito mais que atendimento. Uma operação completa",
+    title: "Muito mais que atendimento. Uma operação completa.",
     items: [
-      {
-        title: "Multicanal integrado",
-        desc: "Atendimento via Call Center/SAC, WhatsApp, e-mail, SMS, formulários, redes sociais e Reclame AQUI , tudo em uma única plataforma.",
-      },
-      {
-        title: "Monitoramento ativo",
-        desc: "Acompanhamento da sua marca em redes sociais e plataformas públicas, com atuação preventiva e foco em reputação.",
-      },
-      {
-        title: "Equipe especializada",
-        desc: "Profissionais treinados com perfil ideal para representar sua marca com empatia, clareza e excelência.",
-      },
-      {
-        title: "Sistema digital",
-        desc: "Plataforma 100% online para acompanhamento em tempo real de atendimentos, indicadores e relatórios.",
-      },
-      {
-        title: "Relatórios completos",
-        desc: "Dados estratégicos, feedbacks e insights para apoiar decisões e melhorar continuamente sua operação.",
-      },
-      {
-        title: "Atendimento bilíngue",
-        desc: "Operação preparada para atender clientes em português e inglês.",
-      },
+      { title: "Multicanal integrado", desc: "Call Center, WhatsApp, e-mail, SMS, redes sociais e Reclame AQUI em uma única plataforma." },
+      { title: "Monitoramento ativo", desc: "Acompanhamento da sua marca em redes sociais e plataformas públicas." },
+      { title: "Equipe especializada", desc: "Profissionais treinados para representar sua marca com empatia e excelência." },
+      { title: "Sistema digital", desc: "Plataforma online para acompanhar atendimentos, indicadores e relatórios em tempo real." },
+      { title: "Relatórios completos", desc: "Dados estratégicos e insights para apoiar decisões e melhorar a operação." },
+      { title: "Atendimento bilíngue", desc: "Operação preparada para atender clientes em português e inglês." },
     ],
   },
   benefits: {
-    title: "Atendimento que gera valor para o seu negócio",
-    subtitle: "Quais os benefícios de terceirizar seu SAC com a gente?",
+    title: "Atendimento que gera valor para o seu negócio.",
+    subtitle: "Benefícios de terceirizar seu SAC conosco.",
     items: [
-      {
-        title: "Mais satisfação",
-        desc: "Clientes bem atendidos, problemas resolvidos e uma experiência positiva com a sua marca.",
-      },
-      {
-        title: "Mais eficiência",
-        desc: "Processos ágeis, integrados e monitorados, reduzindo gargalos e retrabalho.",
-      },
-      {
-        title: "Mais foco",
-        desc: "Libere sua equipe interna para focar no core business do seu negócio.",
-      },
-      {
-        title: "Mais controle",
-        desc: "Acompanhe tudo em tempo real com relatórios e indicadores de performance.",
-      },
-      {
-        title: "Mais reputação",
-        desc: "Reduza reclamações públicas e fortaleça a imagem da sua marca.",
-      },
-      {
-        title: "Menos custo",
-        desc: "Elimine estruturas internas complexas e reduza despesas operacionais.",
-      },
+      { title: "Mais satisfação", desc: "Clientes bem atendidos e experiência positiva com a sua marca." },
+      { title: "Mais eficiência", desc: "Processos ágeis, integrados e monitorados." },
+      { title: "Mais foco", desc: "Sua equipe concentrada no core business." },
+      { title: "Mais controle", desc: "Relatórios e indicadores de performance em tempo real." },
+      { title: "Mais reputação", desc: "Reduza reclamações públicas e fortaleça sua marca." },
+      { title: "Menos custo", desc: "Elimine estruturas internas complexas e reduza despesas." },
     ],
   },
-  testimonials: {
-    title: "Quem confia, recomenda!",
-    items: [
-      {
-        quote:
-          "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
-        author: "Marcos, SUZANO",
-      },
-      {
-        quote:
-          "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
-        author: "Maria de Oliveira (BIC)",
-      },
-    ],
-  },
+  testimonials: TESTIMONIALS,
   contact: {
-    title: "Transforme seu atendimento em um diferencial competitivo",
+    title: "Transforme seu atendimento em diferencial competitivo.",
     subtitle:
-      "Fale com nossos especialistas e descubra como a On Line SAC pode estruturar uma operação de SAC e call center sob medida para a sua empresa.",
+      "Fale com nossos especialistas e descubra como estruturar uma operação de SAC sob medida.",
     info: {
       phone: "(11) 4196-7777",
       email: "comercial01@onlinesac.com.br",

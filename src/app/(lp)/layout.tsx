@@ -3,7 +3,6 @@ import "@/styles/globals.css";
 import { Outfit } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Metadata } from "next";
-import RDStationScript from "@/lib/RDStationScript";
 import { Providers } from "../providers";
 
 const outfit = Outfit({

@@ -1,10 +1,10 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { cn, LAYOUT } from "@/lib/utils";
+import { Logo, LogoBadge } from "@/components/shared/Logo";
+import { cn, LAYOUT, BRAND } from "@/lib/utils";
 
 const NAV_LINKS = [
   { name: "Quem Somos", href: "/quem-somos" },
@@ -13,6 +13,59 @@ const NAV_LINKS = [
   { name: "Trabalhe Conosco", href: "/trabalhe-conosco" },
   { name: "Contato", href: "/contato" },
 ];
+
+const SYSTEM_LINKS = [
+  { label: "FALE Experience", href: "https://portal.faleexperience.com.br/" },
+  { label: "Sistema Logística", href: "https://sistema.onlinesac.com.br" },
+];
+
+function SystemsMenu({ isSolid }: { isSolid: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className={cn(
+          "inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-full border-2 transition-colors whitespace-nowrap",
+          isSolid
+            ? "border-primary text-primary hover:bg-primary/5"
+            : "border-white/80 text-white hover:bg-white/10"
+        )}
+      >
+        Sistemas
+        <ChevronDown className={cn("w-4 h-4 transition-transform", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-border py-2 z-50">
+          {SYSTEM_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between px-4 py-3 text-sm text-text-main hover:bg-surface transition-colors"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+              <ExternalLink className="w-3.5 h-3.5 text-text-muted" />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,41 +77,40 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // O Header fica sólido se rolar a página OU se o menu mobile estiver aberto
   const isSolid = isScrolled || isMobileOpen;
 
-  return (
-    <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
-      isSolid 
-        ? "bg-white py-2 border-gray-100 shadow-sm"
-        : "bg-transparent py-5 border-transparent"
-    )}>
-      <div className={cn(LAYOUT.container, "flex items-center justify-between")}>
-        
-        {/* Logo */}
-        <Link href="/" className="relative flex items-center z-50 shrink-0" onClick={() => setIsMobileOpen(false)}>
-          <div className="relative">
-            <Image
-              width={140}
-              height={45}
-              src="/images/logo-online-sac.svg"
-              alt="Online Sac"
-              className={cn(
-                "mx-auto transition-all duration-300 ease-in-out object-contain",
-                isSolid
-                  ? "w-20 md:w-24 invert-0 opacity-100"
-                  : "w-28 md:w-32 invert brightness-0"
-              )}
-            />
-          </div>
-        </Link>
+  const scrollToContact = () => {
+    const contatoElement = document.getElementById("contato");
+    if (contatoElement) {
+      contatoElement.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = "/contato";
+    }
+  };
 
-        {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center justify-center flex-1 gap-4 2xl:gap-8 mx-4">
+  return (
+    <header
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+        isSolid
+          ? "bg-white/95 backdrop-blur-md py-2 border-border shadow-sm"
+          : "bg-[#0a1033]/40 backdrop-blur-md py-4 border-white/10"
+      )}
+    >
+      <div className={cn(LAYOUT.container, "flex items-center justify-between gap-3")}>
+        <div className="z-50 shrink-0" onClick={() => setIsMobileOpen(false)}>
+          {isSolid ? (
+            <Logo href="/" size="sm" variant="dark" />
+          ) : (
+            <LogoBadge href="/" size="sm" />
+          )}
+        </div>
+
+        <nav className="hidden xl:flex items-center justify-center flex-1 gap-3 2xl:gap-6 mx-2 min-w-0">
           {NAV_LINKS.map((item) => (
-            <Link 
-              key={item.name} href={item.href} 
+            <Link
+              key={item.name}
+              href={item.href}
               className={cn(
                 "text-sm font-medium transition-colors hover:text-primary whitespace-nowrap",
                 isSolid ? "text-text-main" : "text-white/90 hover:text-white"
@@ -69,66 +121,28 @@ export const Header = () => {
           ))}
         </nav>
 
-        {/* Right Area */}
-        <div className="hidden xl:flex items-center gap-4 shrink-0">
-          <a href="tel:1141967777" className={cn(
-            "flex items-center gap-2 text-sm font-bold transition-colors whitespace-nowrap",
-            isSolid ? "text-secondary" : "text-white"
-          )}>
-            <Phone size={16} className={isSolid ? "text-primary" : "text-white"} />
-            (11) 4196-7777
-          </a>
-          
-          <Button
-            size="sm"
-            onClick={() => {
-              const contatoElement = document.getElementById('contato');
-              if (contatoElement) {
-                contatoElement.scrollIntoView({ behavior: 'smooth' });
-              } else {
-                window.location.href = '/contato';
-              }
-            }}
+        <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
+          <a
+            href={`tel:${BRAND.phoneTel}`}
             className={cn(
-               "whitespace-nowrap",
-               !isSolid ? "bg-primary border-transparent text-white hover:bg-primary-hover" : ""
+              "hidden 2xl:flex items-center gap-2 text-sm font-bold transition-colors whitespace-nowrap",
+              isSolid ? "text-secondary" : "text-white"
             )}
           >
+            <Phone size={16} className={isSolid ? "text-primary" : "text-white"} />
+            {BRAND.phone}
+          </a>
+
+          <Button size="sm" onClick={scrollToContact} className="whitespace-nowrap shrink-0">
             Solicitar Proposta
           </Button>
-          <Button
-            size="sm"
-            variant="outline" 
-            href="https://portal.faleexperience.com.br/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              "whitespace-nowrap transition-colors",
-              isSolid ? "!text-primary !border-primary hover:bg-primary/5" : "!text-white !border-white hover:bg-white/10"
-            )}
-          >
-            Sistema Web FALE Experience
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            href="http://sistema.onlinesac.com.br"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              "whitespace-nowrap transition-colors",
-              isSolid ? "!text-primary !border-primary hover:bg-primary/5" : "!text-white !border-white hover:bg-white/10"
-            )}
-          >
-            Sistema Logística
-          </Button>
+          <SystemsMenu isSolid={isSolid} />
         </div>
 
-        {/* Mobile Toggle */}
-        <button 
-          className="lg:hidden z-50 p-2" 
+        <button
+          className="xl:hidden z-50 p-2 shrink-0"
           onClick={() => setIsMobileOpen(!isMobileOpen)}
-          aria-label="Menu"
+          aria-label={isMobileOpen ? "Fechar menu" : "Abrir menu"}
         >
           {isMobileOpen ? (
             <X className="text-secondary" />
@@ -138,58 +152,48 @@ export const Header = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileOpen && (
-        <div className="absolute top-[100%] left-0 w-full bg-white border-t border-gray-100 shadow-xl p-6 flex flex-col gap-6 lg:hidden animate-in slide-in-from-top-5 h-[calc(100vh-60px)] overflow-y-auto pb-20">
-           {NAV_LINKS.map((item) => (
-            <Link 
-              key={item.name} 
-              href={item.href} 
-              onClick={() => setIsMobileOpen(false)} 
-              className="text-lg font-bold text-text-main border-b border-gray-50 pb-4 active:text-primary"
+        <div className="absolute top-full left-0 w-full bg-white border-t border-border shadow-xl p-6 flex flex-col gap-6 xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto pb-20">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              onClick={() => setIsMobileOpen(false)}
+              className="text-lg font-bold text-text-main border-b border-border pb-4 active:text-primary"
             >
               {item.name}
             </Link>
-           ))}
-           <div className="mt-4 space-y-4">
-             <a href="tel:1141967777" className="text-text-muted flex items-center gap-2 font-bold justify-center py-2">
-                <Phone size={18} className="text-primary"/> (11) 4196-7777
-             </a>
-             <Button
-                className="w-full text-lg py-4"
-                onClick={() => {
-                  setIsMobileOpen(false);
-                  const contatoElement = document.getElementById('contato');
-                  if (contatoElement) {
-                    contatoElement.scrollIntoView({ behavior: 'smooth' });
-                  } else {
-                    window.location.href = '/contato';
-                  }
-                }}
-             >
-                Solicitar Proposta
-             </Button>
-             <Button
+          ))}
+          <div className="mt-4 space-y-4">
+            <a
+              href={`tel:${BRAND.phoneTel}`}
+              className="text-text-muted flex items-center gap-2 font-bold justify-center py-2"
+            >
+              <Phone size={18} className="text-primary" /> {BRAND.phone}
+            </a>
+            <Button
+              className="w-full text-lg py-4"
+              onClick={() => {
+                setIsMobileOpen(false);
+                scrollToContact();
+              }}
+            >
+              Solicitar Proposta
+            </Button>
+            {SYSTEM_LINKS.map((link) => (
+              <Button
+                key={link.href}
                 className="w-full text-lg py-4 !text-primary !border-primary hover:bg-primary/5"
                 variant="outline"
-                href="https://portal.faleexperience.com.br/"
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMobileOpen(false)}
-             >
-                Sistema Web FALE Experience
-             </Button>
-             <Button
-                className="w-full text-lg py-4 !text-primary !border-primary hover:bg-primary/5"
-                variant="outline"
-                href="http://sistema.onlinesac.com.br"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMobileOpen(false)}
-             >
-                Sistema Logística
-             </Button>
-           </div>
+              >
+                {link.label}
+              </Button>
+            ))}
+          </div>
         </div>
       )}
     </header>

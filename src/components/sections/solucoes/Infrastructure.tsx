@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 const images = [
   "/images/infrastructure/infra_01.avif",
@@ -17,8 +17,8 @@ export const SolucoesInfrastructure = ({ data }: { data: any }) => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Lado do Conteúdo */}
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6">{data.title}</h2>
-            <p className="text-xl text-text-muted mb-8">{data.subtitle}</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6">{ensurePeriod(data.title)}</h2>
+            <p className="text-xl text-text-muted mb-8">{ensurePeriod(data.subtitle)}</p>
             <ul className="space-y-4">
               {data.items.map((item: string, idx: number) => (
                 <motion.li
@@ -30,7 +30,7 @@ export const SolucoesInfrastructure = ({ data }: { data: any }) => {
                   className="flex items-center gap-3"
                 >
                   <Check className="w-6 h-6 text-primary bg-primary/10 p-1 rounded-full" />
-                  <span className="text-lg text-text-muted">{item}</span>
+                  <span className="text-lg text-text-muted">{ensurePeriod(item)}</span>
                 </motion.li>
               ))}
             </ul>

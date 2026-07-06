@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 const serviceImages: { [key: string]: string } = {
   "SAC MULTICANAL": "/images/services/sac.webp",
@@ -11,10 +11,10 @@ const serviceImages: { [key: string]: string } = {
 
 export const SolucoesServices = ({ data }: { data: any }) => {
   return (
-    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+    <section className={cn("bg-surface", LAYOUT.sectionPadding)}>
       <div className={LAYOUT.container}>
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{data.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{ensurePeriod(data.title)}</h2>
         </div>
 
         <div className="space-y-16">
@@ -39,7 +39,7 @@ export const SolucoesServices = ({ data }: { data: any }) => {
               >
                 <Image
                   src={serviceImages[item.title]}
-                  alt={item.title}
+                  alt={ensurePeriod(item.title)}
                   fill
                   className="object-cover"
                 />
@@ -48,8 +48,8 @@ export const SolucoesServices = ({ data }: { data: any }) => {
 
               {/* Texto */}
               <div className={cn(idx % 2 !== 0 && "lg:order-1")}>
-                <h3 className="text-2xl font-bold text-primary mb-4">{item.title}</h3>
-                <p className="text-lg text-text-muted leading-relaxed">{item.desc}</p>
+                <h3 className="text-2xl font-bold text-primary mb-4">{ensurePeriod(item.title)}</h3>
+                <p className="text-lg text-text-muted leading-relaxed">{ensurePeriod(item.desc)}</p>
               </div>
             </motion.div>
           ))}

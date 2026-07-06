@@ -2,51 +2,32 @@
 
 export const HOME_CONTENT = {
   hero: {
-    title: "Atendimento e logística que geram confiança, controle e resultado",
+    title: "Atendimento e logística que geram confiança, controle e resultado.",
     subtitle:
-      "Há mais de 39 anos, a On Line SAC é especialista em terceirização estratégica de SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional, agilidade e controle total.",
+      "Há mais de 39 anos, a On Line SAC terceiriza SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional.",
     cta: "FALE COM UM ESPECIALISTA!",
   },
   painPoints: {
     topTitle: "Sinais de Alerta",
-    title: "Sinais que sua operação está travada",
+    title: "Sinais que sua operação está travada.",
     subtitle:
       "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
     items: [
-      {
-        text: "Processos manuais que consomem horas da equipe",
-        icon: "Clock", // Ícone de relógio
-      },
-      {
-        text: "Falta de visibilidade dos dados em tempo real",
-        icon: "EyeOff", // Ícone de olho cortado
-      },
-      {
-        text: "Sistemas antigos que não conversam entre si",
-        icon: "Unplug", // Ícone desconectado
-      },
-      {
-        text: "Dependência excessiva de planilhas complexas",
-        icon: "FileSpreadsheet", // Ícone de planilha
-      },
-      {
-        text: "Dificuldade em treinar novos colaboradores",
-        icon: "Users", // Ícone de usuários
-      },
-      {
-        text: "Perda de vendas por falta de agilidade no atendimento",
-        icon: "TrendingDown", // Ícone de queda
-      },
+      { text: "Processos manuais que consomem horas da equipe.", icon: "Clock" },
+      { text: "Falta de visibilidade dos dados em tempo real.", icon: "EyeOff" },
+      { text: "Sistemas antigos que não conversam entre si.", icon: "Unplug" },
+      { text: "Dependência excessiva de planilhas complexas.", icon: "FileSpreadsheet" },
+      { text: "Dificuldade em treinar novos colaboradores.", icon: "Users" },
+      { text: "Perda de vendas por falta de agilidade no atendimento.", icon: "TrendingDown" },
     ],
   },
   solution: {
     title: "A On Line SAC é a SOLUÇÃO!",
-    subtitle:
-      "O parceiro que cuida da sua operação para você focar no crescimento",
+    subtitle: "O parceiro que cuida da sua operação para você focar no crescimento.",
     description:
-      "A On Line SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Atuamos como um verdadeiro braço operacional das marcas, assumindo processos críticos como SAC multicanal, logística reversa, ressarcimento de produtos e logística promocional, com foco total em eficiência, controle, segurança e experiência do cliente.",
+      "Somos especialistas em atendimento ao consumidor e logística B2B. Assumimos SAC multicanal, logística reversa, ressarcimentos e campanhas promocionais com foco em eficiência e controle.",
     details:
-      "Contamos com uma estrutura robusta, tecnologia própria, laboratório de amostras, frota dedicada e uma operação preparada para atender marcas de médio e grande porte em todo o Brasil. Mais do que terceirizar processos, ajudamos sua empresa a ganhar produtividade, reduzir custos, proteger sua reputação e encantar seus clientes.",
+      "Estrutura robusta, tecnologia própria, laboratório de amostras e frota dedicada para marcas de médio e grande porte em todo o Brasil.",
   },
   services: [
     {
@@ -102,7 +83,7 @@ export const HOME_CONTENT = {
   ],
   infrastructure: {
     title: "NOSSA ESTRUTURA",
-    subtitle: "Uma operação preparada para atender marcas de todo o Brasil",
+    subtitle: "Uma operação preparada para atender marcas de todo o Brasil.",
     items: [
       "Call Center com operação multicanal.",
       "Laboratório de análise de produtos.",
@@ -115,7 +96,7 @@ export const HOME_CONTENT = {
   contact: {
     title: "Vamos falar sobre a sua operação?",
     description:
-      "Fale com um de nossos especialistas e descubra como a On Line SAC pode transformar seu SAC, sua logística reversa e suas campanhas promocionais em uma operação eficiente, segura e escalável.",
+      "Fale com um especialista e descubra como transformar seu SAC, logística reversa e campanhas promocionais.",
     phones: ["(11) 4196-7777"],
     email: "comercial01@onlinesac.com.br",
     address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000",

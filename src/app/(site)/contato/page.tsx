@@ -11,10 +11,7 @@ export default function ContatoPage() {
 
   return (
     <div className="flex flex-col w-full">
-      <InternalHero 
-        title="CONTATO" 
-        subtitle="Fale com a On Line SAC" 
-      />
+      <InternalHero title="Contato" subtitle="Fale com a On Line SAC" />
       
       {/* Agora a prop 'contactInfo' corresponde à definição do componente */}
       

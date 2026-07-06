@@ -1,25 +1,34 @@
 @import "tailwindcss";
 
-/* TAILWIND V4 - CONFIGURAÇÃO DE TEMA
-  Aqui definimos as variáveis que viram classes (ex: bg-primary)
-*/
 @theme {
-  /* Cores definidas no manual */
   --color-primary: #ea1232;
-  --color-primary-hover: #df324b;
-  
-  --color-secondary: #052dd1;
-  --color-secondary-dark: #0626a8;
-  
-  --color-background: #fcfcff;
-  --color-text-main: #120700;
-  --color-text-muted: #776d85;
+  --color-primary-hover: #c40f2a;
+  --color-primary-soft: #fde8ec;
 
-  /* Fontes */
+  --color-secondary: #052dd1;
+  --color-secondary-dark: #041f9e;
+  --color-secondary-soft: #e8edfd;
+
+  --color-background: #fafbff;
+  --color-surface: #f3f5fb;
+  --color-surface-muted: #e8ecf6;
+  --color-border: #d8deeb;
+
+  --color-text-main: #0a1033;
+  --color-text-muted: #5a6380;
+  --color-text-on-dark: #eef2ff;
+  --color-text-on-dark-muted: #b4c0e8;
+
+  --color-danger: #ea1232;
+  --color-success: #052dd1;
+
   --font-sans: "Outfit", system-ui, sans-serif;
+
+  --shadow-brand: 0 20px 50px -12px rgb(5 45 209 / 0.25);
+  --shadow-card: 0 4px 24px -4px rgb(10 16 51 / 0.08);
+  --shadow-card-hover: 0 12px 40px -8px rgb(10 16 51 / 0.14);
 }
 
-/* Estilos Globais */
 @layer base {
   body {
     background-color: var(--color-background);
@@ -28,5 +37,32 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+    color: var(--color-text-main);
+  }
+}
+
+@layer utilities {
+  .hero-overlay {
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--color-secondary) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-secondary-dark) 88%, transparent) 55%,
+      color-mix(in srgb, var(--color-secondary-dark) 95%, transparent) 100%
+    );
+  }
+
+  .section-gradient {
+    background: linear-gradient(180deg, var(--color-background) 0%, var(--color-surface) 100%);
+  }
+
+  .mask-linear-fade {
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   }
 }

@@ -6,14 +6,14 @@ import { EditableText, EditableImage, EditableIcon } from "m2z-content-editor";
 
 // Dados padrão (Mock) caso a API não retorne nada ainda
 const DEFAULT_DATA = {
-  title: "Infraestrutura de Ponta a Ponta",
+  title: "Infraestrutura de Ponta a Ponta.",
   subtitle: "Conheça nossa capacidade operacional projetada para escalar seu negócio com segurança e eficiência.",
   items: [
-    "Tecnologia de rastreamento em tempo real",
-    "Equipes dedicadas e treinadas",
-    "Integração total com seu ERP",
-    "Relatórios de performance SLA"
-  ]
+    "Tecnologia de rastreamento em tempo real.",
+    "Equipes dedicadas e treinadas.",
+    "Integração total com seu ERP.",
+    "Relatórios de performance SLA.",
+  ],
 };
 
 export const InfrastructureSection = ({ data }: { data?: any }) => {
@@ -37,7 +37,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                     id="infra_badge"
                     tag="div"
                     defaultValue="Nossa Capacidade"
-                    className="px-3 py-1 rounded-full bg-blue-50 text-secondary text-xs font-bold uppercase tracking-wider"
+                    className="px-3 py-1 rounded-full bg-secondary/8 text-secondary text-xs font-bold uppercase tracking-wider"
                  />
                </div>
                
@@ -62,9 +62,9 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                          initial={{ opacity: 0, y: 10 }}
                          whileInView={{ opacity: 1, y: 0 }}
                          transition={{ delay: idx * 0.1 }}
-                         className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 group"
+                         className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 group"
                        >
-                           <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                           <div className="w-8 h-8 rounded-full bg-secondary/8 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
                              {/* Ícone Editável */}
                              <EditableIcon 
                                 id={`infra_icon_${idx}`}
@@ -79,7 +79,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                              id={`infra_item_${idx}`}
                              tag="span"
                              defaultValue={item}
-                             className="font-medium text-gray-700 group-hover:text-gray-900 flex-1"
+                             className="font-medium text-text-muted group-hover:text-text-main flex-1"
                            />
                        </motion.div>
                    ))}
@@ -100,8 +100,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                       id="infra_img_main"
                       src="/images/home/img_01.jpg"
                       alt="Operação de Call Center On Line SAC"
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none"></div>
                     
@@ -130,8 +129,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                       id="infra_img_top"
                       src="/images/home/img_02.jpeg"
                       alt="Centro de Distribuição"
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
                     <div className="absolute bottom-4 left-4 pointer-events-auto">
@@ -152,8 +150,7 @@ export const InfrastructureSection = ({ data }: { data?: any }) => {
                       id="infra_img_bottom"
                       src="/images/home/img_03.jpeg"
                       alt="Frota Própria"
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>

@@ -1,11 +1,11 @@
 "use client";
 import { Button } from "@/components/ui/Button";
 import { Microscope, ArrowRight } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 export const LogisticaLab = ({ data }: { data: any }) => {
   return (
-    <section className="bg-white py-24 border-t border-gray-100">
+    <section className="bg-white py-24 border-t border-border">
       <div className={LAYOUT.container}>
         <div className="bg-secondary/5 rounded-3xl p-8 md:p-16 border border-secondary/10 text-center">
           <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-primary">
@@ -13,11 +13,11 @@ export const LogisticaLab = ({ data }: { data: any }) => {
           </div>
           
           <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 max-w-4xl mx-auto">
-            {data.title}
+            {ensurePeriod(data.title)}
           </h2>
           
-          <p className="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto mb-10">
-            {data.description}
+          <p className="text-xl text-text-muted leading-relaxed max-w-3xl mx-auto mb-10">
+            {ensurePeriod(data.description)}
           </p>
 
           <Button 

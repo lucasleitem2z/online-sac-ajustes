@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 export const SolucoesSolution = ({ data }: { data: any }) => {
   return (
@@ -21,9 +21,9 @@ export const SolucoesSolution = ({ data }: { data: any }) => {
              <ShieldCheck className="w-5 h-5" />
              Parceiro Estratégico
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{data.title}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-6">{ensurePeriod(data.title)}</h2>
           
-          <div className="space-y-4 text-lg leading-relaxed text-gray-600">
+          <div className="space-y-4 text-lg leading-relaxed text-text-muted">
             {data.description.map((text: string, i: number) => (
               <p key={i}>{text}</p>
             ))}
@@ -57,7 +57,7 @@ export const SolucoesSolution = ({ data }: { data: any }) => {
            <div className="absolute bottom-8 left-8 right-8">
               <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
                  <p className="text-white font-bold text-2xl mb-1">Tecnologia e Segurança</p>
-                 <p className="text-blue-100">Processos auditáveis e indicadores claros para sua gestão.</p>
+                 <p className="text-text-on-dark-muted">Processos auditáveis e indicadores claros para sua gestão.</p>
               </div>
            </div>
         </motion.div>

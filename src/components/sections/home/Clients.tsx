@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 // Lista completa de Logos baseada nos arquivos fornecidos
 const CLIENT_LOGOS = [
@@ -64,15 +64,15 @@ export const ClientsSection = ({ title, subtitle }: { title?: string, subtitle?:
   );
 
   return (
-    <section id="clientes" className="py-20 bg-white border-y border-gray-100 overflow-hidden">
-      <div >
+    <section id="clientes" className="py-20 bg-white border-y border-border overflow-hidden">
+          <div className={LAYOUT.container}>
         <div className="text-center mb-16">
            <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Confiança</h3>
            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
-             {title || "Grandes marcas que movem o mercado"}
+             {ensurePeriod(title || "Grandes marcas que movem o mercado")}
            </h2>
-           <p className="text-text-muted max-w-2xl mx-auto text-lg text-gray-900">
-             {subtitle || "Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo."}
+           <p className="text-text-muted max-w-2xl mx-auto text-lg">
+             {ensurePeriod(subtitle || "Temos orgulho de fornecer serviços essenciais para as principais empresas do Brasil e do mundo.")}
            </p>
         </div>
 
@@ -88,14 +88,6 @@ export const ClientsSection = ({ title, subtitle }: { title?: string, subtitle?:
           </Marquee>
         </div>
       </div>
-      
-      {/* Estilos para o efeito de fade nas bordas */}
-      <style jsx>{`
-        .mask-linear-fade {
-          mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-          -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-        }
-      `}</style>
     </section>
   );
 };

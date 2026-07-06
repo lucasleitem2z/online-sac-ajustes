@@ -28,7 +28,7 @@ export function Providers({ children }: ProvidersProps) {
         </VisualEditorProvider>
         <RDStationScript />
         <RDStationInterceptor />
-        {/* <NineTwoWppBtn /> */}
+        <NineTwoWppBtn />
       </TrackingProvider>
     </Suspense>
   );

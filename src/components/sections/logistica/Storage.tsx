@@ -2,20 +2,20 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Box, Thermometer, Shield, Award, Search, PackageCheck } from "lucide-react";
-import { cn, LAYOUT } from "@/lib/utils";
+import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
 
 const ICONS = [Box, Thermometer, Shield, Award, Search, PackageCheck];
 
 export const LogisticaStorage = ({ data }: { data: any }) => {
   return (
-    <section className={cn("bg-gray-50", LAYOUT.sectionPadding)}>
+    <section className={cn("bg-surface", LAYOUT.sectionPadding)}>
       <div className={LAYOUT.container}>
         
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Lado Texto + Grid de Ícones */}
           <div className="order-2 lg:order-1">
-             <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 leading-tight">{data.title}</h2>
-             <p className="text-lg text-gray-700 mb-4">{data.description}</p>
+             <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 leading-tight">{ensurePeriod(data.title)}</h2>
+             <p className="text-lg text-text-muted mb-4">{ensurePeriod(data.description)}</p>
              <p className="text-lg font-bold text-primary mb-10">{data.highlight}</p>
 
              <div className="grid sm:grid-cols-2 gap-6">
@@ -30,12 +30,12 @@ export const LogisticaStorage = ({ data }: { data: any }) => {
                      viewport={{ once: true }}
                      className="flex gap-4"
                    >
-                     <div className="shrink-0 w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-secondary shadow-sm">
+                     <div className="shrink-0 w-10 h-10 rounded-full bg-white border border-border flex items-center justify-center text-secondary shadow-sm">
                        <Icon size={20} />
                      </div>
                      <div>
-                       <h4 className="font-bold text-text-main text-sm">{item.title}</h4>
-                       <p className="text-md text-gray-700 mt-1 leading-relaxed">{item.desc}</p>
+                       <h4 className="font-bold text-text-main text-sm">{ensurePeriod(item.title)}</h4>
+                       <p className="text-md text-text-muted mt-1 leading-relaxed">{ensurePeriod(item.desc)}</p>
                      </div>
                    </motion.div>
                  )
@@ -45,7 +45,7 @@ export const LogisticaStorage = ({ data }: { data: any }) => {
 
           {/* Lado Imagem (Armazém) */}
           <motion.div 
-             className="order-1 lg:order-2 relative h-[400px] lg:h-auto rounded-3xl overflow-hidden shadow-xl border border-gray-200"
+             className="order-1 lg:order-2 relative h-[400px] lg:h-auto rounded-3xl overflow-hidden shadow-xl border border-border"
              initial={{ opacity: 0, x: 50 }}
              whileInView={{ opacity: 1, x: 0 }}
              viewport={{ once: true }}
