@@ -5,8 +5,20 @@ import { M2ZModulesProvider, useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { useEditSessionActive } from "@/lib/m2z/edit-session";
 import { Suspense, type ReactNode } from "react";
 import { TrackingProvider } from "ninetwo-user-tracking";
+import { NineTwoWppBtn } from "ninetwo-wpp-btn";
 import RDStationScript from "@/lib/RDStationScript";
 import { RDStationInterceptor } from "@/components/shared/RDStationInterceptor";
+import { BRAND } from "@/lib/utils";
+
+function SiteTrackingExtras() {
+  return (
+    <>
+      <RDStationScript />
+      <RDStationInterceptor />
+      <NineTwoWppBtn phoneNumber={BRAND.phoneTel} />
+    </>
+  );
+}
 
 function M2ZProviderShell({ children }: { children: ReactNode }) {
   const { M2ZProvider } = useM2ZDashboard();
@@ -17,8 +29,7 @@ function M2ZProviderShell({ children }: { children: ReactNode }) {
         <Suspense fallback={null}>
           <TrackingProvider gtmId="GTM-5B4KQ78K" debug>
             {children}
-            <RDStationScript />
-            <RDStationInterceptor />
+            <SiteTrackingExtras />
           </TrackingProvider>
         </Suspense>
       </EditorToastProvider>
@@ -31,8 +42,7 @@ function TrackingShell({ children }: { children: ReactNode }) {
     <Suspense fallback={null}>
       <TrackingProvider gtmId="GTM-5B4KQ78K" debug>
         {children}
-        <RDStationScript />
-        <RDStationInterceptor />
+        <SiteTrackingExtras />
       </TrackingProvider>
     </Suspense>
   );

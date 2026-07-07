@@ -37,3 +37,37 @@
     -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   }
 }
+
+/* Botão flutuante WhatsApp (RD Station) — evita formato quadrado com Tailwind preflight */
+.rdstation-popup-position-bottom_right,
+.floating-button {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 999999 !important;
+}
+
+button.rdstation-popup-js-floating-button,
+.bricks--floating--button {
+  width: 65px !important;
+  height: 65px !important;
+  min-width: 65px !important;
+  min-height: 65px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  cursor: pointer !important;
+}
+
+button.rdstation-popup-js-floating-button svg,
+.bricks--floating--button svg {
+  display: block !important;
+  color: #fff !important;
+}

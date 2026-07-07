@@ -1,25 +1,57 @@
 "use client";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import Image from "next/image";
 import { LAYOUT } from "@/lib/utils";
 import { Copy } from "@/components/editor/Copy";
 import { ItemList } from "@/components/editor/ItemList";
 import { PageSection } from "@/components/editor/PageSection";
-import { Img } from "@/components/editor/Img";
+import { usePageContextOptional } from "@/context/PageContext";
+import { getAtPathSimple } from "@/lib/snapshots/path";
+import { unwrapUrl } from "@/lib/html";
+
 const INFRA_IMAGE_FALLBACKS = [
   "/images/home/img_01.jpg",
   "/images/home/img_02.jpeg",
   "/images/home/img_03.jpeg",
-];
+] as const;
 
 const ITEM_FALLBACKS = [
-  "Call Center com operação multicanal.",
-  "Laboratório de análise de produtos.",
-  "Centro de distribuição e armazenamento inteligente.",
-  "Frota própria para coletas e entregas.",
-  "Sistemas digitais de monitoramento e controle.",
-  "Equipe especializada em SAC, logística e pós-venda.",
+  "Call center com operação multicanal integrada pelo app FALE",
+  "Laboratório de análise de produtos",
+  "Centro de distribuição e armazenamento inteligente",
+  "Frota própria para coletas e entregas",
+  "Sistemas digitais de monitoramento e controle",
+  "Equipe especializada em SAC, logística e pós-venda",
 ];
+
+function InfraImage({
+  index,
+  alt,
+  priority = false,
+}: {
+  index: number;
+  alt: string;
+  priority?: boolean;
+}) {
+  const ctx = usePageContextOptional();
+  const path = `infrastructure.images[${index}]`;
+  const fallback = INFRA_IMAGE_FALLBACKS[index];
+  const raw = ctx ? getAtPathSimple(ctx.state, path) || fallback : fallback;
+  const src = unwrapUrl(raw) || fallback;
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      priority={priority}
+      sizes="(min-width: 1024px) 300px, 50vw"
+      className="object-cover"
+      unoptimized={index === 0}
+    />
+  );
+}
 
 export const InfrastructureSection = () => {
   return (
@@ -63,39 +95,22 @@ export const InfrastructureSection = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="grid grid-cols-2 gap-4 h-[600px] w-full"
+            className="grid h-[600px] w-full grid-cols-2 grid-rows-2 gap-4"
           >
-            <div className="relative row-span-2 rounded-3xl overflow-hidden shadow-2xl group">
-              <Img
-                path="infrastructure.images[0]"
+            <div className="relative row-span-2 min-h-0 overflow-hidden rounded-2xl">
+              <InfraImage
+                index={0}
                 alt="Operação de Call Center On Line SAC"
-                fill
-                className="object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-110"
-                fallback={INFRA_IMAGE_FALLBACKS[0]}
+                priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none"></div>
             </div>
 
-            <div className="relative rounded-3xl overflow-hidden shadow-xl group">
-              <Img
-                path="infrastructure.images[1]"
-                alt="Centro de Distribuição"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                fallback={INFRA_IMAGE_FALLBACKS[1]}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+            <div className="relative min-h-0 overflow-hidden rounded-2xl">
+              <InfraImage index={1} alt="Centro de Distribuição" />
             </div>
 
-            <div className="relative rounded-3xl overflow-hidden shadow-xl group">
-              <Img
-                path="infrastructure.images[2]"
-                alt="Frota Própria"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                fallback={INFRA_IMAGE_FALLBACKS[2]}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+            <div className="relative min-h-0 overflow-hidden rounded-2xl">
+              <InfraImage index={2} alt="Frota Própria" />
             </div>
           </motion.div>
         </div>
