@@ -38,36 +38,139 @@
   }
 }
 
-/* Botão flutuante WhatsApp (RD Station) — evita formato quadrado com Tailwind preflight */
+/* RD Station: esconde só o botão feio, mantém o popup de lead */
 .rdstation-popup-position-bottom_right,
-.floating-button {
+.floating-button,
+[class*="rdstation-popup-position"] {
   position: fixed !important;
   bottom: 20px !important;
   right: 20px !important;
-  z-index: 999999 !important;
+  z-index: 1000000 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  pointer-events: none !important;
 }
 
 button.rdstation-popup-js-floating-button,
 .bricks--floating--button {
-  width: 65px !important;
-  height: 65px !important;
-  min-width: 65px !important;
-  min-height: 65px !important;
-  aspect-ratio: 1 / 1 !important;
-  border-radius: 50% !important;
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 60px !important;
+  height: 60px !important;
+  opacity: 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%) !important;
   border: none !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
-  cursor: pointer !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+  z-index: 999998 !important;
 }
 
-button.rdstation-popup-js-floating-button svg,
-.bricks--floating--button svg {
+.bricks--component-popup,
+.rdstation-popup-js-form-identifier,
+.rd-section,
+.bricks--section {
+  pointer-events: auto !important;
+}
+
+/* Popup RD Station — formulário */
+.bricks--component-popup {
+  margin-bottom: 80px !important;
+  width: 340px !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+.rd-section,
+.bricks--section {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+.rdstation-popup-js-form-identifier {
+  padding: 0 20px 16px !important;
+}
+
+.rdstation-popup-js-form-identifier .bricks-form__field,
+.rdstation-popup-js-form-identifier .rd-form-field {
+  margin-bottom: 10px !important;
+  width: 100% !important;
+}
+
+.rdstation-popup-js-form-identifier .bricks-form__input,
+.rdstation-popup-js-form-identifier input[type="text"],
+.rdstation-popup-js-form-identifier input[type="email"],
+.rdstation-popup-js-form-identifier select {
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #f8fafc !important;
+  height: 45px !important;
+  padding: 0 14px !important;
+  margin: 0 0 10px !important;
+  width: 100% !important;
+  font-size: 14px !important;
+  color: #334155 !important;
+  box-sizing: border-box !important;
   display: block !important;
+}
+
+/* Telefone: bandeira + número lado a lado (fallback antes do JS) */
+.rdstation-popup-js-form-identifier .rd-phone-row {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-bottom: 10px !important;
+}
+
+.rdstation-popup-js-form-identifier .rd-phone-row .choices {
+  position: relative !important;
+  flex: 0 0 96px !important;
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  margin: 0 !important;
+}
+
+.rdstation-popup-js-form-identifier .rd-phone-row input[type="tel"],
+.rdstation-popup-js-form-identifier .rd-phone-row input[name="personal_phone"] {
+  flex: 1 1 0% !important;
+  width: 1% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.rdstation-popup-js-form-identifier .choices__inner {
+  border-radius: 12px !important;
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  min-height: 45px !important;
+  height: 45px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 8px !important;
+  box-sizing: border-box !important;
+}
+
+.rdstation-popup-js-form-identifier .choices__list--dropdown {
+  z-index: 1000001 !important;
+}
+
+.rdstation-popup-js-form-identifier button.rdstation-popup-js-submit-button,
+.rdstation-popup-js-form-identifier .bricks--component-button {
+  border-radius: 999px !important;
+  background-color: #128c7e !important;
   color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  height: 48px !important;
+  width: 100% !important;
+  border: none !important;
+  margin-top: 4px !important;
 }

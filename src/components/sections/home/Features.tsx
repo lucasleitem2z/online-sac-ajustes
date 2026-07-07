@@ -11,9 +11,9 @@ const ICON_FALLBACKS = [
   "MonitorSmartphone",
   "BarChart",
   "Package",
-  "ShieldCheck",
-  "Pin",
-  "BrazilMap",
+  "HeartHandshake",
+  "Package",
+  "Globe",
 ];
 const FEATURE_COUNT = 6;
 
@@ -24,19 +24,19 @@ const FEATURE_FALLBACKS = [
   },
   {
     title: "Tomada de decisão rápida e estratégica",
-    desc: "Tecnologia que permite tomadas de decisão rápidas e estratégicas, com indicadores, relatórios e acompanhamento conjunto com nossa equipe.",
+    desc: "Tecnologia que permite tomada de decisão rápida e estratégica, com indicadores, relatórios e acompanhamento conjunto com nossa equipe.",
   },
   {
     title: "Armazenamento inteligente",
     desc: "Estrutura de armazenamento setorizada, informatizada e preparada para diferentes tipos de produtos, garantindo organização, rastreabilidade e segurança.",
   },
   {
-    title: "Controle total",
-    desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
+    title: "Atendimento humanizado",
+    desc: "Equipe treinada para representar sua marca com empatia, respeito e agilidade, oferecendo um atendimento personalizado que fortalece o relacionamento com o consumidor.",
   },
   {
-    title: "Localização estratégica",
-    desc: "Centro operacional em Alphaville (SP), com fácil acesso logístico e distribuição nacional ágil e eficiente.",
+    title: "Controle total",
+    desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
   },
   {
     title: "Cobertura nacional",
@@ -77,20 +77,17 @@ export const FeaturesSection = () => {
                 className="group"
               >
                 <div className="flex gap-6">
-                  <div className="relative shrink-0">
-                    <LucideIcon
-                      path={`features[${idx}].icon`}
-                      colorPath={`features[${idx}].iconColor`}
-                      bgColorPath={`features[${idx}].iconBgColor`}
-                      fallback={ICON_FALLBACKS[idx] ?? "MonitorSmartphone"}
-                      defaultIcon={MonitorSmartphone}
-                      fallbackColor="#ffffff"
-                      fallbackBgColor="rgba(255,255,255,0.1)"
-                      wrapperClassName="flex h-14 w-14 items-center justify-center rounded-2xl p-0 shadow-lg shadow-black/20 group-hover:bg-primary"
-                      iconClassName="h-7 w-7"
-                    />
-                    <div className="absolute top-14 left-7 w-px h-full bg-white/10 group-hover:bg-primary/50 transition-colors md:hidden"></div>
-                  </div>
+                  <LucideIcon
+                    path={`features[${idx}].icon`}
+                    colorPath={`features[${idx}].iconColor`}
+                    bgColorPath={`features[${idx}].iconBgColor`}
+                    fallback={ICON_FALLBACKS[idx] ?? "MonitorSmartphone"}
+                    defaultIcon={MonitorSmartphone}
+                    fallbackColor="#ffffff"
+                    fallbackBgColor="transparent"
+                    wrapperClassName="flex shrink-0 items-center justify-center bg-transparent p-0 shadow-none"
+                    iconClassName="h-7 w-7"
+                  />
                   <div>
                     <Copy
                       path={`features[${idx}].title`}
@@ -100,7 +97,7 @@ export const FeaturesSection = () => {
                     <Copy
                       path={`features[${idx}].desc`}
                       fallback={fallback?.desc ?? ""}
-                      className="text-blue-white text-lg leading-relaxed"
+                      className="text-blue-100 text-lg leading-relaxed"
                     />
                   </div>
                 </div>

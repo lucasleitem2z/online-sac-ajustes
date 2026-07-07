@@ -42,11 +42,15 @@ function LucideIconView({
     ? getAtPathSimple(ctx.state, bgColorPath) || fallbackBgColor
     : fallbackBgColor;
   const Icon = resolveLucideIcon(iconName, defaultIcon);
+  const hasTransparentBg =
+    !iconBgColor ||
+    iconBgColor === "transparent" ||
+    iconBgColor === "rgba(0,0,0,0)";
 
   return (
     <div
       className={cn("rounded-xl p-3 transition-colors duration-300", wrapperClassName)}
-      style={{ backgroundColor: iconBgColor }}
+      style={hasTransparentBg ? undefined : { backgroundColor: iconBgColor }}
     >
       <Icon
         className={cn("h-6 w-6 transition-colors duration-300", iconClassName)}
@@ -83,6 +87,10 @@ function LucideIconEdit(props: LucideIconProps) {
   const iconBgColor = ctx
     ? getAtPathSimple(ctx.state, bgColorPath) || fallbackBgColor
     : fallbackBgColor;
+  const hasTransparentBg =
+    !iconBgColor ||
+    iconBgColor === "transparent" ||
+    iconBgColor === "rgba(0,0,0,0)";
 
   const Icon = resolveLucideIcon(iconName, defaultIcon);
 
@@ -219,7 +227,7 @@ function LucideIconEdit(props: LucideIconProps) {
           isEdit && "m2z-editor-root m2z-editor-root--wysiwyg cursor-pointer",
           wrapperClassName,
         )}
-        style={{ backgroundColor: iconBgColor }}
+        style={hasTransparentBg ? undefined : { backgroundColor: iconBgColor }}
         onClick={() => {
           if (isEdit) setOpen((value) => !value);
         }}

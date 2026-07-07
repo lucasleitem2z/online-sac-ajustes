@@ -8,6 +8,8 @@ import { TrackingProvider } from "ninetwo-user-tracking";
 import { NineTwoWppBtn } from "ninetwo-wpp-btn";
 import RDStationScript from "@/lib/RDStationScript";
 import { RDStationInterceptor } from "@/components/shared/RDStationInterceptor";
+import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
+import { RdStationPopupFormFix } from "@/components/shared/RdStationPopupFormFix";
 import { BRAND } from "@/lib/utils";
 
 function SiteTrackingExtras() {
@@ -16,6 +18,8 @@ function SiteTrackingExtras() {
       <RDStationScript />
       <RDStationInterceptor />
       <NineTwoWppBtn phoneNumber={BRAND.phoneTel} />
+      <RdStationPopupFormFix />
+      <FloatingWhatsAppButton />
     </>
   );
 }

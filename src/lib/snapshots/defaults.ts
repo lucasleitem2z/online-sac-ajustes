@@ -74,17 +74,17 @@ const CONTACT_FORM_SNAPSHOT = {
 const SITE_LAYOUT_DEFAULTS = deepToHtml({
   logoDual: true,
   logo: {
-    src: "/images/logo-online-sac-white.png",
+    src: "/images/logo-online-sac.svg",
     alt: "Online Sac",
     width: 128,
   },
   logoScrolled: {
-    src: "/images/logo-online-sac.png",
+    src: "/images/logo-online-sac.svg",
     alt: "Online Sac",
     width: 96,
   },
   footerLogo: {
-    src: "/images/logo-online-sac-white.png",
+    src: "/images/logo-online-sac.svg",
     alt: "Online Sac",
     width: 140,
   },

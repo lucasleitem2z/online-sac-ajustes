@@ -10,15 +10,18 @@ import { usePageContext } from "@/context/PageContext";
 import { fromHtml, unwrapUrl } from "@/lib/html";
 import { m2zConfig } from "@/lib/m2z-config";
 import { parseBooleanFlag } from "@/lib/parse-boolean-flag";
+import { cn } from "@/lib/cn";
+
+const LOGO_SVG = "/images/logo-online-sac.svg";
 
 const DEFAULT_LOGO: BrandLogoConfig = {
-  src: "/images/logo-online-sac-white.png",
+  src: LOGO_SVG,
   alt: "Online Sac",
   width: 128,
 };
 
 const DEFAULT_LOGO_SCROLLED: BrandLogoConfig = {
-  src: "/images/logo-online-sac.png",
+  src: LOGO_SVG,
   alt: "Online Sac",
   width: 96,
 };
@@ -29,18 +32,23 @@ function logoHeight(width: number): number {
   return Math.max(1, Math.round(width * LOGO_ASPECT));
 }
 
-function isWhiteLogoSrc(src: string): boolean {
-  return src.includes("logo-online-sac-white");
+function isBrandLogoSrc(src: string): boolean {
+  return src.includes("logo-online-sac");
+}
+
+function resolveBrandLogoSrc(src: string): string {
+  return isBrandLogoSrc(src) ? LOGO_SVG : src;
 }
 
 function resolveLogo(
   raw: Partial<BrandLogoConfig> | undefined,
   fallback: BrandLogoConfig,
 ): BrandLogoConfig {
+  const src = unwrapUrl(raw?.src ?? "") || fallback.src;
   return {
     ...fallback,
     ...raw,
-    src: unwrapUrl(raw?.src ?? "") || fallback.src,
+    src: resolveBrandLogoSrc(src),
     alt: raw?.alt ? fromHtml(String(raw.alt)) : (fallback.alt ?? "Logo"),
     width: typeof raw?.width === "number" ? raw.width : fallback.width,
   };
@@ -51,7 +59,7 @@ function resolveScrolledLogo(
   heroLogo: BrandLogoConfig,
 ): BrandLogoConfig {
   const resolved = resolveLogo(raw, DEFAULT_LOGO_SCROLLED);
-  if (isWhiteLogoSrc(resolved.src) || resolved.src === heroLogo.src) {
+  if (resolved.src === heroLogo.src) {
     return { ...resolved, src: DEFAULT_LOGO_SCROLLED.src };
   }
   return resolved;
@@ -73,11 +81,8 @@ function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
   );
   const active = isCompact ? logoScrolled : logo;
   const width = isCompact ? (logoScrolled.width ?? 96) : (logo.width ?? 128);
-  const src =
-    active.src ??
-    (isCompact ? DEFAULT_LOGO_SCROLLED.src : DEFAULT_LOGO.src) ??
-    "/images/logo-online-sac.png";
-
+  const src = active.src ?? (isCompact ? DEFAULT_LOGO_SCROLLED.src : DEFAULT_LOGO.src);
+  const useLightVariant = !isCompact && isBrandLogoSrc(src);
   const height = logoHeight(width);
 
   return (
@@ -88,7 +93,10 @@ function HeaderBrandLogoView({ isCompact }: HeaderBrandLogoProps) {
       height={height}
       unoptimized
       style={{ width: `${width}px`, height: "auto", maxWidth: "100%" }}
-      className="block max-w-full object-contain transition-all duration-300"
+      className={cn(
+        "block max-w-full bg-transparent object-contain transition-all duration-300",
+        useLightVariant && "brightness-0 invert",
+      )}
       priority
     />
   );
@@ -136,6 +144,13 @@ function HeaderBrandLogoEdit({ isCompact }: HeaderBrandLogoProps) {
     [createImageUploadHandler, getStoredToken],
   );
 
+  const heroImageClassName = cn(
+    "block h-auto max-w-full bg-transparent object-contain transition-all duration-300",
+    "brightness-0 invert",
+  );
+  const scrolledImageClassName =
+    "block h-auto max-w-full bg-transparent object-contain transition-all duration-300";
+
   return (
     <EditableBrandLogoSwitcher
       mode={mode}
@@ -147,8 +162,8 @@ function HeaderBrandLogoEdit({ isCompact }: HeaderBrandLogoProps) {
       onDualLogoChange={patchDualLogo}
       onLogoPatch={patchLogo}
       onLogoScrolledPatch={patchLogoScrolled}
-      initialImageClassName="block h-auto max-w-full object-contain transition-all duration-300"
-      scrolledImageClassName="block h-auto max-w-full object-contain transition-all duration-300"
+      initialImageClassName={heroImageClassName}
+      scrolledImageClassName={scrolledImageClassName}
     />
   );
 }

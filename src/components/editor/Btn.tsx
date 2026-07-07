@@ -12,6 +12,7 @@ import {
 import { useEditSessionActive } from "@/lib/m2z/edit-session";
 import { useM2ZControl, useM2ZEditMode } from "@/lib/m2z";
 import { Button } from "@/components/ui/Button";
+import { openRdWhatsAppPopupWithRetry } from "@/components/shared/FloatingWhatsAppButton";
 import { usePageContextOptional } from "@/context/PageContext";
 import { toHtml } from "@/lib/html";
 import { getAtPathSimple, getObjectAtPath } from "@/lib/snapshots/path";
@@ -44,10 +45,13 @@ function renderLucideIcon(name: string) {
 }
 
 function openFloatingWhatsApp() {
-  const floating = document.querySelector<HTMLElement>(
-    "[data-floating-whatsapp], .nt-wpp-btn, #nt-wpp-btn",
-  );
-  floating?.click();
+  const floating = document.querySelector<HTMLElement>("[data-floating-whatsapp]");
+  if (floating) {
+    floating.click();
+    return;
+  }
+
+  void openRdWhatsAppPopupWithRetry();
 }
 
 function resolveBtnData(

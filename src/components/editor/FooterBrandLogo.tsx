@@ -8,21 +8,29 @@ import { useEditMode, useM2ZControl, useM2ZDashboard } from "@/lib/m2z";
 import { usePageContext } from "@/context/PageContext";
 import { fromHtml, unwrapUrl } from "@/lib/html";
 import { m2zConfig } from "@/lib/m2z-config";
+import { cn } from "@/lib/cn";
+
+const LOGO_SVG = "/images/logo-online-sac.svg";
 
 const DEFAULT_FOOTER_LOGO: BrandLogoConfig = {
-  src: "/images/logo-online-sac-white.png",
+  src: LOGO_SVG,
   alt: "Online Sac",
   width: 140,
 };
+
+function isBrandLogoSrc(src: string): boolean {
+  return src.includes("logo-online-sac");
+}
 
 function resolveLogo(
   raw: Partial<BrandLogoConfig> | undefined,
   fallback: BrandLogoConfig,
 ): BrandLogoConfig {
+  const src = unwrapUrl(raw?.src ?? "") || fallback.src;
   return {
     ...fallback,
     ...raw,
-    src: unwrapUrl(raw?.src ?? "") || fallback.src,
+    src: isBrandLogoSrc(src) ? LOGO_SVG : src,
     alt: raw?.alt ? fromHtml(String(raw.alt)) : (fallback.alt ?? "Logo"),
     width: typeof raw?.width === "number" ? raw.width : fallback.width,
   };
@@ -39,14 +47,19 @@ function FooterBrandLogoView({ className, imageClassName }: FooterBrandLogoProps
     () => resolveLogo(state.footerLogo as Partial<BrandLogoConfig>, DEFAULT_FOOTER_LOGO),
     [state.footerLogo],
   );
+  const src = logo.src ?? DEFAULT_FOOTER_LOGO.src ?? LOGO_SVG;
+  const useLightVariant = isBrandLogoSrc(src);
 
   return (
     <Image
-      src={logo.src ?? DEFAULT_FOOTER_LOGO.src ?? "/images/logo-online-sac-white.png"}
+      src={src}
       alt={logo.alt ?? DEFAULT_FOOTER_LOGO.alt ?? "Online Sac"}
       width={logo.width ?? 140}
       height={Math.round((logo.width ?? 140) * 0.35)}
-      className={imageClassName ?? className}
+      className={cn(
+        imageClassName ?? className,
+        useLightVariant && "brightness-0 invert",
+      )}
     />
   );
 }
@@ -86,7 +99,7 @@ function FooterBrandLogoEdit({ className, imageClassName }: FooterBrandLogoProps
       alt={logo.alt}
       width={logo.width}
       className={className}
-      imageClassName={imageClassName}
+      imageClassName={cn(imageClassName, "brightness-0 invert")}
       role="footer"
       onUpload={onUpload}
       onConfigPatch={patchLogo}
