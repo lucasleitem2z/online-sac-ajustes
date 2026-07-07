@@ -1,36 +1,24 @@
 "use client";
-
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { Menu, X, Phone } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Logo, LogoBadge } from "@/components/shared/Logo";
-import { cn, LAYOUT, BRAND } from "@/lib/utils";
+import { EditSafeAnchor, EditSafeLink } from "@/components/editor/EditSafeLink";
+import { ChevronDown, Menu, X, Phone } from "lucide-react";
+import { Btn } from "@/components/editor/Btn";
+import { HeaderBrandLogo } from "@/components/editor/HeaderBrandLogo";
+import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { usePageContext } from "@/context/PageContext";
+import { useEditSessionActive } from "@/lib/m2z/edit-session";
 
-const NAV_LINKS = [
-  { name: "Quem Somos", href: "/quem-somos" },
-  { name: "Diferenciais", href: "/diferenciais" },
-  { name: "Soluções", href: "/solucoes" },
-  { name: "Trabalhe Conosco", href: "/trabalhe-conosco" },
-  { name: "Contato", href: "/contato" },
-];
-
-const SYSTEM_LINKS = [
-  {
-    label: "Sistema Web FALE Experience",
-    shortLabel: "Web FALE",
-    href: "https://portal.faleexperience.com.br/",
-  },
-  {
-    label: "Sistema Logística",
-    shortLabel: "Sist. Logística",
-    href: "https://sistema.onlinesac.com.br",
-  },
-];
+type NavChild = { name: string; href: string };
+type NavItem = { name: string; href: string; children?: NavChild[] };
 
 export const Header = () => {
+  const { state } = usePageContext();
+  const editSession = useEditSessionActive();
+  const nav = (state.nav as NavItem[]) ?? [];
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [openMobileSubmenu, setOpenMobileSubmenu] = useState<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -38,205 +26,267 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = isMobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMobileOpen]);
-
   const isSolid = isScrolled || isMobileOpen;
+  const editChromeActive = editSession;
 
-  const scrollToContact = () => {
-    const contatoElement = document.getElementById("contato");
-    if (contatoElement) {
-      contatoElement.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.href = "/contato";
-    }
-  };
-
-  const outlineActionClass = (extra?: string) =>
+  const linkClass = (extra?: string) =>
     cn(
-      "whitespace-nowrap shrink-0 !px-3 !py-2 !text-[11px] xl:!text-xs 2xl:!text-sm 2xl:!px-4",
-      isSolid
-        ? "!text-primary !border-primary hover:bg-primary/5"
-        : "!text-white !border-white hover:bg-white/10",
-      extra
+      "text-sm font-medium transition-colors hover:text-primary whitespace-nowrap",
+      isSolid ? "text-text-main" : "text-white/90 hover:text-white",
+      extra,
     );
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+        "fixed left-0 right-0 transition-all duration-300 border-b",
+        editChromeActive ? "top-12 z-[1100]" : "top-0 z-50",
         isSolid
-          ? "bg-white/95 backdrop-blur-md border-border shadow-sm"
-          : "bg-transparent border-transparent"
+          ? "bg-white py-2 border-gray-100 shadow-sm"
+          : "bg-transparent py-5 border-transparent",
       )}
     >
-      <div className={cn(LAYOUT.container, "max-w-[1440px]")}>
-        {/* Desktop */}
-        <div className="hidden xl:flex items-center justify-between gap-4 min-h-[72px] py-3">
-          <div className="flex items-center gap-5 2xl:gap-8 min-w-0 shrink">
-            <div className="shrink-0" onClick={() => setIsMobileOpen(false)}>
-              {isSolid ? (
-                <Logo href="/" size="sm" variant="dark" />
-              ) : (
-                <LogoBadge href="/" size="sm" className="!px-2.5 !py-1.5" />
-              )}
-            </div>
+      <div className={cn(LAYOUT.container, "flex items-center justify-between")}>
+        <EditSafeLink
+          href="/"
+          className="relative flex items-center z-50 shrink-0"
+          onClick={() => setIsMobileOpen(false)}
+        >
+          <HeaderBrandLogo isCompact={isSolid} />
+        </EditSafeLink>
 
-            <nav className="flex items-center gap-3 2xl:gap-5 min-w-0">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.name}
+        <nav className="hidden xl:flex items-center justify-center flex-1 gap-4 2xl:gap-8 mx-4">
+          {nav.map((item, idx) => {
+            const children = item.children ?? [];
+
+            if (children.length === 0) {
+              return (
+                <EditSafeLink key={idx} href={item.href} className={linkClass()}>
+                  <Copy path={`nav[${idx}].name`} fallback={item.name} />
+                </EditSafeLink>
+              );
+            }
+
+            return (
+              <div key={idx} className="relative group">
+                <EditSafeLink
                   href={item.href}
-                  className={cn(
-                    "text-[11px] xl:text-xs 2xl:text-sm font-medium transition-colors hover:text-primary whitespace-nowrap shrink-0",
-                    isSolid ? "text-text-main" : "text-white/90 hover:text-white"
-                  )}
+                  className={cn(linkClass(), "inline-flex items-center gap-1")}
                 >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
+                  <Copy path={`nav[${idx}].name`} fallback={item.name} />
+                  <ChevronDown
+                    size={14}
+                    className="transition-transform duration-200 group-hover:rotate-180"
+                  />
+                </EditSafeLink>
 
-          <div className="flex items-center gap-2 2xl:gap-3 shrink-0 pl-4">
-            <a
-              href={`tel:${BRAND.phoneTel}`}
-              className={cn(
-                "hidden 2xl:inline-flex items-center gap-1.5 text-sm font-bold transition-colors whitespace-nowrap shrink-0",
-                isSolid ? "text-secondary" : "text-white"
-              )}
-            >
-              <Phone size={15} className={isSolid ? "text-primary" : "text-white"} />
-              {BRAND.phone}
-            </a>
+                <div className="pointer-events-none absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
+                  <div className="overflow-hidden rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+                    {children.map((child, childIdx) => (
+                      <EditSafeLink
+                        key={childIdx}
+                        href={child.href}
+                        className="block px-4 py-2.5 text-sm font-medium text-text-main transition-colors hover:bg-primary/5 hover:text-primary"
+                      >
+                        <Copy
+                          path={`nav[${idx}].children[${childIdx}].name`}
+                          fallback={child.name}
+                        />
+                      </EditSafeLink>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </nav>
 
-            <a
-              href={`tel:${BRAND.phoneTel}`}
-              aria-label={`Ligar ${BRAND.phone}`}
-              className={cn(
-                "2xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border shrink-0 transition-colors",
-                isSolid
-                  ? "border-primary/30 text-primary hover:bg-primary/5"
-                  : "border-white/40 text-white hover:bg-white/10"
-              )}
-            >
-              <Phone size={16} />
-            </a>
-
-            <Button
-              size="sm"
-              onClick={scrollToContact}
-              className="whitespace-nowrap shrink-0 !px-3 !py-2 !text-[11px] xl:!text-xs 2xl:!text-sm 2xl:!px-4"
-            >
-              Solicitar Proposta
-            </Button>
-
-            <div
-              className={cn(
-                "hidden 2xl:flex items-center gap-2 pl-2 ml-1 border-l shrink-0",
-                isSolid ? "border-border" : "border-white/25"
-              )}
-            >
-              {SYSTEM_LINKS.map((link) => (
-                <Button
-                  key={link.href}
-                  variant="outline"
-                  size="sm"
-                  href={link.href}
-                  target="_blank"
-                  className={outlineActionClass()}
-                >
-                  {link.label}
-                </Button>
-              ))}
-            </div>
-
-            <div className="2xl:hidden flex items-center gap-1.5 shrink-0">
-              {SYSTEM_LINKS.map((link) => (
-                <Button
-                  key={link.href}
-                  variant="outline"
-                  size="sm"
-                  href={link.href}
-                  target="_blank"
-                  className={outlineActionClass()}
-                >
-                  {link.shortLabel}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile / tablet */}
-        <div className="flex xl:hidden items-center justify-between gap-3 min-h-[64px] py-3">
-          <div className="shrink-0" onClick={() => setIsMobileOpen(false)}>
-            {isSolid ? (
-              <Logo href="/" size="sm" variant="dark" />
-            ) : (
-              <LogoBadge href="/" size="sm" className="!px-2.5 !py-1.5" />
+        <div className="hidden xl:flex items-center gap-4 shrink-0">
+          <EditSafeAnchor
+            href="tel:1141967777"
+            className={cn(
+              "flex items-center gap-2 text-sm font-bold transition-colors whitespace-nowrap",
+              isSolid ? "text-secondary" : "text-white",
             )}
-          </div>
-
-          <button
-            className="p-2 shrink-0"
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            aria-label={isMobileOpen ? "Fechar menu" : "Abrir menu"}
           >
-            {isMobileOpen ? (
-              <X className="text-secondary" />
-            ) : (
-              <Menu className={isSolid ? "text-secondary" : "text-white"} />
+            <Phone size={16} className={isSolid ? "text-primary" : "text-white"} />
+            <Copy path="phone" fallback="(11) 4196-7777" />
+          </EditSafeAnchor>
+
+          <Btn
+            path="buttons.proposal"
+            legacy={{ labelPath: "ctaProposal" }}
+            fallback={{
+              label: "Solicitar Proposta",
+              action: "scroll_to_anchor",
+              anchor: "contato",
+              size: "sm",
+            }}
+            className={cn(
+              "whitespace-nowrap",
+              !isSolid ? "bg-primary border-transparent text-white hover:bg-primary-hover" : "",
             )}
-          </button>
+          />
+          <Btn
+            path="buttons.fale"
+            legacy={{ labelPath: "ctaFale", hrefPath: "ctaFaleHref" }}
+            fallback={{
+              label: "Sistema Web FALE Experience",
+              href: "https://portal.faleexperience.com.br/",
+              variant: "outline",
+              size: "sm",
+              target: "_blank",
+            }}
+            className={cn(
+              "whitespace-nowrap transition-colors",
+              isSolid
+                ? "!text-primary !border-primary hover:bg-primary/5"
+                : "!text-white !border-white hover:bg-white/10",
+            )}
+          />
+          <Btn
+            path="buttons.logistica"
+            legacy={{ labelPath: "ctaLogistica", hrefPath: "ctaLogisticaHref" }}
+            fallback={{
+              label: "Sistema Logística",
+              href: "http://sistema.onlinesac.com.br",
+              variant: "outline",
+              size: "sm",
+              target: "_blank",
+            }}
+            className={cn(
+              "whitespace-nowrap transition-colors",
+              isSolid
+                ? "!text-primary !border-primary hover:bg-primary/5"
+                : "!text-white !border-white hover:bg-white/10",
+            )}
+          />
         </div>
+
+        <button
+          className="lg:hidden z-50 p-2"
+          onClick={() => setIsMobileOpen(!isMobileOpen)}
+          aria-label="Menu"
+        >
+          {isMobileOpen ? (
+            <X className="text-secondary" />
+          ) : (
+            <Menu className={isSolid ? "text-secondary" : "text-white"} />
+          )}
+        </button>
       </div>
 
       {isMobileOpen && (
-        <div className="absolute top-full left-0 w-full bg-white border-t border-border shadow-xl p-6 flex flex-col gap-6 xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto pb-20">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={() => setIsMobileOpen(false)}
-              className="text-lg font-bold text-text-main border-b border-border pb-4 active:text-primary"
-            >
-              {item.name}
-            </Link>
-          ))}
+        <div className="absolute top-[100%] left-0 w-full bg-white border-t border-gray-100 shadow-xl p-6 flex flex-col gap-6 lg:hidden animate-in slide-in-from-top-5 h-[calc(100vh-60px)] overflow-y-auto pb-20">
+          {nav.map((item, idx) => {
+            const children = item.children ?? [];
+            const hasChildren = children.length > 0;
+            const submenuOpen = openMobileSubmenu === idx;
+
+            if (!hasChildren) {
+              return (
+                <EditSafeLink
+                  key={idx}
+                  href={item.href}
+                  onClick={() => setIsMobileOpen(false)}
+                  className="text-lg font-bold text-text-main border-b border-gray-50 pb-4 active:text-primary"
+                >
+                  <Copy path={`nav[${idx}].name`} fallback={item.name} />
+                </EditSafeLink>
+              );
+            }
+
+            return (
+              <div key={idx} className="border-b border-gray-50 pb-4">
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between text-lg font-bold text-text-main active:text-primary"
+                  onClick={() => setOpenMobileSubmenu(submenuOpen ? null : idx)}
+                  aria-expanded={submenuOpen}
+                >
+                  <Copy path={`nav[${idx}].name`} fallback={item.name} />
+                  <ChevronDown
+                    size={18}
+                    className={cn("transition-transform", submenuOpen && "rotate-180")}
+                  />
+                </button>
+
+                {submenuOpen && (
+                  <div className="mt-3 space-y-2 pl-3 border-l-2 border-primary/20">
+                    <EditSafeLink
+                      href={item.href}
+                      onClick={() => setIsMobileOpen(false)}
+                      className="block py-2 text-base font-semibold text-primary"
+                    >
+                      Ver todas as soluções
+                    </EditSafeLink>
+                    {children.map((child, childIdx) => (
+                      <EditSafeLink
+                        key={childIdx}
+                        href={child.href}
+                        onClick={() => setIsMobileOpen(false)}
+                        className="block py-2 text-base text-text-muted hover:text-primary"
+                      >
+                        <Copy
+                          path={`nav[${idx}].children[${childIdx}].name`}
+                          fallback={child.name}
+                        />
+                      </EditSafeLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
           <div className="mt-4 space-y-4">
-            <a
-              href={`tel:${BRAND.phoneTel}`}
+            <EditSafeAnchor
+              href="tel:1141967777"
               className="text-text-muted flex items-center gap-2 font-bold justify-center py-2"
             >
-              <Phone size={18} className="text-primary" /> {BRAND.phone}
-            </a>
-            <Button
-              className="w-full text-lg py-4"
-              onClick={() => {
-                setIsMobileOpen(false);
-                scrollToContact();
-              }}
-            >
-              Solicitar Proposta
-            </Button>
-            {SYSTEM_LINKS.map((link) => (
-              <Button
-                key={link.href}
+              <Phone size={18} className="text-primary" />
+              <Copy path="phone" fallback="(11) 4196-7777" />
+            </EditSafeAnchor>
+            <div onClick={() => setIsMobileOpen(false)}>
+              <Btn
+                path="buttons.proposal"
+                legacy={{ labelPath: "ctaProposal" }}
+                fallback={{
+                  label: "Solicitar Proposta",
+                  action: "scroll_to_anchor",
+                  anchor: "contato",
+                  size: "lg",
+                }}
+                className="w-full text-lg py-4"
+              />
+            </div>
+            <div onClick={() => setIsMobileOpen(false)}>
+              <Btn
+                path="buttons.fale"
+                legacy={{ labelPath: "ctaFale", hrefPath: "ctaFaleHref" }}
+                fallback={{
+                  label: "Sistema Web FALE Experience",
+                  href: "https://portal.faleexperience.com.br/",
+                  variant: "outline",
+                  size: "lg",
+                  target: "_blank",
+                }}
                 className="w-full text-lg py-4 !text-primary !border-primary hover:bg-primary/5"
-                variant="outline"
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMobileOpen(false)}
-              >
-                {link.label}
-              </Button>
-            ))}
+              />
+            </div>
+            <div onClick={() => setIsMobileOpen(false)}>
+              <Btn
+                path="buttons.logistica"
+                legacy={{ labelPath: "ctaLogistica", hrefPath: "ctaLogisticaHref" }}
+                fallback={{
+                  label: "Sistema Logística",
+                  href: "http://sistema.onlinesac.com.br",
+                  variant: "outline",
+                  size: "lg",
+                  target: "_blank",
+                }}
+                className="w-full text-lg py-4 !text-primary !border-primary hover:bg-primary/5"
+              />
+            </div>
           </div>
         </div>
       )}

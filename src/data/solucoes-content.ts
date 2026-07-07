@@ -1,63 +1,119 @@
-import { TESTIMONIALS } from "./testimonials";
 
 export const SOLUCOES_CONTENT = {
   hero: {
-    title: "Atendimento e logística que protegem sua marca e escalam resultados.",
-    subtitle:
-      "Há mais de 39 anos, a On Line SAC é referência em terceirização de SAC, Logística Reversa e Logística Promocional para marcas que exigem controle e agilidade.",
+    title: "Atendimento e logística que protegem sua marca e escalam resultados",
+    subtitle: "Há mais de 39 anos, a  On Line SAC é referência nacional em terceirização estratégica de SAC, Logística Reversa e Logística Promocional. Atuamos ao lado de marcas que não podem falhar e precisam de controle absoluto, agilidade operacional e experiência impecável para o consumidor.",
     cta: "VAMOS CONVERSAR SOBRE SUA OPERAÇÃO?",
-    trustBar:
-      "Mais de 39 anos ajudando grandes marcas a transformar atendimento em diferencial competitivo.",
+    trustBar: "Mais de 39 anos ajudando grandes marcas a transformar seu atendimento em diferencial competitivo.",
   },
   painPoints: {
     title: "Sua operação está limitando o crescimento da sua marca?",
-    subtitle: "Se algum desses desafios faz parte da sua rotina, é hora de repensar sua estrutura.",
+    subtitle: "Se algum desses desafios faz parte da sua rotina, é hora de repensar sua estrutura:",
     items: [
-      { title: "Atendimento fragmentado?", desc: "Canais desconectados e falta de histórico unificado." },
-      { title: "Equipe sobrecarregada?", desc: "Times internos com dificuldade para manter qualidade e velocidade." },
-      { title: "Baixa resolução?", desc: "Atendimentos que não resolvem o problema do cliente." },
-      { title: "Falta de controle?", desc: "Ausência de indicadores e visibilidade sobre a operação." },
-      { title: "Risco reputacional?", desc: "Reclamações públicas em Reclame AQUI e redes sociais." },
-      { title: "Custos elevados?", desc: "Alto investimento em estrutura sem ganho de eficiência." },
+      {
+        title: "Atendimento fragmentado?",
+        desc: "Canais desconectados, informações espalhadas e falta de histórico unificado, gerando retrabalho e insatisfação do consumidor.",
+      },
+      {
+        title: "Equipe sobrecarregada?",
+        desc: "Times internos acumulando funções, com dificuldade para manter qualidade, empatia e velocidade no atendimento.",
+      },
+      {
+        title: "Baixa resolução?",
+        desc: "Atendimentos que não resolvem o problema do cliente, aumentando reclamações, retrabalho e desgaste da marca.",
+      },
+      {
+        title: "Falta de controle?",
+        desc: "Ausência de indicadores, relatórios e visibilidade sobre a performance da operação.",
+      },
+      {
+        title: "Risco reputacional?",
+        desc: "Reclamações públicas, avaliações negativas e perda de credibilidade em canais como Reclame AQUI  e redes sociais.",
+      },
+      {
+        title: "Custos elevados?",
+        desc: "Alto investimento em estrutura, tecnologia e pessoas sem ganho real de eficiência.",
+      },
     ],
-    cta: "QUERO SOLUCIONAR ESTES DESAFIOS",
+    cta: "QUERO SOLUCIONAR ESTES DESAFIOS!",
   },
   solution: {
-    title: "A On Line SAC assume sua operação para você focar no crescimento.",
+    badge: "Parceiro Estratégico",
+    title: "A  On Line SAC é o parceiro que assume sua operação para você focar no crescimento",
+    image: "/images/infrastructure/infra_02.avif",
+    imageCaption: {
+      title: "Tecnologia e Segurança",
+      subtitle: "Processos auditáveis e indicadores claros para sua gestão.",
+    },
     description: [
-      "Atuamos como extensão da sua empresa, assumindo processos complexos com método e tecnologia.",
-      "Cuidamos de SAC multicanal, logística reversa, ressarcimentos e campanhas promocionais com transparência total.",
-      "Estrutura própria, tecnologia exclusiva e cobertura nacional para reduzir custos e proteger sua reputação.",
+      "Atuamos como uma extensão da sua empresa, assumindo processos complexos com método, tecnologia e responsabilidade.",
+      "Cuidamos de todo o ecossistema de atendimento e logística: SAC multicanal, logística reversa, análise técnica, ressarcimentos e campanhas promocionais, sempre com processos auditáveis, indicadores claros e total transparência.",
+      "Com estrutura própria, tecnologia exclusiva, frota dedicada e cobertura nacional, ajudamos sua marca a reduzir custos, ganhar escala, proteger sua reputação e entregar uma experiência superior ao consumidor.",
     ],
-    cta: "FALE COM UM ESPECIALISTA",
+    cta: "FALE COM UM ESPECIALISTA!",
   },
   clients: {
-    title: "Marcas que confiam na On Line SAC.",
-    subtitle: "Há décadas, atendemos as principais empresas do país com operações sólidas e escaláveis.",
+    title: "Marcas que confiam na  On Line SAC",
+    subtitle: "Há décadas, atendemos algumas das principais empresas do país, oferecendo operações sólidas, seguras e escaláveis.",
   },
   services: {
-    title: "Soluções completas para operações que não podem falhar.",
+    title: "Soluções completas para operações que não podem falhar",
     items: [
-      { title: "SAC MULTICANAL", desc: "Atendimento em WhatsApp, e-mail, telefone, redes sociais e Reclame AQUI." },
-      { title: "LOGÍSTICA REVERSA", desc: "Gestão de devoluções, trocas, análises e ressarcimentos com rastreabilidade." },
-      { title: "LOGÍSTICA PROMOCIONAL", desc: "Operação completa para campanhas, do armazenamento ao envio de kits personalizados." },
+      {
+        title: "SAC MULTICANAL",
+        desc: "Atendimento completo ao consumidor em todos os canais: WhatsApp, e-mail, telefone, redes sociais e plataformas como o Reclame AQUI.",
+        image: "/images/services/sac.webp",
+      },
+      {
+        title: "LOGÍSTICA REVERSA",
+        desc: "Gestão completa de devoluções, trocas, análises e ressarcimentos, com controle, rastreabilidade e conformidade legal.",
+        image: "/images/services/logistica-reversa.webp",
+      },
+      {
+        title: "LOGÍSTICA PROMOCIONAL",
+        desc: "Operação completa para campanhas promocionais, desde o armazenamento até a montagem e envio de kits personalizados para clientes e parceiros.",
+        image: "/images/services/logistica-promocional.webp",
+      },
     ],
   },
   features: {
-    title: "Por que grandes marcas escolhem a On Line SAC?",
+    title: "Por que grandes marcas escolhem a  On Line SAC?",
     items: [
-      { title: "Sistema digital", desc: "Acompanhamento em tempo real de atendimentos, devoluções e operações." },
-      { title: "Decisão em tempo real", desc: "Indicadores, relatórios e acompanhamento conjunto com nossa equipe." },
-      { title: "Armazenamento inteligente", desc: "Estrutura setorizada para diferentes tipos de produtos." },
-      { title: "Controle total", desc: "Manuseio e controle de qualidade até o consumidor final." },
-      { title: "Localização estratégica", desc: "Centro operacional em Alphaville (SP) com distribuição nacional." },
-      { title: "Cobertura nacional", desc: "Frota própria, parceiros homologados e operação escalável." },
+      {
+        title: "Sistema digital",
+        desc: "Plataforma 100% online que permite acompanhar em tempo real o status dos atendimentos, devoluções, ressarcimentos e operações logísticas.",
+      },
+      {
+        title: "Decisão em tempo real",
+        desc: "Tecnologia que permite tomadas de decisão rápidas e estratégicas, com indicadores, relatórios e acompanhamento conjunto com nossa equipe.",
+      },
+      {
+        title: "Armazenamento inteligente",
+        desc: "Estrutura de armazenamento setorizada, informatizada e preparada para diferentes tipos de produtos, garantindo organização, rastreabilidade e segurança.",
+      },
+      {
+        title: "Controle total",
+        desc: "Processos de manuseio, acondicionamento e controle de qualidade adequados a cada tipo de produto, preservando sua integridade até o consumidor final.",
+      },
+      {
+        title: "Localização estratégica",
+        desc: "Centro operacional em Alphaville (SP), com fácil acesso logístico e distribuição nacional ágil e eficiente.",
+      },
+      {
+        title: "Cobertura nacional",
+        desc: "Estrutura e suporte para atender demandas em todo o Brasil, com frota própria, parceiros homologados e operação escalável.",
+      },
     ],
-    cta: "SOLICITE UM DIAGNÓSTICO",
+    cta: "SOLICITE UM DIAGNÓSTICO AGORA!",
   },
   infrastructure: {
-    title: "Uma estrutura pronta para operar em alto nível.",
-    subtitle: "Infraestrutura pensada para sustentar operações complexas.",
+    title: "Uma estrutura pronta para operar em alto nível",
+    subtitle: "Nossa infraestrutura foi pensada para sustentar operações complexas.",
+    images: [
+      "/images/infrastructure/infra_01.avif",
+      "/images/infrastructure/infra_02.avif",
+      "/images/infrastructure/infra_03.avif",
+    ],
     items: [
       "Call Center com operação multicanal.",
       "Laboratório de análise de produtos.",
@@ -67,17 +123,31 @@ export const SOLUCOES_CONTENT = {
       "Equipe especializada em SAC, logística e pós-venda.",
     ],
   },
-  testimonials: TESTIMONIALS,
+  testimonials: {
+    title: "Quem confia, recomenda!",
+    items: [
+      {
+        quote:
+          "Temos muita confiança na On Line SAC, é a tranquilidade que nossos consumidores serão atendidos com muita qualidade e eficiência.",
+        author: "Marcos (Suzano)",
+      },
+      {
+        quote:
+          "Para a gente é muito importante essa parceria porque garante que a gente sempre vai ter o melhor atendimento ao consumidor...",
+        author: "Maria de Oliveira (BIC)",
+      },
+    ],
+  },
   contact: {
     title: "Vamos transformar sua operação?",
-    subtitle:
-      "Preencha seus dados e descubra como tornar seu atendimento e logística mais eficientes.",
+    subtitle: "Preencha seus dados e descubra como a  On Line SAC pode tornar seu atendimento, logística reversa e campanhas promocionais mais eficientes, seguras e escaláveis.",
+    form: {},
     info: {
       title: "Contato",
-      subtitle: "Entre em contato por um dos canais abaixo ou pelo formulário.",
+      subtitle: "Entre em contato por um dos canais abaixo ou pelo formulário:",
       phone: "(11) 4196-7777",
       email: "comercial01@onlinesac.com.br",
-      address: "Av. Tamboré, 865 - Tamboré - Barueri/SP | CEP: 06460-000",
+      address: "Av. Tamboré, 865 – Tamboré – Barueri/SP | CEP 06460-000",
       social: {
         facebook: "https://www.facebook.com/onlinesacc1",
         instagram: "https://www.instagram.com/on_line_sac/",

@@ -1,0 +1,37 @@
+---
+description: Escopo de projeto de cliente M2Z — monolito entregável
+globs: app/**,components/**,lib/**,context/**,server/**
+alwaysApply: false
+---
+
+# Cliente M2Z — escopo e monolito
+
+Trate este repositório como **entrega isolada** do cliente.
+
+## Escopo
+
+- Altere **apenas** arquivos deste projeto para **layout, conteúdo e wiring** (wrappers finos).
+- **Não implemente lógica de edição no cliente** — upload, forms editáveis, painéis, validação → `@agencia/m2z-control` + `@agencia/m2z-client-api`. Ver `edition-in-m2z-control.mdc`.
+- **Não modifique** pacotes `@agencia/m2z-*` no monorepo sem pedido explícito — exceto quando o bug é do pacote (corrija na fonte, não com patch local).
+- LP: seguir `.cursor/rules/client-default-lp.mdc`, `m2z-control.mdc` e `m2z-dashboard.mdc`.
+
+## Monolito
+
+| Camada | Onde | Chamada |
+|--------|------|---------|
+| Frontend | `app/` (Next.js) | Browser usa `/api/*` e `/uploads/*` |
+| Backend | `server/index.ts` → `@agencia/m2z-client-api` | Express + MongoDB |
+| Proxy | `next.config.ts` rewrites | `/api` → API do cliente |
+
+- Frontend: `NEXT_PUBLIC_API_URL=/api` (mesmo domínio).
+- Dev: `pnpm dev` sobe **API + Next** juntos.
+
+## O que pode editar
+
+- `app/`, `components/`, `lib/`, `context/` — páginas e UI
+- `server/index.ts` — bootstrap da API
+- `.env.local` — variáveis do cliente
+
+## Cursor rules
+
+Geradas por `pnpm sync:cursor-rules` no monorepo M2Z. Fonte: `shared/m2z-control/.cursor/rules/` e `shared/m2z-dashboard/.cursor/rules/`.

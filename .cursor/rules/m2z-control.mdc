@@ -1,0 +1,69 @@
+---
+description: Uso de @agencia/m2z-control em sites de cliente — WYSIWYG, imagens, sections, z-index
+globs: app/**,components/**,lib/**,context/**
+alwaysApply: false
+---
+
+# @agencia/m2z-control — sites de cliente
+
+> **Regra de ouro:** toda lógica de edição vive em `@agencia/m2z-control` (ver `edition-in-m2z-control.mdc`). No cliente só wrappers (`Btn`, `Copy`, `Img`) e layout — **nunca** reimplementar upload, form, painéis ou validação localmente.
+
+Ao construir páginas do cliente com **`@agencia/m2z-control`**, siga o design system Apple (WYSIWYG).
+
+## Princípio #1 — WYSIWYG (prioridade máxima)
+
+**"Você vê o que edita"** — trunfo da M2Z.
+
+- Modo edição **não** adiciona fundo branco, card, padding extra ou cor de texto padrão ao conteúdo.
+- `M2ZEditor` / `EditableCopy` / `EditableText`: transparente, herda `viewClassName` / `className` do site.
+- Em **edit mode**, `className` (incl. `text-white`, `text-4xl`) deve estar no **wrapper** `.m2z-editor-root--wysiwyg`; o ProseMirror usa `color: inherit`. Sem isso, herda a cor do `body` (texto escuro em hero escura).
+- Heros com overlay escuro: `text-white` no container pai + `viewClassName` em cada `<Copy>`.
+- **Não** aninhar editor dentro de `<p>`, `<h*>`, `<button>` ou `<a>` (gera hidratação inválida).
+- **SSR:** view mode renderiza HTML estático até o Tiptap hidratar no client.
+- Indicação de foco: outline tracejado sutil — nunca caixa branca.
+
+## Texto editável (obrigatório)
+
+- **Todo** copy visível ao visitante usa `EditableText`, `EditableCopy` ou `M2ZEditor`.
+- **Nunca** `<h1>`, `<p>`, badges ou rótulos com string estática de negócio.
+- Bubble menu: cor de texto e cor de fundo por trecho.
+- **Título em duas partes (mesmo `<h1>`):** cada trecho com `className`/`viewClassName` contendo `inline` e `[&_p]:inline` — senão view mode empilha blocos e o texto sobrepõe.
+- **View mode:** `M2ZEditor` aplica `block` no root exceto quando `className` tem `inline` — manter paridade edit/view.
+
+## Botões editáveis (`EditableButton`)
+
+- Label editável via `EditableText` **dentro** do botão do site (`renderButton`).
+- **Nunca** aplicar `m2z-editor-root--wysiwyg` no wrapper do botão — essa classe força `background: transparent` e remove `bg-primary` / variantes sólidas. O WYSIWYG fica só no label.
+- Navegação em edit mode: `handleButtonNavigate` com `isEdit: true` bloqueia scroll e links.
+
+## Popovers e painéis flutuantes
+
+- Picker, config panel, bubble menu: **`createPortal` → `document.body`** + `M2Z_Z_CLASS` (`panel`, `bubble`, `control`).
+- **Nunca** popover `absolute` dentro de card/grid do site — vizinhos com stacking context cobrem o painel.
+- Posição `fixed` ancorada ao trigger; atualizar em `scroll`/`resize` (capture).
+
+## Imagens editáveis
+
+- **Toda** imagem usa `EditableImage`.
+- Upload via `createImageUploadHandler` + `normalizeMediaUrl` (API `/api/media`, WebP + Sanity opcional).
+- Hero: chrome da imagem via `editChromeHost` + `M2Z_HERO_LAYER_CLASS`.
+
+## Section backgrounds (`EditableSection`)
+
+- Fundos editáveis: **`EditableSection`** + `SectionBackgroundConfig` — não `className="bg-*"` fixo.
+- Tipos: `solid`, `gradient`, `image` (+ parallax), `icons`.
+- Ícones: persistir **`iconId`** do catálogo — nunca Unicode solto.
+- Padrão: `HomeSection.tsx` + `sectionBackgrounds` no snapshot da página.
+
+## z-index (modo edição)
+
+- Site do cliente: **máximo `999`** — nunca cobrir bubble menu ou toolbar.
+- Componentes editáveis: use `M2Z_Z` / `M2Z_Z_CLASS` e `M2Z_HERO_LAYER_CLASS` exportados do pacote.
+- Hero: copy em `hero-content`, chrome da imagem em `hero-image-chrome`.
+
+## Não fazer
+
+- Não usar fundo branco/cinza no modo edição de texto.
+- Não usar z-index solto (`z-10`, `z-[20]`) em conteúdo editável.
+- Não importar tokens do dashboard neste pacote.
+- Não alterar o pacote `@agencia/m2z-control` no monorepo sem pedido explícito — impacta CDN e todos os clientes.

@@ -1,0 +1,65 @@
+---
+description: LP de cliente — Vercel DS, conteúdo 100% editável, M2Z Editor
+globs: app/**,components/**,lib/**,context/**
+alwaysApply: false
+---
+
+# Landing page de cliente
+
+Template demo para sites M2Z. Leia `DESIGN.md` na raiz do projeto.
+
+## Design system
+
+**Vercel** + acentos M2Z:
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| Ink | `#171717` | Títulos, botões |
+| Body | `#4d4d4d` | Parágrafos |
+| Hairline | `#ebebeb` | Bordas |
+| Link | `#0070f3` | Links Vercel |
+| M2Z Orange | `#dd5b00` | Destaques marca |
+| Mesh hero | `.vc-mesh-hero` | Fundo hero |
+
+Logo oficial: `M2ZLogo` (`@agencia/m2z-dashboard`) ou `/m2z-symbol.svg` — nunca placeholder “M2”.
+
+## Regras de conteúdo (obrigatório)
+
+### Texto
+
+- **Todo** texto visível usa `EditableText` / `EditableCopy` / `M2ZEditor` (`@agencia/m2z-control`).
+- **Nunca** copy de negócio em JSX estático — inclui tags, badges e rótulos.
+- Editor = **Tiptap M2Z** (`@agencia/m2z-control`) — não Novel/Lexical de terceiros.
+
+### Imagens
+
+- **Toda** imagem usa `EditableImage`.
+- Placeholders de bancos gratuitos (Unsplash/Pexels) relacionados ao tema.
+- Upload via API do cliente substitui o placeholder.
+
+### O que não editar sem motivo
+
+- Rotas, layout shell, tokens CSS globais.
+- Pacotes `@agencia/m2z-control` / `@agencia/m2z-dashboard` no monorepo — só com pedido explícito.
+- **z-index** do site: máximo `999`.
+
+## Fluxo demo
+
+1. Visitante vê LP em `/` (modo view).
+2. Login `/dashboard/login` → `/?mode=edit`.
+3. Barra `SiteEditorToolbar` só com `?mode=edit` + login.
+4. Conteúdo editorial: Sanity e/ou MongoDB via API do cliente.
+
+## Novas seções
+
+1. Copy inicial no snapshot / `lib/home-content.ts`.
+2. State + `EditableCopy` / `EditableImage` em `components/`.
+3. Seguir tokens em `app/globals.css` e `DESIGN.md`.
+4. Fundos: `EditableSection` — ver rule `section-backgrounds.mdc`.
+5. Paleta: toolbar → Configurações → `SiteSettingsPanel`.
+
+## Rules relacionadas
+
+- `.cursor/rules/m2z-control.mdc` — WYSIWYG, imagens, z-index.
+- `.cursor/rules/m2z-dashboard.mdc` — toolbar, login, modo edição.
+- `.cursor/rules/mode-edit.mdc` — armadilhas do `?mode=edit` (texto inline, botões, ícones, links).

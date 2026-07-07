@@ -1,91 +1,72 @@
 "use client";
-
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { cn, LAYOUT } from "@/lib/utils";
-import { Logo } from "@/components/shared/Logo";
+import { Copy } from "@/components/editor/Copy";
+import { PageSection } from "@/components/editor/PageSection";
+import { Img } from "@/components/editor/Img";
+import { HOME_CONTENT } from "@/data/home-content";
 
-type SolutionData = {
-  image?: string;
-  imageBadge?: {
-    title: string;
-    subtitle: string;
-  };
-  title: string;
-  description: string;
-  details: string;
-};
+const { solution } = HOME_CONTENT;
 
-export const SolutionSection = ({ data }: { data: SolutionData }) => {
-  const badge = data.imageBadge ?? {
-    title: "Controle Total",
-    subtitle: "Da coleta à entrega final",
-  };
-
+export const SolutionSection = () => {
   return (
-    <section className={cn("overflow-hidden bg-white", LAYOUT.sectionPadding)}>
-      <div className={cn(LAYOUT.container, "grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20")}>
+    <PageSection sectionId="solution" className="overflow-hidden" contentClassName={LAYOUT.sectionPadding}>
+      <div className={cn(LAYOUT.container, "grid lg:grid-cols-2 gap-16 items-center")}>
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
+          initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.8 }}
           className="relative order-2 lg:order-1"
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[var(--shadow-brand)] md:aspect-[5/4] lg:aspect-[4/5]">
-            <Image
-              src={data.image ?? "/images/home/img_01.jpg"}
-              alt="Centro operacional On Line SAC"
+          <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
+            <Img
+              path="solution.image"
+              fallback={solution.image}
+              alt="Operação On Line SAC"
               fill
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-secondary/20" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/10" />
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-              <div className="max-w-xs space-y-2">
-                <h3 className="text-3xl font-bold tracking-tight text-white drop-shadow-lg md:text-4xl">
-                  {badge.title}
-                </h3>
-                <p className="text-base font-medium text-white/90 drop-shadow-md md:text-lg">
-                  {badge.subtitle}
-                </p>
-              </div>
-              <div className="mt-8 rounded-2xl bg-white/95 px-5 py-3 shadow-lg ring-1 ring-white/80">
-                <Logo href="/" size="sm" variant="dark" />
-              </div>
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-8 text-center text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+              <Copy
+                path="solution.mediaTitle"
+                fallback={solution.mediaTitle}
+                viewClassName="mb-2 block text-3xl font-bold text-white"
+              />
+              <Copy
+                path="solution.mediaSubtitle"
+                fallback={solution.mediaSubtitle}
+                viewClassName="block text-blue-100"
+              />
             </div>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="order-1 space-y-8 lg:order-2"
+          transition={{ duration: 0.8 }}
+          className="order-1 lg:order-2 space-y-8"
         >
-          <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.15] tracking-tight text-text-main">
-            {data.title.split("\n").map((line, index) => (
-              <span key={index} className={index === 1 ? "text-secondary" : undefined}>
-                {index > 0 && <br />}
-                {line}
-              </span>
-            ))}
-          </h2>
+          <Copy
+            path="solution.title"
+            fallback={solution.title}
+            viewClassName="mb-4 block text-3xl font-bold text-text-main md:text-4xl"
+          />
 
-          <p className="text-base leading-relaxed text-text-muted md:text-lg md:leading-8">
-            {data.description}
-          </p>
-
-          <blockquote className="rounded-2xl border-l-4 border-primary bg-surface px-6 py-5 md:px-7 md:py-6">
-            <p className="text-base italic leading-relaxed text-text-main md:text-lg md:leading-8">
-              {data.details}
-            </p>
-          </blockquote>
+          <div className="space-y-6 text-lg leading-relaxed text-text-muted">
+            <Copy
+              path="solution.description"
+              fallback={solution.description}
+              viewClassName="block text-gray-800"
+            />
+            <div className="rounded-r-lg border-l-4 border-primary bg-gray-50 py-4 pl-6 italic text-gray-900">
+              <Copy path="solution.details" fallback={solution.details} viewClassName="block" />
+            </div>
+          </div>
         </motion.div>
       </div>
-    </section>
+    </PageSection>
   );
 };

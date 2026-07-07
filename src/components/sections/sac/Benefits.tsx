@@ -1,42 +1,59 @@
 "use client";
 import { motion } from "framer-motion";
-import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
-import { IconBox } from "@/components/shared/IconBox";
 import { Check } from "lucide-react";
+import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { PageSection } from "@/components/editor/PageSection";
+import { SAC_CONTENT } from "@/data/sac-content";
 
-export const SacBenefits = ({ data }: { data: any }) => {
+const { benefits } = SAC_CONTENT;
+const ITEM_COUNT = benefits.items.length;
+
+export const SacBenefits = () => {
   return (
-    <section className={cn("bg-background", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="benefits" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <span className="text-primary font-bold uppercase tracking-widest text-xs mb-3 block">
-            Vantagens
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{ensurePeriod(data.title)}</h2>
-          <p className="text-xl text-secondary font-medium">{ensurePeriod(data.subtitle)}</p>
+        <div className="text-center mb-16">
+          <Copy
+            path="benefits.title"
+            fallback={benefits.title}
+            viewClassName="mb-4 block text-3xl font-bold text-text-main md:text-4xl"
+          />
+          <Copy
+            path="benefits.subtitle"
+            fallback={benefits.subtitle}
+            viewClassName="block text-xl font-medium text-primary"
+          />
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.items.map((item: any, idx: number) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          {Array.from({ length: ITEM_COUNT }, (_, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              className="group flex gap-4 p-6 rounded-2xl bg-white border border-border shadow-sm hover:shadow-[var(--shadow-card-hover)] hover:border-primary/20 transition-all duration-300"
+              className="flex gap-4"
             >
-              <IconBox icon={Check} variant="primary" size="sm" className="mt-0.5" />
+              <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 text-blue-600 mt-1">
+                <Check strokeWidth={3} size={20} />
+              </div>
               <div>
-                <h3 className="font-bold text-lg text-text-main mb-2 group-hover:text-primary transition-colors">
-                  {ensurePeriod(item.title)}
-                </h3>
-                <p className="leading-relaxed text-text-muted">{ensurePeriod(item.desc)}</p>
+                <Copy
+                  path={`benefits.items[${idx}].title`}
+                  fallback={benefits.items[idx]?.title ?? ""}
+                  viewClassName="mb-2 block text-xl font-bold text-text-main"
+                />
+                <Copy
+                  path={`benefits.items[${idx}].desc`}
+                  fallback={benefits.items[idx]?.desc ?? ""}
+                  viewClassName="block leading-relaxed text-gray-700"
+                />
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 };

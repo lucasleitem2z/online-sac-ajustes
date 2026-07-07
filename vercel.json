@@ -1,4 +1,10 @@
 {
+  "version": 2,
+  "framework": "nextjs",
+  "github": {
+    "enabled": true,
+    "silent": false
+  },
   "rewrites": [
     {
       "source": "/atendimento-ao-consumidor/:path*",

@@ -1,24 +1,28 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { cn, LAYOUT, ensurePeriod } from "@/lib/utils";
+import { cn, LAYOUT } from "@/lib/utils";
+import { Copy } from "@/components/editor/Copy";
+import { PageSection } from "@/components/editor/PageSection";
+import { Img } from "@/components/editor/Img";
+import { SOLUCOES_CONTENT } from "@/data/solucoes-content";
 
-const serviceImages: { [key: string]: string } = {
-  "SAC MULTICANAL": "/images/services/sac.webp",
-  "LOGÍSTICA REVERSA": "/images/services/logistica-reversa.webp",
-  "LOGÍSTICA PROMOCIONAL": "/images/services/logistica-promocional.webp",
-};
+const { services } = SOLUCOES_CONTENT;
+const ITEM_COUNT = services.items.length;
 
-export const SolucoesServices = ({ data }: { data: any }) => {
+export const SolucoesServices = () => {
   return (
-    <section className={cn("bg-surface", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="services" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">{ensurePeriod(data.title)}</h2>
+          <Copy
+            path="services.title"
+            fallback={services.title}
+            viewClassName="mb-4 block text-3xl font-bold text-text-main md:text-4xl"
+          />
         </div>
 
         <div className="space-y-16">
-          {data.items.map((item: any, idx: number) => (
+          {Array.from({ length: ITEM_COUNT }, (_, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 30 }}
@@ -27,34 +31,41 @@ export const SolucoesServices = ({ data }: { data: any }) => {
               viewport={{ once: true }}
               className={cn(
                 "grid lg:grid-cols-2 gap-12 items-center",
-                idx % 2 !== 0 && "lg:grid-flow-col-dense" // Inverte a ordem no Lg
+                idx % 2 !== 0 && "lg:grid-flow-col-dense",
               )}
             >
-              {/* Imagem */}
               <div
                 className={cn(
-                  "relative h-80 rounded-2xl overflow-hidden shadow-lg",
-                  idx % 2 !== 0 && "lg:order-2" // Inverte a ordem no Lg
+                  "relative h-80 overflow-hidden rounded-2xl shadow-lg",
+                  idx % 2 !== 0 && "lg:order-2",
                 )}
               >
-                <Image
-                  src={serviceImages[item.title]}
-                  alt={ensurePeriod(item.title)}
+                <Img
+                  path={`services.items[${idx}].image`}
+                  fallback={services.items[idx]?.image ?? "/images/services/sac.webp"}
+                  alt={services.items[idx]?.title ?? "Serviço"}
                   fill
                   className="object-cover"
                 />
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </div>
 
-              {/* Texto */}
               <div className={cn(idx % 2 !== 0 && "lg:order-1")}>
-                <h3 className="text-2xl font-bold text-primary mb-4">{ensurePeriod(item.title)}</h3>
-                <p className="text-lg text-text-muted leading-relaxed">{ensurePeriod(item.desc)}</p>
+                <Copy
+                  path={`services.items[${idx}].title`}
+                  fallback={services.items[idx]?.title ?? ""}
+                  viewClassName="mb-4 block text-2xl font-bold text-primary"
+                />
+                <Copy
+                  path={`services.items[${idx}].desc`}
+                  fallback={services.items[idx]?.desc ?? ""}
+                  viewClassName="block text-lg leading-relaxed text-text-muted"
+                />
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 };

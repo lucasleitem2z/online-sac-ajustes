@@ -1,0 +1,43 @@
+---
+description: Gate .github — verificar e rodar homolog:fix automaticamente se a pasta não existir
+alwaysApply: true
+---
+
+# Gate `.github` — pipeline homolog (cliente)
+
+Este repo **deve** ter `.github/` com workflows de PR, CI e deploy. O `pnpm setup:client` **não** cria essa pasta — o agente corrige automaticamente.
+
+## Ao iniciar qualquer tarefa neste projeto
+
+**1. Verificar** (rodar no terminal, na raiz deste repo):
+
+```bash
+test -f .github/workflows/pr-gate.yml && echo GITHUB_OK || echo GITHUB_MISSING
+```
+
+**2. Se `GITHUB_MISSING`** — executar no monorepo **m2z-core** (não só documentar):
+
+```bash
+cd <caminho-m2z-core>
+pnpm homolog:check -- --slug <slug> --vercel-project <slug> [--custom-domain dominio.com.br]
+pnpm homolog:fix  -- --slug <slug> --vercel-project <slug> [--custom-domain dominio.com.br]
+pnpm homolog:check -- --slug <slug> --vercel-project <slug>
+```
+
+`<slug>` = nome deste repositório (ex.: pasta `clientes/online-sac` → slug `online-sac`).
+
+**3. Só continuar** a implementação quando existir:
+
+- `.github/workflows/pr-gate.yml`
+- `.github/pull_request_template.md`
+
+Fonte canônica: `m2z-core/shared/templates/client-default/.github/`.
+
+## Homolog pública
+
+URLs `hmg-*` devem abrir **sem login Vercel**. Se redirecionar para `vercel.com/login`, rodar `homolog:fix` no m2z-core.
+
+## Referência
+
+- `m2z-core/docs/vercel-homolog-pipeline.md`
+- `m2z-core/.cursor/rules/client-github-gate.mdc`

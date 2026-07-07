@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# pasta clientes/ dentro do repo do cliente é inválida (m2z-core já tem clientes/<slug>/)
+/clientes/
+
 package-lock.json
 
 #
@@ -38,6 +41,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# uploads locais (fallback quando MEDIA_STORAGE=disk ou sem Sanity)
+/public/uploads/
 
 # vercel
 .vercel
