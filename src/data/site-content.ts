@@ -29,7 +29,7 @@ export const SITE_CONTENT = {
   differentials: [
     {
       title: "Tradição e credibilidade.",
-      desc: "Desde 1987 no mercado, construímos uma trajetória sólida baseada em relacionamento, confiança e entrega consistente de resultados.",
+      desc: "Construímos uma trajetória sólida baseada em relacionamento, confiança e entrega consistente de resultados.",
     },
     {
       title: "Atendimento humanizado.",

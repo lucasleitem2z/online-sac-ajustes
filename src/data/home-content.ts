@@ -2,10 +2,14 @@
 
 export const HOME_CONTENT = {
   hero: {
-    title: "Atendimento e logística que geram confiança, controle e resultado.",
+    bannerImage: "/images/banner/banner.jpg",
+    pill: "Desde 1987, fidelizando e encantando seu consumidor",
+    titlePrefix: "SAC completo para operações que exigem ",
+    titleHighlight: "controle e excelência",
     subtitle:
-      "Há mais de 39 anos, a On Line SAC terceiriza SAC, Logística Reversa e Logística Promocional para marcas que exigem excelência operacional.",
+      "Na On Line SAC, o SAC vai além dos canais de atendimento. Nossa solução integra logística reversa e logística promocional, garantindo uma operação completa de pós-venda com mais controle, rastreabilidade e eficiência para a sua empresa.",
     cta: "FALE COM UM ESPECIALISTA!",
+    secondaryCta: "Faça seu diagnóstico de SAC",
   },
   painPoints: {
     topTitle: "Sinais de Alerta",
@@ -13,21 +17,43 @@ export const HOME_CONTENT = {
     subtitle:
       "Identifique os gargalos que estão impedindo seu crescimento escalável hoje.",
     items: [
-      { text: "Processos manuais que consomem horas da equipe.", icon: "Clock" },
-      { text: "Falta de visibilidade dos dados em tempo real.", icon: "EyeOff" },
-      { text: "Sistemas antigos que não conversam entre si.", icon: "Unplug" },
-      { text: "Dependência excessiva de planilhas complexas.", icon: "FileSpreadsheet" },
-      { text: "Dificuldade em treinar novos colaboradores.", icon: "Users" },
-      { text: "Perda de vendas por falta de agilidade no atendimento.", icon: "TrendingDown" },
+      {
+        text: "Processos manuais que consomem horas da equipe.",
+        icon: "ClipboardPen",
+      },
+      {
+        text: "Falta de visibilidade dos dados em tempo real.",
+        icon: "EyeOff",
+      },
+      {
+        text: "Sistemas antigos que não conversam entre si.",
+        icon: "Link2Off",
+      },
+      {
+        text: "Dependência excessiva de planilhas complexas.",
+        icon: "FileSpreadsheet",
+      },
+      {
+        text: "Dificuldade em treinar novos colaboradores.",
+        icon: "GraduationCap",
+      },
+      {
+        text: "Perda de vendas por falta de agilidade no atendimento.",
+        icon: "Headset",
+      },
     ],
   },
   solution: {
-    title: "A On Line SAC é a SOLUÇÃO!",
-    subtitle: "O parceiro que cuida da sua operação para você focar no crescimento.",
+    image: "/images/home/img_01.jpg",
+    imageBadge: {
+      title: "Controle Total",
+      subtitle: "Da coleta à entrega final",
+    },
+    title: "Pensou em SAC, pensou\nem On Line SAC",
     description:
-      "Somos especialistas em atendimento ao consumidor e logística B2B. Assumimos SAC multicanal, logística reversa, ressarcimentos e campanhas promocionais com foco em eficiência e controle.",
+      "A On Line SAC é especializada em soluções completas de atendimento ao consumidor e logística para o mercado B2B. Desde 1987, nossa missão é modernizar o SAC das empresas, oferecendo um atendimento ágil, respeitoso e eficiente, capaz de transformar cada contato em uma experiência positiva para o consumidor. Somos únicos porque integramos, em uma única operação, SAC multicanal, logística reversa e logística promocional, garantindo mais controle, agilidade e inteligência para nossos clientes.",
     details:
-      "Estrutura robusta, tecnologia própria, laboratório de amostras e frota dedicada para marcas de médio e grande porte em todo o Brasil.",
+      "Contamos com uma estrutura robusta, tecnologia própria, laboratório de análises, frota dedicada e uma operação preparada para atender marcas de médio e grande porte em todo o Brasil. Mais do que terceirizar processos, atuamos como um verdadeiro braço operacional das empresas, ajudando a aumentar a produtividade, reduzir custos, fortalecer a reputação da marca e elevar a satisfação dos consumidores por meio de uma operação completa, integrada e focada em resultados.",
   },
   services: [
     {

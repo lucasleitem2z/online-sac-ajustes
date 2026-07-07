@@ -1,89 +1,89 @@
 "use client";
+
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Check, ShieldCheck } from "lucide-react";
-import { cn, LAYOUT, formatSectionTitle, ensurePeriod } from "@/lib/utils";
+import { cn, LAYOUT } from "@/lib/utils";
+import { Logo } from "@/components/shared/Logo";
 
-export const SolutionSection = ({ data }: { data: any }) => {
+type SolutionData = {
+  image?: string;
+  imageBadge?: {
+    title: string;
+    subtitle: string;
+  };
+  title: string;
+  description: string;
+  details: string;
+};
+
+export const SolutionSection = ({ data }: { data: SolutionData }) => {
+  const badge = data.imageBadge ?? {
+    title: "Controle Total",
+    subtitle: "Da coleta à entrega final",
+  };
+
   return (
-    <section className={cn("bg-white overflow-hidden", LAYOUT.sectionPadding)}>
-      <div className={cn(LAYOUT.container, "grid lg:grid-cols-2 gap-16 items-center")}>
+    <section className={cn("overflow-hidden bg-white", LAYOUT.sectionPadding)}>
+      <div className={cn(LAYOUT.container, "grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20")}>
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="relative order-2 lg:order-1"
         >
-          <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[var(--shadow-brand)] md:aspect-[5/4] lg:aspect-[4/5]">
             <Image
-              src="/images/infrastructure/IMG_1324.jpg"
-              alt="Operação On Line SAC"
+              src={data.image ?? "/images/home/img_01.jpg"}
+              alt="Centro operacional On Line SAC"
               fill
-              className="object-cover"
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-secondary/95 via-secondary/40 to-transparent" />
+            <div className="absolute inset-0 bg-secondary/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/10" />
 
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-left">
-              <ShieldCheck className="w-10 h-10 mb-3 text-primary" strokeWidth={1.5} />
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1 drop-shadow-md">
-                Controle total.
-              </h3>
-              <p className="text-sm md:text-base text-white/90 drop-shadow-md">
-                Da coleta à entrega final.
-              </p>
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
+              <div className="max-w-xs space-y-2">
+                <h3 className="text-3xl font-bold tracking-tight text-white drop-shadow-lg md:text-4xl">
+                  {badge.title}
+                </h3>
+                <p className="text-base font-medium text-white/90 drop-shadow-md md:text-lg">
+                  {badge.subtitle}
+                </p>
+              </div>
+              <div className="mt-8 rounded-2xl bg-white/95 px-5 py-3 shadow-lg ring-1 ring-white/80">
+                <Logo href="/" size="sm" variant="dark" />
+              </div>
             </div>
           </div>
-
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="absolute -bottom-8 -right-8 md:bottom-8 md:-right-8 bg-white p-6 rounded-2xl shadow-xl max-w-[260px] border border-border hidden md:block"
-          >
-            <p className="text-primary font-bold text-4xl mb-1">+39</p>
-            <p className="text-text-muted font-medium leading-tight">
-              Anos de experiência em operações críticas.
-            </p>
-          </motion.div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="order-1 lg:order-2 space-y-8"
+          transition={{ duration: 0.7 }}
+          className="order-1 space-y-8 lg:order-2"
         >
-          <div>
-            <span className="text-primary font-bold tracking-widest text-sm uppercase mb-2 block">
-              A solução definitiva
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-4">
-              {formatSectionTitle(data.title)}
-            </h2>
-            <h3 className="text-xl font-medium text-secondary">{ensurePeriod(data.subtitle)}</h3>
-          </div>
+          <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.15] tracking-tight text-text-main">
+            {data.title.split("\n").map((line, index) => (
+              <span key={index} className={index === 1 ? "text-secondary" : undefined}>
+                {index > 0 && <br />}
+                {line}
+              </span>
+            ))}
+          </h2>
 
-          <div className="space-y-6 text-text-muted leading-relaxed text-lg">
-            <p className="text-text-main">{ensurePeriod(data.description)}</p>
-            <p className="border-l-4 border-primary pl-6 italic text-text-main bg-surface py-4 rounded-r-lg">
-              {ensurePeriod(data.details)}
+          <p className="text-base leading-relaxed text-text-muted md:text-lg md:leading-8">
+            {data.description}
+          </p>
+
+          <blockquote className="rounded-2xl border-l-4 border-primary bg-surface px-6 py-5 md:px-7 md:py-6">
+            <p className="text-base italic leading-relaxed text-text-main md:text-lg md:leading-8">
+              {data.details}
             </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 pt-4">
-            {["Tecnologia Própria.", "Frota Dedicada.", "Laboratório.", "Cobertura Nacional."].map(
-              (feat, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <Check className="w-3 h-3 text-primary" strokeWidth={4} />
-                  </div>
-                  <span className="font-semibold text-text-main text-sm">{feat}</span>
-                </div>
-              )
-            )}
-          </div>
+          </blockquote>
         </motion.div>
       </div>
     </section>

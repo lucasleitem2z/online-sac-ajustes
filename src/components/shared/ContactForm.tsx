@@ -30,7 +30,7 @@ export const ContactForm = ({
   tracking,
   btnText = "SOLICITAR PROPOSTA",
   allowAttachment = false,
-  attachmentLabel = "Currículo (PDF ou Word, até 5 MB)",
+  attachmentLabel = "Anexar documento",
   variant = "default",
 }: ContactFormProps) => {
   const isCareers = variant === "careers";
@@ -329,7 +329,7 @@ export const ContactForm = ({
               >
                 <Upload className="w-8 h-8 text-primary" />
                 <span className="font-medium text-text-main">
-                  Clique para selecionar seu arquivo
+                  Anexar documento
                 </span>
                 <span className="text-sm text-text-muted">PDF ou Word, até 5 MB</span>
               </button>
