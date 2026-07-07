@@ -3,11 +3,12 @@
 import { LAYOUT, ensurePeriod } from "@/lib/utils";
 import { SITE_CONTENT } from "@/data/site-content";
 import { IconBox } from "@/components/shared/IconBox";
+import { PageSection } from "@/components/editor/PageSection";
 import { CheckCircle2 } from "lucide-react";
 
 export function DiferenciaisGrid() {
   return (
-    <section className={LAYOUT.sectionPadding}>
+    <PageSection sectionId="list" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SITE_CONTENT.differentials.map((item, idx) => (
@@ -24,6 +25,6 @@ export function DiferenciaisGrid() {
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 }

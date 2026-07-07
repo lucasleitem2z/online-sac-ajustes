@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
-import { cn, LAYOUT, formatSectionTitle, ensurePeriod } from "@/lib/utils";
+import { LAYOUT, formatSectionTitle, ensurePeriod } from "@/lib/utils";
+import { PageSection } from "@/components/editor/PageSection";
 
 interface TestimonialItem {
   quote: string;
@@ -19,7 +20,7 @@ interface TestimonialsProps {
 
 export function TestimonialsSection({ data }: TestimonialsProps) {
   return (
-    <section className={cn("bg-surface", LAYOUT.sectionPadding)}>
+    <PageSection sectionId="testimonials" contentClassName={LAYOUT.sectionPadding}>
       <div className={LAYOUT.container}>
         <h2 className={LAYOUT.sectionTitle}>{formatSectionTitle(data.title)}</h2>
 
@@ -47,6 +48,6 @@ export function TestimonialsSection({ data }: TestimonialsProps) {
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 }
